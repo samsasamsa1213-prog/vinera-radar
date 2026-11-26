@@ -11,79 +11,59 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#040605;--panel:rgba(10,22,20,.82);--accent:#14e0c2;--accent-glow:rgba(20,224,194,.55);--danger:#f43f5e;--info:#3b82f6;--violet:#8b5cf6;--drone:#6366f1;--text:#fff;--text-muted:#7c8f8b;--border:rgba(20,224,194,.18);--border-strong:rgba(20,224,194,.4);--nav-h:76px;--snow:#d8fff8}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Inter',-apple-system,sans-serif}
-html,body{margin:0;padding:0;height:100%;background:radial-gradient(ellipse at top,#08120f 0%,#040605 60%);overflow:hidden;color:var(--text);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+:root{--bg:#040605;--panel:rgba(10,22,20,.82);--accent:#14e0c2;--glow:rgba(20,224,194,.55);--danger:#f43f5e;--info:#3b82f6;--violet:#8b5cf6;--text:#fff;--muted:#7c8f8b;--border:rgba(20,224,194,.18);--borderS:rgba(20,224,194,.4);--nav:76px;--snow:#d8fff8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Inter',sans-serif}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at top,#08120f 0%,#040605 60%);overflow:hidden;color:var(--text);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 input,textarea,.leaflet-popup-content{-webkit-user-select:text;user-select:text}
-button,.menu-item,.marker-btn,.nav-btn{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s,color .3s,border-color .3s;cursor:pointer;border:none;outline:none;font-family:inherit;-webkit-tap-highlight-color:transparent;position:relative}
+button,.menu-item,.marker-btn,.nav-btn{transition:transform .25s cubic-bezier(.22,1,.36,1),background .35s,box-shadow .35s,color .35s,border-color .35s;cursor:pointer;border:none;outline:none;font-family:inherit;position:relative}
 button:active,.menu-item:active,.marker-btn:active,.nav-btn:active{transform:scale(.93)}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
-::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(20,224,194,.3);border-radius:3px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(20,224,194,.3);border-radius:3px}
 #snow-layer{position:fixed;inset:0;pointer-events:none;z-index:99997;overflow:hidden}
 .snowflake{position:absolute;top:-10px;color:var(--snow);font-size:14px;opacity:.7;animation:fall linear infinite;text-shadow:0 0 6px rgba(216,255,248,.5)}
 @keyframes fall{0%{transform:translateY(-10px) translateX(0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(105vh) translateX(40px) rotate(360deg);opacity:0}}
-</style>
-<style>
 #auth-screen{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 20% 0%,rgba(20,224,194,.12) 0%,transparent 50%),radial-gradient(circle at center,#08120f 0%,#040605 100%);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
-.auth-box{position:relative;z-index:1;background:linear-gradient(160deg,rgba(10,22,20,.92) 0%,rgba(8,18,16,.96) 100%);backdrop-filter:blur(30px);border:1px solid var(--border-strong);border-radius:28px;padding:40px 26px 32px;width:100%;max-width:340px;box-shadow:0 25px 60px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:16px}
-.auth-header{position:relative;text-align:center;margin-bottom:8px}
-.auth-title{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;letter-spacing:.5px;background:linear-gradient(135deg,#14e0c2 0%,#5eead4 50%,#0ea5a0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(20,224,194,.3);display:inline-block}
-.auth-subtitle{font-size:11px;color:var(--text-muted);margin-top:6px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.auth-box{background:linear-gradient(160deg,rgba(10,22,20,.92),rgba(8,18,16,.96));backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:40px 26px 32px;width:100%;max-width:340px;box-shadow:0 25px 60px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:16px}
+.auth-header{text-align:center;margin-bottom:8px}
+.auth-title{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;background:linear-gradient(135deg,#14e0c2,#5eead4,#0ea5a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.auth-subtitle{font-size:11px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:2px;font-weight:600}
 .auth-garland{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
-.auth-garland i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);display:block}
+.auth-garland i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .auth-box input{padding:15px 18px;border-radius:14px;border:1px solid rgba(20,224,194,.2);background:rgba(4,10,8,.6);color:var(--text);outline:none;font-size:15px}
 .auth-box input:focus{border-color:var(--accent)}
-#auth-btn{position:relative;padding:16px;border-radius:14px;background:linear-gradient(135deg,#14e0c2 0%,#0ea5a0 100%);color:#02120f;font-weight:800;font-size:15px;box-shadow:0 8px 24px -5px var(--accent-glow)}
-#auth-toggle{padding:13px;background:transparent;color:var(--text-muted);border:1px solid rgba(20,224,194,.15);border-radius:14px;font-size:14px;font-weight:600}
+#auth-btn{padding:16px;border-radius:14px;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;font-weight:800;font-size:15px;box-shadow:0 8px 24px -5px var(--glow)}
+#auth-toggle{padding:13px;background:transparent;color:var(--muted);border:1px solid rgba(20,224,194,.15);border-radius:14px;font-size:14px;font-weight:600}
 #auth-error{display:none;color:var(--danger);font-size:13px;text-align:center;padding:10px;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);border-radius:10px}
-#turnstile-container{display:flex;justify-content:center;margin-bottom:6px;min-height:65px;position:relative;z-index:9999 !important;pointer-events:auto !important}
-#map-container{position:absolute;inset:0;z-index:1;bottom:var(--nav-h);background:var(--bg)}
+#turnstile-container{display:flex;justify-content:center;margin-bottom:6px;min-height:65px;position:relative;z-index:9999!important}
+#map-container{position:absolute;inset:0;z-index:1;bottom:var(--nav);background:var(--bg)}
 #map{width:100%;height:100%;background:#0a1512}
 .dark-tiles{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(1.05) saturate(.35)}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
 #map-overlay{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:12px;pointer-events:none}
 #map-overlay>*{pointer-events:auto}
 #top-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-#city-status{position:relative;flex:0 1 auto;min-width:0;padding:12px 18px;border-radius:20px;background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:14px;max-width:65%;overflow:visible;transition:all .3s}
-#city-status.danger{border-color:rgba(244,63,94,.5);background:rgba(30,10,15,.92);animation: alertPulse 1.5s infinite}
-@keyframes alertPulse {0%{box-shadow:0 0 0 0 rgba(244,63,94,.4)}70%{box-shadow:0 0 0 10px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+#city-status{padding:12px 18px;border-radius:20px;background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);font-weight:600;font-size:14px;max-width:65%;transition:all .3s}
+#city-status.danger{border-color:rgba(244,63,94,.5);background:rgba(30,10,15,.92);animation:alertPulse 1.5s infinite}
+@keyframes alertPulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.4)}70%{box-shadow:0 0 0 10px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
 #city-status .city-name{color:var(--accent);font-size:10px;display:block;font-weight:800;text-transform:uppercase;margin-bottom:2px}
 #city-status .city-state{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #geo-btn{width:50px;height:50px;min-width:50px;border-radius:18px;background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center}
 #geo-btn svg{width:22px;height:22px}
-
-/* ШАПКА */
-.santa-hat{position:absolute;top:-18px;right:-10px;width:32px;height:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' fill='%23f43f5e'/%3E%3Cpath d='M12 2c-5.5 0-10 4.5-10 10 0 2.5 1 4.8 2.5 6.5L12 2z' fill='%23e11d48'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23fff'/%3E%3Cpath d='M16 8c0-2-2-2-2-2s-2 0-2 2c0 3 4 3 4 0z' fill='%23fff'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;animation:hatBounce 2s infinite ease-in-out;pointer-events:none;z-index:10}
+    .santa-hat{position:absolute;top:-18px;right:-10px;width:32px;height:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' fill='%23f43f5e'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23fff'/%3E%3Cpath d='M16 8c0-2-2-2-2-2s-2 0-2 2c0 3 4 3 4 0z' fill='%23fff'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;animation:hatBounce 2s infinite ease-in-out;pointer-events:none;z-index:10}
 @keyframes hatBounce{0%,100%{transform:rotate(15deg) translateY(0)}50%{transform:rotate(25deg) translateY(-5px)}}
-
-/* СНЕГОВИК */
-.snowman{position:absolute;width:30px;height:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='16' r='6' fill='%23fff'/%3E%3Ccircle cx='12' cy='8' r='4' fill='%23fff'/%3E%3Ccircle cx='10.5' cy='7.5' r='0.8' fill='%23000'/%3E%3Ccircle cx='13.5' cy='7.5' r='0.8' fill='%23000'/%3E%3Cpath d='M11 9h2' stroke='%23f59e0b' stroke-width='1'/%3E%3Cpath d='M9 14h6' stroke='%23f43f5e' stroke-width='1'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;z-index:500;animation:snowmanBounce 3s infinite ease-in-out}
-@keyframes snowmanBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
-/* 🎄 3D ГИРЛЯНДА НА КНОПКАХ */
-.garland-border { position: relative; }
-.garland-border::before {
-    content: '';
-    position: absolute;
-    bottom: -2px; left: 5%; right: 5%; height: 4px;
-    background-image: radial-gradient(circle, #ff3b5c 2px, transparent 2.5px), radial-gradient(circle, #ffd93d 2px, transparent 2.5px), radial-gradient(circle, #14e0c2 2px, transparent 2.5px);
-    background-size: 12px 12px;
-    background-position: 0 0, 4px 2px, 8px 0;
-    background-repeat: repeat-x;
-    border-radius: 4px;
-    animation: twinkle 1s infinite alternate;
-}
-@keyframes twinkle { from{opacity:.6} to{opacity:1;filter:drop-shadow(0 0 4px #ffd93d)} }
-
-/* ЭФФЕКТЫ ПВО */
-.tracer-line { stroke-dasharray: 10, 10; animation: dash 0.5s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -20; } }
-.explosion-particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; pointer-events: none; z-index: 9999; }
-</style>
-<style>
+.garland-border{position:relative}
+.garland-border::before{content:'';position:absolute;bottom:-2px;left:5%;right:5%;height:4px;background-image:radial-gradient(circle,#ff3b5c 2px,transparent 2.5px),radial-gradient(circle,#ffd93d 2px,transparent 2.5px),radial-gradient(circle,#14e0c2 2px,transparent 2.5px);background-size:12px 12px;background-position:0 0,4px 2px,8px 0;background-repeat:repeat-x;border-radius:4px;animation:twinkle 1s infinite alternate}
+@keyframes twinkle{from{opacity:.6}to{opacity:1;filter:drop-shadow(0 0 4px #ffd93d)}}
+.tracer-line{stroke-dasharray:10,10;animation:dash .5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+#onboarding-screen{position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at 20% 0%,rgba(20,224,194,.12) 0%,transparent 50%),radial-gradient(circle at center,#08120f 0%,#040605 100%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;text-align:center;gap:18px}
+#onboarding-screen.active{display:flex}
+#onboarding-screen h2{font-family:'Unbounded',sans-serif;font-size:24px;color:var(--accent);margin:0}
+#onboarding-screen p{color:var(--muted);font-size:14px;line-height:1.5;max-width:300px;margin:0}
+.onboarding-btn{width:100%;max-width:300px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px -5px var(--glow)}
 #alerts-container{position:absolute;top:calc(85px + env(safe-area-inset-top));left:16px;right:16px;z-index:4000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.alert-card{display:flex;align-items:center;gap:12px;padding:13px 17px;border-radius:14px;font-weight:600;font-size:13px;color:var(--text);background:rgba(10,22,20,.94);backdrop-filter:blur(20px);pointer-events:auto;border:1px solid rgba(255,255,255,.05);border-left:4px solid var(--danger);animation: slideDown .3s ease-out}
-@keyframes slideDown {from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.alert-card{display:flex;align-items:center;gap:12px;padding:13px 17px;border-radius:14px;font-weight:600;font-size:13px;color:var(--text);background:rgba(10,22,20,.94);backdrop-filter:blur(20px);pointer-events:auto;border:1px solid rgba(255,255,255,.05);border-left:4px solid var(--danger);animation:slideDown .3s ease-out}
+@keyframes slideDown{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
 .alert-card.rocket-city{border-left-color:#ff3b5c;background:rgba(60,10,20,.95)}
 .alert-card.rocket-region{border-left-color:var(--info);background:rgba(10,30,60,.95)}
 .alert-card.siren-city{border-left-color:var(--violet);background:rgba(35,10,60,.95)}
@@ -91,44 +71,42 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .alert-card.critical{border-left-color:#ff3b5c;background:rgba(70,5,15,.96)}
 .alert-dot{width:10px;height:10px;min-width:10px;border-radius:50%;background:var(--danger);box-shadow:0 0 12px var(--danger)}
 .alert-text{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:1}
-.alert-more{color:var(--text-muted);font-size:11px;font-weight:700}
-#status-toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-10px);padding:10px 18px;border-radius:12px;background:rgba(10,22,20,.95);border:1px solid var(--border-strong);color:var(--text);font-weight:600;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:5000;text-align:center;max-width:calc(100% - 40px)}
+.alert-more{color:var(--muted);font-size:11px;font-weight:700}
+#status-toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-10px);padding:10px 18px;border-radius:12px;background:rgba(10,22,20,.95);border:1px solid var(--borderS);color:var(--text);font-weight:600;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:5000;text-align:center;max-width:calc(100% - 40px)}
 #loading-spinner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;display:none;width:40px;height:40px;border:4px solid rgba(20,224,194,.15);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 20px);z-index:1000;padding:16px 32px;border-radius:30px;background:linear-gradient(135deg,#14e0c2 0%,#0ea5a0 100%);color:#02120f;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -5px var(--accent-glow);transition:transform .2s, box-shadow .2s}
-#show-markers-btn:active{transform:translateX(-50%) scale(.95);box-shadow:0 5px 15px -5px var(--accent-glow)}
+#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 4px);z-index:1000;padding:14px 28px;border-radius:30px;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -5px var(--glow)}
+#show-markers-btn:active{transform:translateX(-50%) scale(.95)}
 #show-markers-btn svg{width:20px;height:20px}
 #markers-sheet-overlay{position:absolute;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none}
-#markers-sheet{position:absolute;bottom:calc(var(--nav-h) + 10px);left:12px;right:12px;background:linear-gradient(160deg,rgba(10,22,20,.96),rgba(8,18,16,.98));backdrop-filter:blur(30px);border:1px solid var(--border-strong);border-radius:32px;padding:28px 24px;transform:translateY(120%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);z-index:2001;max-height:60vh;overflow-y:auto}
+#markers-sheet{position:absolute;bottom:calc(var(--nav) + 10px);left:12px;right:12px;background:linear-gradient(160deg,rgba(10,22,20,.96),rgba(8,18,16,.98));backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:32px;padding:28px 24px;transform:translateY(120%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);z-index:2001;max-height:60vh;overflow-y:auto}
 #markers-sheet.active{transform:translateY(0)}
 .sheet-handle{width:40px;height:5px;background:rgba(20,224,194,.25);border-radius:5px;margin:0 auto 24px}
 #types-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.marker-btn{width:80px;height:80px;border-radius:24px;border:1px solid rgba(20,224,194,.1);background:rgba(20,224,194,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-muted);font-weight:600;font-size:12px}
+.marker-btn{width:80px;height:80px;border-radius:24px;border:1px solid rgba(20,224,194,.1);background:rgba(20,224,194,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-weight:600;font-size:12px}
 .marker-btn svg{width:30px;height:30px}
-.marker-btn.selected{border-color:var(--accent);background:rgba(20,224,194,.12);color:var(--text);box-shadow:0 0 24px var(--accent-glow);transform:scale(1.05)}
-.pulse-marker{border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 18px currentColor;animation:pulse 2s infinite ease-in-out;position:relative}
+.marker-btn.selected{border-color:var(--accent);background:rgba(20,224,194,.12);color:var(--text);box-shadow:0 0 24px var(--glow);transform:scale(1.05)}
+.pulse-marker{border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 18px currentColor;animation:pulseSoft 2.5s infinite ease-in-out;position:relative;opacity:.75}
 .pulse-marker::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:.4;animation:ringPulse 2s infinite}
 @keyframes ringPulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.6);opacity:0}}
 .pulse-marker svg{width:60%;height:60%;display:block}
-@keyframes pulse{0%{transform:scale(.95);opacity:.85}50%{transform:scale(1.12);opacity:1}100%{transform:scale(.95);opacity:.85}}
-.leaflet-popup-content-wrapper{background:rgba(10,22,20,.97);backdrop-filter:blur(20px);color:var(--text);border:1px solid var(--border-strong);border-radius:16px;padding:0;max-width:240px}
-.leaflet-popup-tip{background:rgba(10,22,20,.97);border:1px solid var(--border-strong)}
+@keyframes pulseSoft{0%{transform:scale(.95);opacity:.6}50%{transform:scale(1.08);opacity:.9}100%{transform:scale(.95);opacity:.6}}
+.marker-radius{pointer-events:none}
+    .leaflet-popup-content-wrapper{background:rgba(10,22,20,.97);backdrop-filter:blur(20px);color:var(--text);border:1px solid var(--borderS);border-radius:16px;padding:0;max-width:240px}
+.leaflet-popup-tip{background:rgba(10,22,20,.97);border:1px solid var(--borderS)}
 .leaflet-popup-content{margin:12px 14px;font-size:12px;line-height:1.4}
 .popup-title{color:var(--accent);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:6px;text-transform:uppercase}
 .popup-title svg{width:18px;height:18px;flex-shrink:0}
-.popup-muted{color:var(--text-muted);margin-top:4px}
+.popup-muted{color:var(--muted);margin-top:4px}
 .popup-muted b{color:var(--text)}
 .clickable-author{cursor:pointer;color:var(--accent);text-decoration:underline;font-weight:700}
 .popup-confirm{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 8px;background:rgba(20,224,194,.15);color:var(--accent);border:1px solid var(--accent);border-radius:6px;font-weight:700;font-size:10px}
-.popup-confirm svg{width:12px;height:12px;stroke:var(--accent)}
-#bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:rgba(4,10,8,.95);backdrop-filter:blur(30px);border-top:1px solid var(--border);z-index:9999;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
-.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--text-muted);font-size:11px;font-weight:600;flex:1;height:100%}
+#bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);background:rgba(4,10,8,.95);backdrop-filter:blur(30px);border-top:1px solid var(--border);z-index:9999;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;flex:1;height:100%}
 .nav-btn svg{width:24px;height:24px;transition:transform .3s,filter .3s}
 .nav-btn.active{color:var(--accent)}
-.nav-btn.active svg{transform:translateY(-3px);filter:drop-shadow(0 0 8px var(--accent-glow))}
-</style>
-<style>
-#feed-screen,#profile-screen{position:absolute;inset:0;bottom:var(--nav-h);background:var(--bg);z-index:1500;display:none;flex-direction:column;padding:24px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(20,224,194,.3) transparent;}
+.nav-btn.active svg{transform:translateY(-3px);filter:drop-shadow(0 0 8px var(--glow))}
+#feed-screen,#profile-screen{position:absolute;inset:0;bottom:var(--nav);background:var(--bg);z-index:1500;display:none;flex-direction:column;padding:24px 20px;overflow-y:auto}
 #feed-screen.active,#profile-screen.active{display:flex}
 .feed-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-top:calc(10px + env(safe-area-inset-top))}
 .feed-header h2{margin:0;font-size:24px;font-weight:700;font-family:'Unbounded',sans-serif;background:linear-gradient(135deg,#14e0c2,#5eead4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -138,64 +116,27 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .feed-icon{width:48px;height:48px;min-width:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
 .feed-icon svg{width:26px;height:26px}
 .feed-body{flex:1;min-width:0}
-.feed-title{font-weight:600;font-size:15px;margin-bottom:4px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.feed-meta{font-size:12px;color:var(--text-muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.feed-empty{text-align:center;color:var(--text-muted);margin-top:60px;font-size:15px;line-height:1.5}
-.profile-card{position:relative;background:linear-gradient(160deg,rgba(10,22,20,.9),rgba(8,18,16,.96));border:1px solid var(--border-strong);border-radius:24px;padding:40px 20px 20px;text-align:center;margin-bottom:24px;backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;}
-.profile-snow-cap{position:absolute;top:0;left:0;right:0;height:36px;background:radial-gradient(ellipse at 20% 0%,rgba(216,255,248,.25),transparent 50%),radial-gradient(ellipse at 50% 0%,rgba(20,224,194,.15),transparent 50%);border-bottom-left-radius:50% 20px;border-bottom-right-radius:50% 20px;z-index:0;pointer-events:none}
-.profile-snow-cap::before,.profile-snow-cap::after{content:'❄';position:absolute;top:8px;font-size:12px;color:#fff;opacity:.5}
-.profile-snow-cap::before{left:20%}.profile-snow-cap::after{right:20%}
+.feed-title{font-weight:600;font-size:15px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-meta{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-empty{text-align:center;color:var(--muted);margin-top:60px;font-size:15px}
+.profile-card{position:relative;background:linear-gradient(160deg,rgba(10,22,20,.9),rgba(8,18,16,.96));border:1px solid var(--borderS);border-radius:24px;padding:40px 20px 20px;text-align:center;margin-bottom:24px;backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.profile-card::after{content:'🎄';position:absolute;top:8px;right:14px;font-size:20px;opacity:.6;animation:treeSway 3s infinite ease-in-out;z-index:1}
+@keyframes treeSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.profile-snow-cap{position:absolute;top:0;left:0;right:0;height:36px;background:radial-gradient(ellipse at 50% 0%,rgba(20,224,194,.15),transparent 50%);border-bottom-left-radius:50% 20px;border-bottom-right-radius:50% 20px;z-index:0;pointer-events:none}
 .profile-card>*:not(.profile-snow-cap){position:relative;z-index:1}
-.profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#14e0c2,#0ea5a0);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#02120f;font-weight:800;box-shadow:0 8px 24px -5px var(--accent-glow);border:2px solid rgba(216,255,248,.2)}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#14e0c2,#0ea5a0);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#02120f;font-weight:800;box-shadow:0 8px 24px -5px var(--glow)}
 .profile-name-wrapper{position:relative;display:block;margin-bottom:12px;padding:0 20px;text-align:center;width:100%}
-.profile-name{font-size:22px;font-family:'Unbounded',sans-serif;color:var(--accent);text-shadow:0 0 16px var(--accent-glow);word-break:break-all;white-space:normal;position:relative;display:inline-block}
-.profile-name-garland{position:absolute;top:-12px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:6px}
+.profile-name{font-size:22px;font-family:'Unbounded',sans-serif;color:var(--accent);word-break:break-all;position:relative;display:inline-block}
+.profile-name-garland{position:absolute;top:-12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
 .profile-name-garland i{width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
-.profile-name-garland i:nth-child(2){background:#ffd93d}.profile-name-garland i:nth-child(3){background:#ff6b9d}.profile-name-garland i:nth-child(4){background:var(--accent)}.profile-name-garland i:nth-child(5){background:#ffd93d}
-.profile-badge{display:block;margin:10px auto 0 auto;width:max-content;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;background:rgba(20,224,194,.1);border:1px solid var(--accent);text-transform:uppercase;color:var(--accent)}
-.profile-stats{display:flex;justify-content:space-around;width:100%;margin-top:16px;padding-top:16px;padding-bottom:16px;border-top:1px solid var(--border)}
-.profile-stat-value{font-size:20px;font-weight:700;color:var(--text)}
-.profile-stat-label{font-size:11px;color:var(--text-muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.profile-badge{display:block;margin:10px auto 0;width:max-content;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;background:rgba(20,224,194,.1);border:1px solid var(--accent);text-transform:uppercase;color:var(--accent)}
+.profile-stats{display:flex;justify-content:space-around;width:100%;margin-top:16px;padding:16px 0;border-top:1px solid var(--border)}
+.profile-stat-value{font-size:20px;font-weight:700}
+.profile-stat-label{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase}
 .profile-menu{display:flex;flex-direction:column;gap:16px;width:100%}
-.menu-item{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;position:relative;overflow:hidden}
-.menu-item::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);transition:left .4s}
-.menu-item:active::after{left:100%}
+.menu-item{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
 .menu-item.danger{background:rgba(244,63,94,.05);border-color:rgba(244,63,94,.2);color:var(--danger)}
 .menu-item svg{width:20px;height:20px;opacity:.8;flex-shrink:0}
-
-/* АДМИНКА (Вертикальное меню) */
-#admin-panel-content{display:none;margin-top:24px;flex-direction:column;gap:16px;animation:fadeIn .4s ease}
-@keyframes fadeIn {from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-.admin-menu{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
-.admin-menu-btn{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;color:var(--text);font-weight:600;font-size:15px;transition:all .2s}
-.admin-menu-btn:hover{border-color:var(--accent);background:rgba(20,224,194,.05)}
-.admin-menu-btn.active{border-color:var(--accent);background:rgba(20,224,194,.15);color:var(--accent);box-shadow:0 0 15px rgba(20,224,194,.2)}
-.admin-menu-btn svg{width:20px;height:20px}
-#admin-content{display:flex;flex-direction:column;gap:12px}
-.admin-item{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:14px;animation:fadeIn .3s ease}
-.admin-item.banned{opacity:.6;border-color:rgba(244,63,94,.3)}
-.admin-item-clickable{cursor:pointer}
-.admin-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px;width:100%}
-.admin-actions button{padding:14px;border-radius:12px;font-weight:600;font-size:14px;width:100%;transition:transform .2s}
-.admin-actions button:active{transform:scale(.97)}
-.btn-ban{background:rgba(244,63,94,.1);color:var(--danger);border:1px solid rgba(244,63,94,.2)}
-.btn-role{background:rgba(20,224,194,.1);color:var(--accent);border:1px solid rgba(20,224,194,.2)}
-.btn-warn{background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.2)}
-
-#clear-all-btn{width:100%;padding:16px;background:rgba(244,63,94,.1);color:var(--danger);border:1px solid rgba(244,63,94,.2);border-radius:12px;font-weight:600;font-size:15px;margin-top:10px;margin-bottom:16px}
-
-#admin-search-wrapper{margin-bottom:12px;position:relative;display:none}
-#admin-search{width:100%;padding:14px 16px 14px 40px;border-radius:12px;background:rgba(4,10,8,.6);border:1px solid var(--border);color:var(--text);font-size:15px;outline:none}
-#admin-search-icon{position:absolute;left:14px;top:15px;width:18px;height:18px;pointer-events:none;z-index:2}
-
-#search-modal-overlay,#user-profile-modal,#request-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-#search-modal-overlay.active,#user-profile-modal.active,#request-modal.active{display:flex}
-.search-modal{background:linear-gradient(160deg,rgba(10,22,20,.96),rgba(8,18,16,.98));border:1px solid var(--border-strong);border-radius:24px;padding:24px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px;max-height:90vh;overflow-y:auto}
-.search-modal h3{margin:0;text-align:center;font-size:20px;color:var(--text);font-family:'Unbounded',sans-serif}
-.search-modal input{padding:16px;border-radius:14px;border:1px solid rgba(20,224,194,.2);background:rgba(4,10,8,.6);color:var(--text);outline:none;font-size:15px}
-.modal-buttons{display:flex;gap:12px}
-.modal-btn-cancel{flex:1;background:transparent;color:var(--text-muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:600}
-.modal-btn-primary{flex:1;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;padding:15px;border-radius:14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -206,7 +147,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
         <div class="auth-garland"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="auth-header">
             <div class="auth-title">Vinera</div>
-            <div class="auth-subtitle">Новогодний радар</div>
+            <div class="auth-subtitle">Радар БПЛА</div>
         </div>
         <input type="text" id="auth-login" placeholder="Логин" autocomplete="username" maxlength="32">
         <input type="password" id="auth-password" placeholder="Пароль" autocomplete="current-password" maxlength="72">
@@ -219,12 +160,11 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 
 <div id="onboarding-screen">
     <h2>Добро пожаловать</h2>
-    <p>Чтобы видеть события только в вашем городе и ставить метки, нам нужно знать ваше местоположение.</p>
+    <p>Чтобы ставить метки, нам нужно знать ваше местоположение. Метки можно ставить только в своём городе.</p>
     <button class="onboarding-btn" id="onboarding-geo-btn">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         Определить геолокацию
     </button>
-    <button class="onboarding-btn secondary" id="onboarding-manual-btn">Выбрать город вручную</button>
 </div>
 
 <div id="app" style="display:none;">
@@ -263,7 +203,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
         </div>
     </div>
 </div>
-
 <div id="feed-screen">
     <div class="feed-header"><h2>События</h2><div class="feed-filter-badge">За 24 часа</div></div>
     <div id="feed-list"></div>
@@ -297,25 +236,20 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
         <div class="menu-item danger garland-border" id="logout-btn" style="margin-top:40px;"><span>Выйти из аккаунта</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
     </div>
     <div id="admin-panel-content">
-        <!-- НОВОЕ МЕНЮ АДМИНКИ -->
         <div class="admin-menu">
             <button class="admin-menu-btn active garland-border" data-admin-tab="markers">Метки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 7h6l-2 3h-4l1 6-3-2-3 2 1-6H6l-2-3h6l2-7z"/></svg></button>
             <button class="admin-menu-btn garland-border" data-admin-tab="users">Пользователи <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
             <button class="admin-menu-btn garland-border" data-admin-tab="requests">Заявки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></button>
             <button class="admin-menu-btn garland-border" data-admin-tab="mods">Модераторы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
         </div>
-
         <button id="clear-all-btn" class="garland-border">Удалить все метки</button>
-        
         <div id="admin-search-wrapper">
-            <svg id="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <svg id="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
             <input type="text" id="admin-search" placeholder="Поиск по нику..." autocomplete="off">
         </div>
-        
         <div id="admin-content"></div>
     </div>
 </div>
-
 <div id="bottom-nav">
     <button class="nav-btn active garland-border" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Карта</span></button>
     <button class="nav-btn garland-border" data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>События</span></button>
@@ -341,60 +275,51 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
             <div id="modal-user-role" style="display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:rgba(20,224,194,.1);color:var(--accent);border:1px solid var(--border);">USER</div>
         </div>
         <div style="background:rgba(4,10,8,.5);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--border);">
-            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;"><span style="color:var(--text-muted);">Меток на карте:</span><span id="modal-user-markers" style="color:var(--text);font-weight:600;">0</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;"><span style="color:var(--text-muted);">Telegram ID:</span><span id="modal-user-tg" style="color:var(--text);">Нет</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;"><span style="color:var(--text-muted);">Выговоры:</span><span id="modal-user-warns" style="color:var(--text);font-weight:600;">0/3</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;"><span style="color:var(--muted);">Меток на карте:</span><span id="modal-user-markers" style="color:var(--text);font-weight:600;">0</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;"><span style="color:var(--muted);">Telegram ID:</span><span id="modal-user-tg" style="color:var(--text);">Нет</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:500;"><span style="color:var(--muted);">Выговоры:</span><span id="modal-user-warns" style="color:var(--text);font-weight:600;">0/3</span></div>
         </div>
         <div class="admin-actions">
             <button class="btn-ban" id="modal-user-ban-btn">Забанить</button>
             <button class="btn-role" id="modal-user-role-btn">Сделать модератором</button>
             <button class="btn-warn" id="modal-user-warn-btn">Выдать выговор</button>
         </div>
-        <button id="modal-user-close-btn" style="background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:14px;border-radius:12px;font-weight:600;font-size:14px;margin-top:10px;">Закрыть</button>
+        <button id="modal-user-close-btn" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:14px;border-radius:12px;font-weight:600;font-size:14px;margin-top:10px;">Закрыть</button>
     </div>
 </div>
 
 <div id="request-modal">
     <div class="search-modal" style="max-width:340px;">
         <h3>Заявка на метку</h3>
-        <p style="text-align:center;color:var(--text-muted);font-size:13px;margin:0;">Заполните данные для доступа к меткам</p>
-        
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin:0;">Заполните данные для доступа к меткам</p>
         <div>
-            <label style="font-size:12px;color:var(--text-muted);margin-bottom:4px;display:block;">1. Ваш Username / Telegram:</label>
+            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">1. Ваш Username / Telegram:</label>
             <input type="text" id="req-username" placeholder="Например: @username" required style="width:100%;">
         </div>
-        
         <div>
-            <label style="font-size:12px;color:var(--text-muted);margin-bottom:4px;display:block;">2. Ваш город:</label>
+            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">2. Ваш город:</label>
             <input type="text" id="req-city" placeholder="Например: Москва" required style="width:100%;">
         </div>
-        
         <div style="background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);padding:12px;border-radius:12px;font-size:12px;color:#fda4af;line-height:1.4;">
             <b>Внимание!</b> За ложные метки начисляются выговоры. 3 выговора — бан на 7 дней.
         </div>
-
         <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);cursor:pointer;">
             <input type="checkbox" id="req-rules" style="width:18px;height:18px;accent-color:var(--accent);">
             Я ознакомлен с правилами
         </label>
-
         <div class="modal-buttons">
             <button class="modal-btn-cancel" id="req-cancel-btn">Отмена</button>
             <button class="modal-btn-primary" id="req-submit-btn">Отправить</button>
         </div>
     </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
 'use strict';
 const SUPABASE_URL = 'https://hpzemwurwkuthcgmtvlw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_H5gZUb84H06cxMb1OfH5Mg_eIWaikbz';
-
-// 👇 ТВОЙ АДМИНСКИЙ НИК
-const ADMIN_USERNAME = 'Mollu'; 
-
+const ADMIN_USERNAME = 'Mollu';
 const MAX_MARKERS = 2;
 const COOLDOWN_MS = 30000;
 const LIFETIME_MS = 900000;
@@ -415,6 +340,7 @@ let currentMarkerType = null;
 let isPlacingMarker = false;
 let currentCity = null;
 let userCity = null;
+let myGeoCity = null;
 let markersData = [];
 let allMarkersCache = [];
 let feedData = [];
@@ -428,7 +354,6 @@ let myGeo = null;
 let recentMarkerTimes = [];
 let pollInterval = null;
 let cleanupInterval = null;
-let countersInterval = null;
 let isRegisterMode = false;
 let turnstileWidgetId = null;
 let toastTimeout = null;
@@ -439,8 +364,6 @@ let selectedUserData = null;
 let bootstrapped = false;
 let loadMarkersBusy = false;
 let adminSearchTerm = '';
-
-// 🔔 ЗВУК
 let soundEnabled = false;
 let audioCtx = null;
 let lastSirenPlayedAt = 0;
@@ -454,17 +377,14 @@ const METADATA = {
 'Тихо':{color:'#10b981',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>'}
 };
 const dangerTypes = ['Взрыв','Сирена','Ракета','Гул БПЛА','Истребитель'];
-
-// Координаты для проверки РФ
 const RF_BOUNDS = { minLat: 41.0, maxLat: 82.0, minLng: 19.0, maxLng: 180.0 };
 
 function isInRussia(lat, lng) {
     const allowedRegions = [
-        { minLat: 44.0, maxLat: 46.5, minLng: 32.0, maxLng: 36.6 }, // Крым
-        { minLat: 47.0, maxLat: 49.5, minLng: 36.0, maxLng: 40.5 }, // ДНР/ЛНР
-        { minLat: 46.0, maxLat: 48.0, minLng: 32.0, maxLng: 36.0 }  // Запорожье/Херсон
+        { minLat: 44.0, maxLat: 46.5, minLng: 32.0, maxLng: 36.6 },
+        { minLat: 47.0, maxLat: 49.5, minLng: 36.0, maxLng: 40.5 },
+        { minLat: 46.0, maxLat: 48.0, minLng: 32.0, maxLng: 36.0 }
     ];
-
     if (lat >= RF_BOUNDS.minLat && lat <= RF_BOUNDS.maxLat && lng >= RF_BOUNDS.minLng && lng <= RF_BOUNDS.maxLng) {
         return true;
     }
@@ -472,8 +392,7 @@ function isInRussia(lat, lng) {
         return lat >= r.minLat && lat <= r.maxLat && lng >= r.minLng && lng <= r.maxLng;
     });
 }
-
-function initSnow(){
+    function initSnow(){
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
     for (let i = 0; i < 22; i++) {
@@ -501,7 +420,7 @@ function showToast(text, isError) {
     toast.style.opacity = '1';
     toast.style.transform = 'translateX(-50%) translateY(0)';
     toast.style.color = isError ? '#fda4af' : '#fff';
-    toast.style.borderColor = isError ? 'rgba(244,63,94,0.4)' : 'var(--border-strong)';
+    toast.style.borderColor = isError ? 'rgba(244,63,94,0.4)' : 'var(--borderS)';
     if (toastTimeout) clearTimeout(toastTimeout);
     toastTimeout = setTimeout(function () {
         toast.style.opacity = '0';
@@ -524,7 +443,6 @@ function checkTelegramAccess() {
     return true;
 }
 
-// 🔊 ЗВУК
 function initAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -534,23 +452,23 @@ function playSirenSound() {
     if (!soundEnabled) return;
     initAudio();
     if (!audioCtx) return;
-
+    const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-    osc.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 0.5);
-    osc.frequency.linearRampToValueAtTime(400, audioCtx.currentTime + 1.0);
-    osc.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 1.5);
-    osc.frequency.linearRampToValueAtTime(400, audioCtx.currentTime + 2.0);
-    
-    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 2.0);
-
+    osc.frequency.setValueAtTime(300, now);
+    osc.frequency.linearRampToValueAtTime(900, now + 0.8);
+    osc.frequency.linearRampToValueAtTime(300, now + 1.6);
+    osc.frequency.linearRampToValueAtTime(900, now + 2.4);
+    osc.frequency.linearRampToValueAtTime(300, now + 3.2);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.35, now + 0.3);
+    gain.gain.setValueAtTime(0.35, now + 2.9);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 2.0);
+    osc.start(now);
+    osc.stop(now + 3.3);
 }
 
 function speakAlert() {
@@ -569,11 +487,9 @@ function triggerCityAlarm() {
     if (now - lastSirenPlayedAt < 30 * 60 * 1000) return;
     lastSirenPlayedAt = now;
     playSirenSound();
-    setTimeout(function() { speakAlert(); }, 2500);
+    setTimeout(function() { speakAlert(); }, 3500);
 }
-
-// 📱 TURNSTILE
-function initTurnstile() {
+    function initTurnstile() {
     if (!window.turnstile) { setTimeout(initTurnstile, 300); return; }
     const container = document.getElementById('turnstile-container');
     if (!container) { setTimeout(initTurnstile, 300); return; }
@@ -599,14 +515,15 @@ function resetTurnstile() {
         try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
     }
 }
-    function initMap() {
+
+function initMap() {
     map = L.map('map', { zoomControl: false }).setView([55.7558, 37.6173], 5);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'dark-tiles', attribution: '' }).addTo(map);
     layerGroup = L.layerGroup().addTo(map);
     setTimeout(function () { map.invalidateSize(); }, 300);
     map.on('zoomend', function () { drawMarkers(); });
     map.on('click', handleMapClick);
-    
+
     map.on('popupopen', function (e) {
         const authorEl = e.popup.getElement().querySelector('.clickable-author');
         if (authorEl) {
@@ -634,7 +551,11 @@ function showUserLocation(lat, lon) {
 
 function makeIcon(type) {
     const meta = METADATA[type] || METADATA['Гул БПЛА'];
-    return L.divIcon({ className:'', html:'<div class="pulse-marker" style="width:22px;height:22px;background:'+meta.color+';color:'+meta.color+';">'+meta.svg+'</div>', iconSize:[22,22], iconAnchor:[11,11] });
+    return L.divIcon({
+        className:'',
+        html:'<div class="pulse-marker" style="width:22px;height:22px;background:'+meta.color+';color:'+meta.color+';">'+meta.svg+'</div>',
+        iconSize:[22,22], iconAnchor:[11,11]
+    });
 }
 
 function isConfirmed(m) {
@@ -658,6 +579,16 @@ function drawMarkers() {
     Object.keys(markerRefs).forEach(function (k) { delete markerRefs[k]; });
     if (map.getZoom() < 10) return;
     markersData.forEach(function (m) {
+        const meta = METADATA[m.type] || METADATA['Гул БПЛА'];
+        L.circle([m.lat, m.lng], {
+            radius: 200,
+            color: meta.color,
+            fillColor: meta.color,
+            fillOpacity: 0.08,
+            weight: 1,
+            opacity: 0.3,
+            className: 'marker-radius'
+        }).addTo(layerGroup);
         const marker = L.marker([m.lat, m.lng], { icon: makeIcon(m.type) }).addTo(layerGroup);
         marker.bindPopup(popupHtml(m));
         markerRefs[m.id] = marker;
@@ -693,13 +624,9 @@ async function resolveAddress(m) {
         if (markerRefs[m.id]) markerRefs[m.id].setPopupContent(popupHtml(m));
     } catch (e) {}
 }
-
-// 🚀 ПВО АНИМАЦИЯ
-function triggerAirDefense(explosionMarker) {
-    // Ищем ближайший "Гул БПЛА" в радиусе 1.5 км
+    function triggerAirDefense(explosionMarker) {
     let targetDrone = null;
     let minDist = Infinity;
-    
     markersData.forEach(function(m) {
         if (m.type === 'Гул БПЛА') {
             const dist = map.distance([explosionMarker.lat, explosionMarker.lng], [m.lat, m.lng]);
@@ -709,22 +636,14 @@ function triggerAirDefense(explosionMarker) {
             }
         }
     });
-
-    if (!targetDrone) return; // Если рядом нет дрона, ничего не делаем
-
+    if (!targetDrone) return;
     showToast('🎯 ПВО перехватывает цель!', false);
-
-    // 1. Рисуем трассер (линию) от взрыва к дрону
     const tracer = L.polyline([
         [explosionMarker.lat, explosionMarker.lng],
         [targetDrone.lat, targetDrone.lng]
     ], { color: '#f59e0b', weight: 3, className: 'tracer-line' }).addTo(map);
-
-    // 2. Через 0.8 сек удаляем линию и взрываем дрон
     setTimeout(function() {
         map.removeLayer(tracer);
-        
-        // Взрыв на месте дрона
         const droneLatLng = [targetDrone.lat, targetDrone.lng];
         const explosionDiv = document.createElement('div');
         explosionDiv.style.position = 'absolute';
@@ -737,34 +656,25 @@ function triggerAirDefense(explosionMarker) {
         explosionDiv.style.transition = 'all 0.5s ease-out';
         explosionDiv.style.opacity = '1';
         explosionDiv.style.zIndex = '9999';
-
         const point = map.latLngToContainerPoint(droneLatLng);
         explosionDiv.style.left = point.x + 'px';
         explosionDiv.style.top = point.y + 'px';
         document.getElementById('map-container').appendChild(explosionDiv);
-
-        // Анимация расширения взрыва
         setTimeout(function() {
             explosionDiv.style.width = '200px';
             explosionDiv.style.height = '200px';
             explosionDiv.style.opacity = '0';
             explosionDiv.style.transform = 'translate(-50%, -50%) scale(2)';
         }, 50);
-
         setTimeout(function() {
             if (explosionDiv.parentNode) explosionDiv.parentNode.removeChild(explosionDiv);
         }, 600);
-
-        // 3. Удаляем дрон с карты и из базы (но счетчик меток у автора не трогаем)
         if (markerRefs[targetDrone.id]) {
             map.removeLayer(markerRefs[targetDrone.id]);
         }
         supabaseClient.from('vinera_markers').delete().eq('id', targetDrone.id);
-        
-        // Обновляем локальный кэш
         markersData = markersData.filter(function(m) { return m.id !== targetDrone.id; });
         allMarkersCache = allMarkersCache.filter(function(m) { return m.id !== targetDrone.id; });
-        
         showToast('💥 БПЛА уничтожен!', false);
     }, 800);
 }
@@ -772,9 +682,25 @@ function triggerAirDefense(explosionMarker) {
 async function handleMapClick(e) {
     if (!isPlacingMarker || !currentMarkerType) return;
     if (!currentCity) { showToast('Сначала выберите город!', true); return; }
-
     if (!isInRussia(e.latlng.lat, e.latlng.lng)) {
         showToast('Ставить метки можно только на территории РФ!', true);
+        return;
+    }
+    if (!myGeo) {
+        showToast('Определите геолокацию, чтобы ставить метки!', true);
+        return;
+    }
+    if (!myGeoCity) {
+        showToast('Город по гео ещё определяется. Подождите...', true);
+        return;
+    }
+    if (currentCity && currentCity.toLowerCase() !== myGeoCity.toLowerCase()) {
+        showToast('Вы смотрите ' + currentCity + '. Ставить метки можно только в ' + myGeoCity + ' — нажмите «Вернуться на гео».', true);
+        return;
+    }
+    const distToMe = map.distance([myGeo.lat, myGeo.lon], [e.latlng.lat, e.latlng.lng]);
+    if (distToMe > 80000) {
+        showToast('Слишком далеко от вашего гео. Ставьте метки в своём городе.', true);
         return;
     }
     
@@ -782,7 +708,6 @@ async function handleMapClick(e) {
     let userBanUntil = null;
     let userIsBanned = false;
     let dbTelegramId = null;
-    
     try {
         const { data } = await supabaseClient.from('profiles').select('is_approved, ban_until, is_banned, telegram_id').eq('username', currentUser).single();
         dbApproved = data && data.is_approved;
@@ -790,15 +715,12 @@ async function handleMapClick(e) {
         userIsBanned = data ? data.is_banned : false;
         dbTelegramId = data ? data.telegram_id : null;
     } catch(err) {}
-
     if (!dbTelegramId && currentUser !== ADMIN_USERNAME) {
         showToast('Ошибка: У вашего аккаунта нет Telegram ID!', true);
         return;
     }
-
     if (userIsBanned) { showToast('Ваш аккаунт заблокирован!', true); return; }
     if (userBanUntil && new Date(userBanUntil) > new Date()) { showToast('Вы забанены! Причина: фейк метки', true); return; }
-
     if (!dbApproved && currentUser !== ADMIN_USERNAME) {
         showToast('Вы не одобрены! Подайте заявку в профиле.', true);
         isPlacingMarker = false;
@@ -807,14 +729,12 @@ async function handleMapClick(e) {
         window.switchTab('profile');
         return;
     }
-
     const cd = canPlaceMarker();
     if (!cd.allowed) { showToast('⏳ Подождите '+cd.wait+' сек.', true); return; }
     showToast('Сохранение...');
     
     const m = { type: currentMarkerType, lat: e.latlng.lat, lng: e.latlng.lng, city: currentCity, region: null, author: currentUser, address: 'определяется...' };
     const result = await supabaseClient.from('vinera_markers').insert([m]).select().single();
-    
     if (result.error) { showToast('Ошибка: ' + result.error.message, true); return; }
     
     const data = result.data;
@@ -824,12 +744,16 @@ async function handleMapClick(e) {
     drawMarkers();
     updateCityStatus();
     checkAlerts();
-
-    // 🚀 ЗАПУСК ПВО, если это Взрыв
+    checkAreaThreats();
+    try {
+        const { data: prof } = await supabaseClient.from('profiles').select('total_markers').eq('username', currentUser).single();
+        const newTotal = (prof && prof.total_markers ? prof.total_markers : 0) + 1;
+        await supabaseClient.from('profiles').update({ total_markers: newTotal }).eq('username', currentUser);
+    } catch(e) { console.warn('total_markers update failed', e); }
+    
     if (data.type === 'Взрыв') {
         triggerAirDefense(data);
     }
-    
     (async function () {
         const geo = await reverseGeocode(e.latlng.lat, e.latlng.lng, 12);
         if (geo && geo.address) {
@@ -850,34 +774,29 @@ async function handleMapClick(e) {
     document.querySelectorAll('.marker-btn').forEach(function (b) { b.classList.remove('selected'); });
     showToast('Метка поставлена');
 }
-
-async function loadMarkers() {
+    async function loadMarkers() {
     if (isLoggedOut || !supabaseClient || loadMarkersBusy) return;
     loadMarkersBusy = true;
     showSpinner(true);
     try {
         const { data, error } = await supabaseClient.from('vinera_markers').select('*').order('created_at', { ascending: false });
         if (error) throw error;
-        
         const now = Date.now();
         allMarkersCache = (data || []).filter(function (m) {
             return (now - new Date(m.created_at).getTime()) < LIFETIME_MS;
         });
-        
         markersData = allMarkersCache.filter(function (m) {
             const isMyCity = !userCity || (m.city && m.city.toLowerCase().includes(userCity.toLowerCase()));
             const justPlaced = (now - new Date(m.created_at).getTime()) < 10000;
             return isMyCity || justPlaced;
         });
-        
         const oneDayAgo = now - 24*60*60*1000;
         feedData = (data || []).filter(function (m) { return new Date(m.created_at).getTime() > oneDayAgo; });
-        
         drawMarkers();
         updateCityStatus();
         renderFeed();
         checkAlerts();
-        
+        checkAreaThreats();
         if (adminOpen && adminTab === 'users') renderAdmin();
     } catch (err) {
         showToast('Ошибка загрузки: ' + (err.message || err), true);
@@ -923,33 +842,28 @@ function updateCityStatus() {
     if (!box) return;
     const nameEl = box.querySelector('.city-name');
     const stateEl = box.querySelector('.city-state');
-    nameEl.textContent = (currentCity || 'Город не выбран').toUpperCase();
+    const isMyCity = myGeoCity && currentCity && currentCity.toLowerCase() === myGeoCity.toLowerCase();
+    nameEl.textContent = (currentCity || 'Город не выбран').toUpperCase() + (isMyCity ? ' ✓' : ' 👁');
     if (!currentCity) { stateEl.textContent = '—'; box.classList.remove('danger'); return; }
-    
     const types = markersData.filter(function (m) {
         return m.city && currentCity && m.city.toLowerCase().includes(currentCity.toLowerCase());
     }).map(function (m) { return m.type; });
-    
     const res = pluralizeStatus(types);
     stateEl.textContent = res.text;
     box.classList.toggle('danger', res.danger);
 }
-
-function checkAlerts() {
+    function checkAlerts() {
     const container = document.getElementById('alerts-container');
     if (!container) return;
     container.innerHTML = '';
     if (!currentCity) return;
-    
     const cityThreats = markersData.filter(function (m) {
         return m.city && currentCity && m.city.toLowerCase().includes(currentCity.toLowerCase()) && m.type !== 'Тихо';
     });
-    
     const cityRocket = cityThreats.filter(function (m) { return m.type === 'Ракета'; }).length;
     const citySiren  = cityThreats.filter(function (m) { return m.type === 'Сирена'; }).length;
     const cityBpla   = cityThreats.filter(function (m) { return m.type === 'Гул БПЛА'; }).length;
     const cityExp    = cityThreats.filter(function (m) { return m.type === 'Взрыв'; }).length;
-    
     let alertsHtml = '';
     if (cityRocket >= 1) alertsHtml += '<div class="alert-card rocket-city"><div class="alert-dot"></div><div class="alert-text"><span>В вашем городе ракетная опасность</span></div></div>';
     if (citySiren >= 1) alertsHtml += '<div class="alert-card siren-city"><div class="alert-dot"></div><div class="alert-text"><span>В городе воют сирены</span></div></div>';
@@ -959,12 +873,10 @@ function checkAlerts() {
         alertsHtml += '<div class="alert-card info"><div class="alert-dot"></div><div class="alert-text"><span>В городе беспилотная опасность</span></div></div>';
     }
     if (cityExp >= 2 && cityBpla >= 2) alertsHtml += '<div class="alert-card critical"><div class="alert-dot"></div><div class="alert-text"><span>Критическая опасность</span></div></div>';
-    
     const currentMarker = markersData.find(function (m) {
         return m.city && currentCity && m.city.toLowerCase().includes(currentCity.toLowerCase());
     });
     const currentRegion = currentMarker ? currentMarker.region : null;
-    
     if (currentRegion) {
         const regionThreats = markersData.filter(function (m) { return m.region === currentRegion && dangerTypes.indexOf(m.type) !== -1; });
         const regionRocket = regionThreats.filter(function (m) { return m.type === 'Ракета'; });
@@ -973,60 +885,79 @@ function checkAlerts() {
         if (regionBpla.length >= 1 && cityBpla === 0) alertsHtml += '<div class="alert-card info"><div class="alert-dot"></div><div class="alert-text"><span>БПЛА по области</span><span class="alert-more">± 50 км</span></div></div>';
     }
     container.innerHTML = alertsHtml;
-
-    if (citySiren >= 1 || cityRocket >= 1) {
+    if (citySiren >= 1) {
         triggerCityAlarm();
     }
+}
+
+function checkAreaThreats() {
+    if (!myGeo || !markersData.length) return;
+    const container = document.getElementById('alerts-container');
+    if (!container) return;
+    const threats = markersData.filter(function(m) {
+        if (m.type !== 'Гул БПЛА' && m.type !== 'Ракета') return false;
+        const dist = map.distance([myGeo.lat, myGeo.lon], [m.lat, m.lng]);
+        return dist <= 50000;
+    });
+    if (threats.length === 0) return;
+    threats.sort(function(a, b) {
+        const da = map.distance([myGeo.lat, myGeo.lon], [a.lat, a.lng]);
+        const db = map.distance([myGeo.lat, myGeo.lon], [b.lat, b.lng]);
+        return da - db;
+    });
+    const nearest = threats[0];
+    const distKm = (map.distance([myGeo.lat, myGeo.lon], [nearest.lat, nearest.lng]) / 1000).toFixed(1);
+    const typeName = nearest.type === 'Гул БПЛА' ? 'БПЛА' : 'ракет';
+    const old = document.getElementById('area-threat-alert');
+    if (old) old.remove();
+    const div = document.createElement('div');
+    div.id = 'area-threat-alert';
+    div.className = 'alert-card critical';
+    div.style.marginTop = '8px';
+    div.innerHTML = '<div class="alert-dot"></div><div class="alert-text"><span>В вашей области опасность по ' + typeName + '!</span><span class="alert-more">± ' + distKm + ' км</span></div>';
+    container.appendChild(div);
 }
 
 async function checkSession() {
     if (!supabaseClient) return;
     const { data, error } = await supabaseClient.auth.getSession();
-    
     if (!data || !data.session) { showAuthScreen(); return; }
-    
     let profile = null;
     try {
         const { data: p } = await supabaseClient.from('profiles').select('*').eq('id', data.session.user.id).maybeSingle();
         profile = p;
     } catch(e) { console.warn('Ошибка профиля:', e); }
-    
     if (!profile) {
         const tgUser = tg ? (tg.initDataUnsafe && tg.initDataUnsafe.user) : null;
         const email = data.session.user.email || '';
         let loginFromEmail = email.includes('@vinera.app') ? email.split('@')[0] : 'user_' + Math.floor(Math.random()*10000);
-
         if (!tgUser && loginFromEmail !== ADMIN_USERNAME) {
             showToast('Вход только через Telegram!', true);
             await supabaseClient.auth.signOut();
             showAuthScreen();
             return;
         }
-
-        await supabaseClient.from('profiles').insert({ 
-            id: data.session.user.id, 
-            username: loginFromEmail, 
-            role: 'user', 
-            is_banned: false, 
+        await supabaseClient.from('profiles').insert({
+            id: data.session.user.id,
+            username: loginFromEmail,
+            role: 'user',
+            is_banned: false,
             is_approved: false,
             telegram_id: tgUser ? tgUser.id : 999999999
         });
         const { data: newProfile } = await supabaseClient.from('profiles').select('*').eq('id', data.session.user.id).maybeSingle();
         profile = newProfile;
     }
-    
     if (!profile || !profile.username) {
         showToast('Ошибка: Профиль не найден в базе', true);
         await supabaseClient.auth.signOut();
         showAuthScreen();
         return;
     }
-
     currentUser = profile.username;
     currentBanned = !!profile.is_banned;
     banUntil = profile.ban_until || null;
     isApproved = !!profile.is_approved;
-    
     if (currentUser === ADMIN_USERNAME) {
         currentRole = 'admin';
         currentBanned = false;
@@ -1034,9 +965,8 @@ async function checkSession() {
     } else if (profile.role === 'moderator') {
         currentRole = 'moderator';
     } else {
-        currentRole = 'user'; 
+        currentRole = 'user';
     }
-    
     if (banUntil && new Date(banUntil) > new Date()) {
         currentBanned = true;
     } else if (banUntil && new Date(banUntil) <= new Date()) {
@@ -1044,7 +974,6 @@ async function checkSession() {
         currentBanned = false;
         banUntil = null;
     }
-
     if (currentBanned) {
         if (!banUntil) {
             await supabaseClient.auth.signOut();
@@ -1058,10 +987,10 @@ async function checkSession() {
             }, 500);
         }
     }
-    
     const savedCity = localStorage.getItem('vinera_city');
     const savedGeo = localStorage.getItem('vinera_geo');
-    
+    const savedGeoCity = localStorage.getItem('vinera_geo_city');
+    if (savedGeoCity) myGeoCity = savedGeoCity;
     if (!savedCity && currentUser !== ADMIN_USERNAME) {
         document.getElementById('auth-screen').style.display = 'none';
         document.getElementById('onboarding-screen').classList.add('active');
@@ -1069,15 +998,23 @@ async function checkSession() {
         document.getElementById('auth-screen').style.display = 'none';
         document.getElementById('app').style.display = 'block';
         userCity = savedCity; currentCity = savedCity;
-        
         if (!map) initMap();
         setTimeout(function () { if (map) map.invalidateSize(); }, 200);
-        
         if (savedGeo) {
             try {
                 const g = JSON.parse(savedGeo);
                 myGeo = { lat:g.lat, lon:g.lon };
                 if (map) { map.setView([g.lat, g.lon], 13); showUserLocation(g.lat, g.lon); }
+                if (!myGeoCity) {
+                    reverseGeocode(g.lat, g.lon, 10).then(function(geo) {
+                        if (geo && geo.address) {
+                            const a = geo.address;
+                            myGeoCity = a.city || a.town || a.village || a.municipality || a.county || null;
+                            if (myGeoCity) localStorage.setItem('vinera_geo_city', myGeoCity);
+                            console.log('Твой город по гео:', myGeoCity);
+                        }
+                    });
+                }
             } catch (e) {}
         }
         if (navigator.geolocation && !myGeo) {
@@ -1089,32 +1026,62 @@ async function checkSession() {
         }
         updateCityStatus();
         await loadMarkers();
+        setTimeout(async function() {
+            try {
+                const { data: req } = await supabaseClient.from('marker_requests')
+                    .select('status, updated_at')
+                    .eq('author', currentUser)
+                    .order('created_at', { ascending: false })
+                    .limit(1)
+                    .maybeSingle();
+                if (req && req.status === 'approved') {
+                    const toast = document.getElementById('status-toast');
+                    if (toast) {
+                        toast.innerHTML = '✅ Ваша заявка одобрена! Теперь вы можете ставить метки.';
+                        toast.style.opacity = '1';
+                        toast.style.transform = 'translateX(-50%) translateY(0)';
+                        toast.style.color = '#14e0c2';
+                        toast.style.borderColor = 'rgba(20,224,194,0.6)';
+                        setTimeout(function() {
+                            toast.style.opacity = '0';
+                            toast.style.transform = 'translateX(-50%) translateY(-10px)';
+                        }, 5000);
+                    }
+                } else if (req && req.status === 'rejected') {
+                    const toast = document.getElementById('status-toast');
+                    if (toast) {
+                        toast.innerHTML = '❌ Ваша заявка отклонена.';
+                        toast.style.opacity = '1';
+                        toast.style.transform = 'translateX(-50%) translateY(0)';
+                        toast.style.color = '#fda4af';
+                        toast.style.borderColor = 'rgba(244,63,94,0.6)';
+                        setTimeout(function() {
+                            toast.style.opacity = '0';
+                            toast.style.transform = 'translateX(-50%) translateY(-10px)';
+                        }, 5000);
+                    }
+                }
+            } catch(e) {}
+        }, 1000);
     }
     await renderProfile();
 }
-
-async function renderProfile() {
+    async function renderProfile() {
     document.getElementById('profile-name').innerHTML = (currentUser || 'user') + '<div class="santa-hat" style="top:-15px; right:-25px; width:28px; height:28px;"></div>';
     document.getElementById('profile-avatar-letter').textContent = (currentUser || 'U').charAt(0).toUpperCase();
-    
     let totalMyMarkers = 0;
     try {
-        const { count } = await supabaseClient.from('vinera_markers').select('*', { count:'exact', head:true }).eq('author', currentUser);
-        totalMyMarkers = count || 0;
+        const { data: prof } = await supabaseClient.from('profiles').select('total_markers').eq('username', currentUser).maybeSingle();
+        totalMyMarkers = (prof && prof.total_markers) ? prof.total_markers : 0;
     } catch(e) {}
-    
     document.getElementById('profile-stat-markers').textContent = totalMyMarkers;
-    
     let roleText = 'ПОЛЬЗОВАТЕЛЬ';
     if (currentRole === 'admin') roleText = 'АДМИНИСТРАТОР';
     else if (currentRole === 'moderator') roleText = 'МОДЕРАТОР';
-    
     document.getElementById('profile-role-badge').textContent = roleText;
     document.getElementById('profile-stat-role').textContent = currentRole;
-    
     const adminBtn = document.getElementById('admin-toggle-btn');
     if (adminBtn) adminBtn.style.display = (currentRole === 'admin' || currentRole === 'moderator') ? 'flex' : 'none';
-
     const reqBtn = document.getElementById('profile-request-btn');
     if (reqBtn) {
         if (isApproved) reqBtn.style.display = 'none';
@@ -1125,7 +1092,6 @@ async function renderProfile() {
 function showAuthScreen() {
     document.getElementById('auth-screen').style.display = 'flex';
     document.getElementById('app').style.display = 'none';
-    
     const container = document.getElementById('turnstile-container');
     if (container) container.innerHTML = '';
     turnstileWidgetId = null;
@@ -1142,58 +1108,51 @@ async function handleAuth() {
     const login = document.getElementById('auth-login').value.trim().toLowerCase();
     const password = document.getElementById('auth-password').value;
     const errEl = document.getElementById('auth-error');
-    
     if (!login || !password) { showAuthError('Введите логин и пароль'); return; }
     if (login.length < 3) { showAuthError('Логин не короче 3 символов'); return; }
     if (!/^[a-z0-9_]+$/.test(login)) { showAuthError('Только латиница, цифры, _'); return; }
     if (password.length < 6) { showAuthError('Пароль не короче 6 символов'); return; }
-    
     const btn = document.getElementById('auth-btn');
     btn.disabled = true;
     btn.textContent = 'Подождите...';
     errEl.style.display = 'none';
-    
     const email = login + '@vinera.app';
-    
     try {
         if (isRegisterMode) {
             const tgUser = tg ? (tg.initDataUnsafe && tg.initDataUnsafe.user) : null;
-            
             if (tgUser) {
                 const { count, error: countErr } = await supabaseClient.from('profiles').select('*', { count: 'exact', head: true }).eq('telegram_id', tgUser.id);
                 if (countErr) throw countErr;
                 if (count >= 3) throw new Error('Лимит аккаунтов исчерпан (макс. 3 на 1 Telegram).');
             }
-            
-            const { data, error } = await supabaseClient.auth.signUp({ 
-                email: email, 
-                password: password, 
-                options: { 
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+                options: {
                     captchaToken: window.turnstileToken,
-                    data: { 
+                    data: {
                         username: login,
                         telegram_id: tgUser ? tgUser.id : null
-                    } 
-                } 
+                    }
+                }
             });
             if (error) throw error;
-            
             if (data.user) {
                 await new Promise(r => setTimeout(r, 400));
-                await supabaseClient.from('profiles').upsert({ 
-                    id: data.user.id, 
-                    username: login, 
-                    role: 'user', 
-                    is_banned: false, 
+                await supabaseClient.from('profiles').upsert({
+                    id: data.user.id,
+                    username: login,
+                    role: 'user',
+                    is_banned: false,
                     is_approved: false,
-                    telegram_id: tgUser ? tgUser.id : null 
+                    telegram_id: tgUser ? tgUser.id : null
                 });
             }
         } else {
-            const { error } = await supabaseClient.auth.signInWithPassword({ 
-                email: email, 
-                password: password, 
-                options: { captchaToken: window.turnstileToken } 
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password,
+                options: { captchaToken: window.turnstileToken }
             });
             if (error) throw error;
         }
@@ -1218,28 +1177,18 @@ function toggleAuthMode() {
     isLoggedOut = true;
     if (pollInterval) clearInterval(pollInterval);
     if (cleanupInterval) clearInterval(cleanupInterval);
-    if (countersInterval) clearInterval(countersInterval);
     await supabaseClient.auth.signOut();
     localStorage.removeItem('vinera_city');
     localStorage.removeItem('vinera_geo');
+    localStorage.removeItem('vinera_geo_city');
     currentUser = null; currentRole = 'user'; currentBanned = false; banUntil = null; isApproved = false;
-    userCity = null; currentCity = null; markersData = []; allMarkersCache = []; feedData = []; recentMarkerTimes = [];
+    userCity = null; currentCity = null; myGeoCity = null; markersData = []; allMarkersCache = []; feedData = []; recentMarkerTimes = [];
     myGeo = null; isPlacingMarker = false; currentMarkerType = null;
     drawMarkers();
     isLoggedOut = false;
     bootstrapped = false;
     await checkSession();
     bootstrap();
-}
-
-async function updateCounters() {
-    if (isLoggedOut || !supabaseClient) return;
-    try {
-        const fiveMinAgo = new Date(Date.now() - 5*60*1000).toISOString();
-        const { count } = await supabaseClient.from('profiles').select('*', { count:'exact', head:true }).gt('last_seen_at', fiveMinAgo);
-        const o = document.getElementById('online-count');
-        if (o && count !== null) o.textContent = count;
-    } catch (e) {}
 }
 
 window.requestGeoLocation = function () {
@@ -1257,8 +1206,9 @@ window.requestGeoLocation = function () {
                 const a = data.address;
                 city = a.city || a.town || a.village || a.municipality || a.county || 'Ваш город';
             }
-            userCity = city; currentCity = city;
+            userCity = city; currentCity = city; myGeoCity = city;
             localStorage.setItem('vinera_city', city);
+            localStorage.setItem('vinera_geo_city', city);
             showToast('Город определен: ' + city);
             document.getElementById('onboarding-screen').classList.remove('active');
             document.getElementById('app').style.display = 'block';
@@ -1280,13 +1230,22 @@ window.showManualCitySearch = function () {
     if (!map) initMap();
     setTimeout(function () { if (map) map.invalidateSize(); }, 200);
     window.openSearchModal();
-    showToast('Выберите город в поиске');
+    showToast('Выберите город для просмотра (ставить метки нельзя)');
 };
 
 window.backToGeo = function () {
     if (!myGeo) { showToast('Ваше гео не определено', true); return; }
     if (map) map.setView([myGeo.lat, myGeo.lon], 13);
-    showToast('Вы вернулись на своё гео');
+    if (myGeoCity) {
+        currentCity = myGeoCity;
+        userCity = myGeoCity;
+        localStorage.setItem('vinera_city', myGeoCity);
+        updateCityStatus();
+        showToast('Вы вернулись на своё гео: ' + myGeoCity);
+    } else {
+        showToast('Вы вернулись на своё гео');
+    }
+    loadMarkers();
 };
 
 window.openSearchModal = function () {
@@ -1311,16 +1270,17 @@ window.searchCityFromModal = async function () {
             const cityName = data[0].display_name.split(',')[0].trim();
             if (map) map.setView([lat, lon], 12);
             showToast('Найден: ' + cityName);
-            currentCity = cityName; userCity = cityName;
-            localStorage.setItem('vinera_city', userCity);
+            currentCity = cityName;
             updateCityStatus();
             window.closeSearchModal();
             await loadMarkers();
+            if (myGeoCity && cityName.toLowerCase() !== myGeoCity.toLowerCase()) {
+                showToast('Просмотр: ' + cityName + '. Ставить метки можно только в ' + myGeoCity, true);
+            }
         } else { showToast('Город не найден', true); }
     } catch (e) { showToast('Ошибка поиска', true); }
 };
-
-window.shareRadar = function () {
+    window.shareRadar = function () {
     const url = 'https://t.me/VineraRadarr';
     if (navigator.share) {
         navigator.share({ title:'Vinera Radar', text:'Следи за воздушной обстановкой!', url:url }).catch(function () {});
@@ -1400,18 +1360,15 @@ function switchAdminTab(tab) {
     document.querySelectorAll('.admin-menu-btn').forEach(function(btn) {
         btn.classList.toggle('active', btn.getAttribute('data-admin-tab') === tab);
     });
-
     const isAdmin = (currentUser === ADMIN_USERNAME);
     document.getElementById('clear-all-btn').style.display = (tab === 'markers' && isAdmin) ? 'block' : 'none';
     document.getElementById('admin-search-wrapper').style.display = tab === 'users' ? 'block' : 'none';
-    
     adminSearchTerm = '';
     const si = document.getElementById('admin-search');
     if (si) si.value = '';
     renderAdmin();
 }
-
-async function clearAllMarkers() {
+    async function clearAllMarkers() {
     if (currentUser !== ADMIN_USERNAME) { showToast('Нет прав!', true); return; }
     if (!window.confirm('Удалить ВСЕ метки с карты?')) return;
     const btn = document.getElementById('clear-all-btn');
@@ -1432,17 +1389,14 @@ async function clearAllMarkers() {
 async function renderAdmin() {
     const content = document.getElementById('admin-content');
     if (!content) return;
-    content.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:20px;">Загрузка...</div>';
-    
+    content.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Загрузка...</div>';
     const isAdmin = (currentUser === ADMIN_USERNAME);
     const isMod = isAdmin || currentRole === 'moderator';
-
     if (!isMod) { content.innerHTML = 'Нет прав'; return; }
-
     if (adminTab === 'mods') {
         const { data: mods, error } = await supabaseClient.from('profiles').select('*').eq('role', 'moderator').order('username');
         if (error) { content.innerHTML = 'Ошибка: ' + error.message; return; }
-        if (!mods || mods.length === 0) { content.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted)">Модераторов нет</div>'; return; }
+        if (!mods || mods.length === 0) { content.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted)">Модераторов нет</div>'; return; }
         content.innerHTML = '';
         mods.forEach(function (m) {
             const item = document.createElement('div');
@@ -1453,29 +1407,26 @@ async function renderAdmin() {
         });
         return;
     }
-
     if (adminTab === 'requests') {
         const { data: reqs, error } = await supabaseClient.from('marker_requests').select('*').eq('status', 'pending').order('created_at', { ascending: true });
         if (error) { content.innerHTML = 'Ошибка: ' + error.message; return; }
-        if (!reqs || reqs.length === 0) { content.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted)">Нет новых заявок</div>'; return; }
-        
+        if (!reqs || reqs.length === 0) { content.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted)">Нет новых заявок</div>'; return; }
         content.innerHTML = '';
         reqs.forEach(function (r) {
             const item = document.createElement('div');
             item.className = 'admin-item';
-            item.innerHTML = '<b>Ник: '+escapeHtml(r.author)+'</b><div style="font-size:12px;color:var(--text-muted);margin:6px 0;">Город: '+escapeHtml(r.city||'—')+'<br>Контакт: '+escapeHtml(r.address||'—')+'</div><div style="display:flex;gap:8px;"><button onclick="window.approveReq(\''+r.id+'\')" style="flex:1;padding:10px;background:rgba(20,224,194,0.1);color:var(--accent);border:1px solid var(--accent);border-radius:8px;font-weight:600;">Одобрить</button><button onclick="window.rejectReq(\''+r.id+'\')" style="flex:1;padding:10px;background:rgba(244,63,94,0.1);color:var(--danger);border:1px solid var(--danger);border-radius:8px;font-weight:600;">Отклонить</button></div>';
+            item.innerHTML = '<b>Ник: '+escapeHtml(r.author)+'</b><div style="font-size:12px;color:var(--muted);margin:6px 0;">Город: '+escapeHtml(r.city||'—')+'<br>Контакт: '+escapeHtml(r.address||'—')+'</div><div style="display:flex;gap:8px;"><button onclick="window.approveReq(\''+r.id+'\')" style="flex:1;padding:10px;background:rgba(20,224,194,0.1);color:var(--accent);border:1px solid var(--accent);border-radius:8px;font-weight:600;">Одобрить</button><button onclick="window.rejectReq(\''+r.id+'\')" style="flex:1;padding:10px;background:rgba(244,63,94,0.1);color:var(--danger);border:1px solid var(--danger);border-radius:8px;font-weight:600;">Отклонить</button></div>';
             content.appendChild(item);
         });
         return;
     }
-    
     if (adminTab === 'markers') {
-        if (markersData.length === 0) { content.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:20px;">Активных меток нет</div>'; return; }
+        if (markersData.length === 0) { content.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Активных меток нет</div>'; return; }
         content.innerHTML = '';
         markersData.forEach(function (m) {
             const item = document.createElement('div');
             item.className = 'admin-item';
-            item.innerHTML = '<b>'+escapeHtml(m.type)+'</b> — '+escapeHtml(m.city||'—')+'<div style="color:var(--text-muted);font-size:12px;margin-top:6px;">'+escapeHtml(m.address||'...')+' · Автор: <b>'+escapeHtml(m.author||'—')+'</b></div><button data-del="'+m.id+'" class="btn-ban" style="margin-top:12px;width:100%;">Удалить</button>';
+            item.innerHTML = '<b>'+escapeHtml(m.type)+'</b> — '+escapeHtml(m.city||'—')+'<div style="color:var(--muted);font-size:12px;margin-top:6px;">'+escapeHtml(m.address||'...')+' · Автор: <b>'+escapeHtml(m.author||'—')+'</b></div><button data-del="'+m.id+'" class="btn-ban" style="margin-top:12px;width:100%;">Удалить</button>';
             content.appendChild(item);
         });
         content.querySelectorAll('button[data-del]').forEach(function (btn) {
@@ -1484,10 +1435,8 @@ async function renderAdmin() {
     } else {
         const { data: users, error: userErr } = await supabaseClient.from('profiles').select('*').order('created_at', { ascending: false }).limit(5000);
         if (userErr) { content.innerHTML = '<div style="color:var(--danger)">Ошибка: '+escapeHtml(userErr.message)+'</div>'; return; }
-        
         const { data: allMarkers, error: markErr } = await supabaseClient.from('vinera_markers').select('author');
         if (markErr) { content.innerHTML = '<div style="color:var(--danger)">Ошибка: '+escapeHtml(markErr.message)+'</div>'; return; }
-        
         const filteredUsers = (users || []).filter(function(u) {
             if (u.username === ADMIN_USERNAME) return false;
             if (!adminSearchTerm) return true;
@@ -1495,12 +1444,10 @@ async function renderAdmin() {
             const tgId = String(u.telegram_id || '');
             return uname.includes(adminSearchTerm) || tgId.includes(adminSearchTerm);
         });
-
         if (filteredUsers.length === 0) {
-            content.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:20px;">Не найдено</div>';
+            content.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Не найдено</div>';
             return;
         }
-
         filteredUsers.sort(function(a, b) {
             if (a.is_banned && !b.is_banned) return 1;
             if (!a.is_banned && b.is_banned) return -1;
@@ -1508,20 +1455,18 @@ async function renderAdmin() {
             const countB = (allMarkers || []).filter(function(m) { return m.author === b.username; }).length;
             return countB - countA;
         });
-
         content.innerHTML = '';
         filteredUsers.forEach(function (u) {
             const realMarkers = (allMarkers || []).filter(function (m) { return m.author === u.username; }).length;
             const item = document.createElement('div');
             item.className = 'admin-item admin-item-clickable' + (u.is_banned ? ' banned' : '');
-            item.innerHTML = '<div style="display:flex;justify-content:space-between;"><b>'+escapeHtml(u.username||'без имени')+'</b>'+(u.is_banned ? '<span style="color:var(--danger);font-size:10px;border:1px solid var(--danger);padding:2px 6px;border-radius:6px;">[БАН]</span>' : '')+'</div><div style="color:var(--text-muted);font-size:12px;margin-top:6px;">Меток: '+realMarkers+' · Роль: '+escapeHtml(u.role||'user')+' · '+(u.is_approved ? '✅' : '⏳')+' · Выг: '+(u.warnings||0)+'</div><div style="font-size:11px;color:#666;margin-top:8px;text-align:right;">Нажмите для управления →</div>';
+            item.innerHTML = '<div style="display:flex;justify-content:space-between;"><b>'+escapeHtml(u.username||'без имени')+'</b>'+(u.is_banned ? '<span style="color:var(--danger);font-size:10px;border:1px solid var(--danger);padding:2px 6px;border-radius:6px;">[БАН]</span>' : '')+'</div><div style="color:var(--muted);font-size:12px;margin-top:6px;">Меток: '+realMarkers+' · Роль: '+escapeHtml(u.role||'user')+' · '+(u.is_approved ? '✅' : '⏳')+' · Выг: '+(u.warnings||0)+'</div><div style="font-size:11px;color:#666;margin-top:8px;text-align:right;">Нажмите для управления →</div>';
             item.onclick = function () { openUserProfileModal(u); };
             content.appendChild(item);
         });
     }
 }
-
-async function deleteMarker(id) {
+    async function deleteMarker(id) {
     const reason = window.prompt('Причина удаления:');
     if (reason === null) return;
     if (!reason.trim()) { window.alert('Причина обязательна!'); return; }
@@ -1539,34 +1484,27 @@ function openUserProfileModal(u) {
     selectedUserData = u;
     document.getElementById('modal-user-avatar').textContent = (u.username || 'U').charAt(0).toUpperCase();
     document.getElementById('modal-user-name').textContent = u.username || 'Без имени';
-    
     let roleText = 'ПОЛЬЗОВАТЕЛЬ';
     if (u.role === 'admin') roleText = 'АДМИНИСТРАТОР';
     else if (u.role === 'moderator') roleText = 'МОДЕРАТОР';
     document.getElementById('modal-user-role').textContent = roleText;
-    
     document.getElementById('modal-user-markers').textContent = '...';
     document.getElementById('modal-user-tg').textContent = u.telegram_id || 'Нет';
     document.getElementById('modal-user-warns').textContent = (u.warnings || 0) + '/3';
-
     supabaseClient.from('vinera_markers').select('*', { count:'exact', head:true }).eq('author', u.username).then(function(res) {
         document.getElementById('modal-user-markers').textContent = res.count || 0;
     });
-
     const banBtn = document.getElementById('modal-user-ban-btn');
     const roleBtn = document.getElementById('modal-user-role-btn');
     const warnBtn = document.getElementById('modal-user-warn-btn');
-    
     const isAdmin = (currentUser === ADMIN_USERNAME);
     const isMod = isAdmin || currentRole === 'moderator';
-
     if (isMod) {
         banBtn.style.display = 'block';
         banBtn.textContent = u.is_banned ? 'Разбанить' : 'Забанить';
     } else {
         banBtn.style.display = 'none';
     }
-
     if (isAdmin) {
         roleBtn.style.display = 'block';
         warnBtn.style.display = 'block';
@@ -1575,7 +1513,6 @@ function openUserProfileModal(u) {
         roleBtn.style.display = 'none';
         warnBtn.style.display = 'none';
     }
-
     document.getElementById('user-profile-modal').classList.add('active');
 }
 
@@ -1584,8 +1521,7 @@ function closeUserProfileModal() {
     selectedUserId = null;
     selectedUserData = null;
 }
-
-async function toggleBanFromModal() {
+    async function toggleBanFromModal() {
     if (!selectedUserId || !selectedUserData) return;
     const isAdmin = (currentUser === ADMIN_USERNAME);
     if (!isAdmin) { showToast('Нет прав!', true); return; }
@@ -1613,10 +1549,8 @@ async function warnUserFromModal() {
     if (currentUser !== ADMIN_USERNAME) { showToast('Только админ может выдавать выговоры!', true); return; }
     const currentWarns = selectedUserData.warnings || 0;
     const newWarns = currentWarns + 1;
-    
     let banUntilDate = null;
     let isBanned = false;
-    
     if (newWarns >= 3) {
         banUntilDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
         isBanned = true;
@@ -1624,13 +1558,11 @@ async function warnUserFromModal() {
     } else {
         showToast('Выдан выговор (' + newWarns + '/3)');
     }
-    
-    const { error } = await supabaseClient.from('profiles').update({ 
-        warnings: newWarns, 
+    const { error } = await supabaseClient.from('profiles').update({
+        warnings: newWarns,
         is_banned: isBanned,
         ban_until: banUntilDate
     }).eq('id', selectedUserId);
-    
     if (error) { showToast('Ошибка: ' + error.message, true); return; }
     closeUserProfileModal();
     renderAdmin();
@@ -1639,67 +1571,62 @@ async function warnUserFromModal() {
 window.approveReq = async function(id) {
     const { data: req } = await supabaseClient.from('marker_requests').select('*').eq('id', id).single();
     if (!req) return;
-    
     await supabaseClient.from('marker_requests').update({ status: 'approved' }).eq('id', id);
     await supabaseClient.from('profiles').update({ is_approved: true }).eq('username', req.author);
-    
     showToast('Пользователь допущен к меткам!');
-    renderAdmin(); 
+    renderAdmin();
 };
 
 window.rejectReq = async function(id) {
     const { data: req } = await supabaseClient.from('marker_requests').select('*').eq('id', id).single();
-    
     await supabaseClient.from('marker_requests').update({ status: 'rejected' }).eq('id', id);
-    
     if (req) {
         const { data: profile } = await supabaseClient.from('profiles').select('warnings').eq('username', req.author).single();
         const currentWarns = profile ? (profile.warnings || 0) : 0;
         const newWarns = currentWarns + 1;
-        
         let isBanned = false;
         let banUntilDate = null;
         if (newWarns >= 3) {
             isBanned = true;
             banUntilDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
         }
-
-        await supabaseClient.from('profiles').update({ 
-            warnings: newWarns, 
+        await supabaseClient.from('profiles').update({
+            warnings: newWarns,
             is_banned: isBanned,
             ban_until: banUntilDate
         }).eq('username', req.author);
-        
         showToast('Отклонено. Выговор (' + newWarns + '/3)');
     }
     renderAdmin();
 };
-
-function bindEvents() {
+    function bindEvents() {
     document.getElementById('auth-btn').onclick = handleAuth;
     document.getElementById('auth-toggle').onclick = toggleAuthMode;
     document.getElementById('auth-password').addEventListener('keydown', function (e) { if (e.key === 'Enter') handleAuth(); });
     document.getElementById('onboarding-geo-btn').onclick = window.requestGeoLocation;
-    document.getElementById('onboarding-manual-btn').onclick = window.showManualCitySearch;
     document.getElementById('geo-btn').onclick = window.backToGeo;
-    document.getElementById('show-markers-btn').onclick = window.toggleMarkersSheet;
+    document.getElementById('show-markers-btn').onclick = function() {
+        const isMyCity = myGeoCity && currentCity && currentCity.toLowerCase() === myGeoCity.toLowerCase();
+        if (!isMyCity) {
+            showToast('Ставить метки можно только в своём городе (' + (myGeoCity || 'гео не определено') + '). Нажмите «Вернуться на гео».', true);
+            return;
+        }
+        window.toggleMarkersSheet();
+    };
     document.getElementById('markers-sheet-overlay').onclick = window.toggleMarkersSheet;
-    
     document.querySelectorAll('.marker-btn').forEach(function (b) {
         b.onclick = function () { setMarkerType(b.getAttribute('data-type'), b); };
     });
     document.querySelectorAll('.nav-btn').forEach(function (b) {
         b.onclick = function () { window.switchTab(b.getAttribute('data-tab')); };
     });
-    
     document.getElementById('profile-search-city-btn').onclick = window.openSearchModal;
     document.getElementById('profile-share-btn').onclick = window.shareRadar;
     document.getElementById('profile-request-btn').onclick = function() { document.getElementById('request-modal').classList.add('active'); };
     document.getElementById('profile-share-geo-btn').onclick = window.shareGeo;
     document.getElementById('logout-btn').onclick = logout;
     document.getElementById('admin-toggle-btn').onclick = toggleAdminPanel;
-    
-    document.getElementById('profile-sound-btn').onclick = function() {
+            document.getElementById('profile-sound-btn').onclick = function() {
         if (!soundEnabled) {
             soundEnabled = true;
             initAudio();
@@ -1711,59 +1638,52 @@ function bindEvents() {
             this.innerHTML = '<span>Включить звук сирены</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
         }
     };
-    
     document.querySelectorAll('.admin-menu-btn').forEach(function(btn) {
         btn.onclick = function() { switchAdminTab(this.getAttribute('data-admin-tab')); };
     });
-
     document.getElementById('clear-all-btn').onclick = clearAllMarkers;
-    
     document.getElementById('modal-cancel-btn').onclick = window.closeSearchModal;
     document.getElementById('modal-search-btn').onclick = window.searchCityFromModal;
     document.getElementById('modal-city-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') window.searchCityFromModal(); });
-    
     document.getElementById('modal-user-close-btn').onclick = closeUserProfileModal;
     document.getElementById('modal-user-ban-btn').onclick = toggleBanFromModal;
     document.getElementById('modal-user-role-btn').onclick = toggleRoleFromModal;
     document.getElementById('modal-user-warn-btn').onclick = warnUserFromModal;
-    
     document.getElementById('admin-search').addEventListener('input', function (e) {
         adminSearchTerm = e.target.value.trim().toLowerCase();
         renderAdmin();
     });
-
-    document.getElementById('req-cancel-btn').onclick = function() { document.getElementById('request-modal').classList.remove('active'); };
+            document.getElementById('req-cancel-btn').onclick = function() { document.getElementById('request-modal').classList.remove('active'); };
     document.getElementById('req-submit-btn').onclick = async function() {
         const username = document.getElementById('req-username').value.trim();
         const city = document.getElementById('req-city').value.trim();
         const rules = document.getElementById('req-rules').checked;
-        
         if (!username || !city) { showToast('Заполните все поля', true); return; }
         if (!rules) { showToast('Подтвердите правила', true); return; }
-        
-        const { data: userExists } = await supabaseClient.from('profiles').select('id').eq('username', currentUser).maybeSingle();
-        if (!userExists) {
-            showToast('Ошибка: Ваш аккаунт не найден в базе!', true);
-            return;
-        }
-
+        try {
+            const { data: existing } = await supabaseClient.from('marker_requests')
+                .select('id, status')
+                .eq('author', currentUser)
+                .eq('status', 'pending')
+                .maybeSingle();
+            if (existing) {
+                showToast('У вас уже есть активная заявка. Дождитесь ответа.', true);
+                return;
+            }
+        } catch(e) {}
         this.textContent = 'Отправка...';
         this.disabled = true;
-
         try {
             const res = await fetch('https://nominatim.openstreetmap.org/search?format=json&q='+encodeURIComponent(city)+'&limit=1&accept-language=ru');
             const geo = await res.json();
             if (!geo || geo.length === 0) throw new Error('Город не найден');
-            
             const lat = parseFloat(geo[0].lat);
             const lng = parseFloat(geo[0].lon);
             const cityName = geo[0].display_name.split(',')[0].trim();
-
             await supabaseClient.from('marker_requests').insert({
-                type: 'Заявка на доступ', lat: lat, lng: lng, city: cityName, address: username, author: currentUser
+                type: 'Заявка на доступ', lat: lat, lng: lng, city: cityName, address: username, author: currentUser, status: 'pending'
             });
-
-            showToast('Заявка отправлена!');
+            showToast('✅ Заявка отправлена! Ожидайте одобрения.');
             document.getElementById('request-modal').classList.remove('active');
         } catch(err) {
             showToast('Ошибка: ' + err.message, true);
@@ -1773,25 +1693,18 @@ function bindEvents() {
         }
     };
 }
-
-async function bootstrap() {
+    async function bootstrap() {
     if (bootstrapped) return;
     bootstrapped = true;
     if (!checkTelegramAccess()) return;
-    
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     initSnow();
     bindEvents();
     initMap();
-    
     await checkSession();
-    
     if (pollInterval) clearInterval(pollInterval);
     if (cleanupInterval) clearInterval(cleanupInterval);
-    if (countersInterval) clearInterval(countersInterval);
-    
     pollInterval = setInterval(function () { if (!isLoggedOut) loadMarkers(); }, POLL_MS);
-    
     cleanupInterval = setInterval(async function () {
         if (isLoggedOut || !supabaseClient) return;
         try {
@@ -1800,11 +1713,8 @@ async function bootstrap() {
             await loadMarkers();
         } catch (e) { console.warn('Cleanup failed:', e); }
     }, CLEANUP_MS);
-    
-    countersInterval = setInterval(function () { updateCounters(); }, 60000);
 }
-
-if (document.readyState === 'loading') {
+    if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrap);
 } else {
     bootstrap();
