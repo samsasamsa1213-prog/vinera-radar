@@ -49,7 +49,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 #city-status .city-state{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #geo-btn{width:50px;height:50px;min-width:50px;border-radius:18px;background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center}
 #geo-btn svg{width:22px;height:22px}
-    .santa-hat{position:absolute;top:-18px;right:-10px;width:32px;height:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' fill='%23f43f5e'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23fff'/%3E%3Cpath d='M16 8c0-2-2-2-2-2s-2 0-2 2c0 3 4 3 4 0z' fill='%23fff'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;animation:hatBounce 2s infinite ease-in-out;pointer-events:none;z-index:10}
+.santa-hat{position:absolute;top:-18px;right:-10px;width:32px;height:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' fill='%23f43f5e'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23fff'/%3E%3Cpath d='M16 8c0-2-2-2-2-2s-2 0-2 2c0 3 4 3 4 0z' fill='%23fff'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;animation:hatBounce 2s infinite ease-in-out;pointer-events:none;z-index:10}
 @keyframes hatBounce{0%,100%{transform:rotate(15deg) translateY(0)}50%{transform:rotate(25deg) translateY(-5px)}}
 .garland-border{position:relative}
 .garland-border::before{content:'';position:absolute;bottom:-2px;left:5%;right:5%;height:4px;background-image:radial-gradient(circle,#ff3b5c 2px,transparent 2.5px),radial-gradient(circle,#ffd93d 2px,transparent 2.5px),radial-gradient(circle,#14e0c2 2px,transparent 2.5px);background-size:12px 12px;background-position:0 0,4px 2px,8px 0;background-repeat:repeat-x;border-radius:4px;animation:twinkle 1s infinite alternate}
@@ -92,7 +92,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .pulse-marker svg{width:60%;height:60%;display:block}
 @keyframes pulseSoft{0%{transform:scale(.95);opacity:.6}50%{transform:scale(1.08);opacity:.9}100%{transform:scale(.95);opacity:.6}}
 .marker-radius{pointer-events:none}
-    .leaflet-popup-content-wrapper{background:rgba(10,22,20,.97);backdrop-filter:blur(20px);color:var(--text);border:1px solid var(--borderS);border-radius:16px;padding:0;max-width:240px}
+.leaflet-popup-content-wrapper{background:rgba(10,22,20,.97);backdrop-filter:blur(20px);color:var(--text);border:1px solid var(--borderS);border-radius:16px;padding:0;max-width:240px}
 .leaflet-popup-tip{background:rgba(10,22,20,.97);border:1px solid var(--borderS)}
 .leaflet-popup-content{margin:12px 14px;font-size:12px;line-height:1.4}
 .popup-title{color:var(--accent);font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:6px;text-transform:uppercase}
@@ -120,8 +120,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .feed-meta{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feed-empty{text-align:center;color:var(--muted);margin-top:60px;font-size:15px}
 .profile-card{position:relative;background:linear-gradient(160deg,rgba(10,22,20,.9),rgba(8,18,16,.96));border:1px solid var(--borderS);border-radius:24px;padding:50px 20px 20px;text-align:center;margin-bottom:24px;backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;overflow:hidden;margin-top:20px}
-.profile-card::after{content:'🎄';position:absolute;top:10px;right:16px;font-size:20px;opacity:.7;animation:treeSway 3s infinite ease-in-out;z-index:1;pointer-events:none}
-@keyframes treeSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .profile-snow-cap{position:absolute;top:0;left:0;right:0;height:36px;background:radial-gradient(ellipse at 50% 0%,rgba(20,224,194,.15),transparent 50%);border-bottom-left-radius:50% 20px;border-bottom-right-radius:50% 20px;z-index:0;pointer-events:none}
 .profile-card>*:not(.profile-snow-cap){position:relative;z-index:2}
 .profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#14e0c2,#0ea5a0);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#02120f;font-weight:800;box-shadow:0 8px 24px -5px var(--glow)}
@@ -157,6 +155,65 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .search-modal input{padding:16px;border-radius:14px;border:1px solid rgba(20,224,194,.2);background:rgba(4,10,8,.6);color:var(--text);outline:none;font-size:15px}
 .modal-buttons{display:flex;gap:12px}
 .modal-btn-cancel{flex:1;background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:600}
+.modal-btn-primary{flex:1;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;padding:15px;border-radius:14px;font-weight:700}
+
+/* =========================================
+   🛠 ФИКС БЕЛЫХ КНОПОК
+   ========================================= */
+button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .modal-btn-primary, .admin-actions button {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    font-family: inherit;
+}
+.modal-btn-cancel { background: transparent !important; color: var(--muted) !important; border: 1px solid var(--border) !important; }
+.modal-btn-primary { background: linear-gradient(135deg,#14e0c2,#0ea5a0) !important; color: #02120f !important; border: none !important; }
+.btn-ban { background: rgba(244,63,94,.1) !important; color: var(--danger) !important; border: 1px solid rgba(244,63,94,.3) !important; }
+.btn-role { background: rgba(20,224,194,.1) !important; color: var(--accent) !important; border: 1px solid rgba(20,224,194,.3) !important; }
+.btn-warn { background: rgba(245,158,11,.1) !important; color: #f59e0b !important; border: 1px solid rgba(245,158,11,.3) !important; }
+.admin-item .btn-ban { background: rgba(244,63,94,.1) !important; color: var(--danger) !important; border: 1px solid rgba(244,63,94,.3) !important; padding: 10px; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 600; }
+
+/* =========================================
+   ❄️ АНИМИРОВАННЫЕ СНЕЖИНКИ И ЁЛКА
+   ========================================= */
+.profile-card::after { content: '' !important; }
+.profile-card::before {
+    content: '❅';
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #d8fff8;
+    text-shadow: 0 0 10px #14e0c2, 0 0 20px #14e0c2;
+    z-index: 10;
+    pointer-events: none;
+    animation: spinAndGlow 4s linear infinite;
+}
+@keyframes spinAndGlow {
+    0% { transform: rotate(0deg) scale(1); opacity: 0.6; }
+    50% { transform: rotate(180deg) scale(1.2); opacity: 1; text-shadow: 0 0 15px #14e0c2, 0 0 30px #14e0c2; }
+    100% { transform: rotate(360deg) scale(1); opacity: 0.6; }
+}
+.menu-item[href*="VineraRadarr"] span::before {
+    content: '🎄';
+    margin-right: 8px;
+    display: inline-block;
+    animation: treeBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px #ffd93d);
+}
+@keyframes treeBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-3px) rotate(5deg); }
+}
+.profile-name-garland i { animation: blink 1.5s infinite alternate !important; }
+.profile-name-garland i:nth-child(2) { animation-delay: 0.3s !important; background: #ffd93d !important; }
+.profile-name-garland i:nth-child(3) { animation-delay: 0.6s !important; background: #ff6b9d !important; }
+.profile-name-garland i:nth-child(4) { animation-delay: 0.9s !important; background: #14e0c2 !important; }
+@keyframes blink {
+    
+        0% { opacity: 0.3; box-shadow: 0 0 0 transparent; }
+    100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
+}
 </style>
 </head>
 <body>
