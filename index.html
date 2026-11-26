@@ -172,6 +172,8 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
 .btn-role { background: rgba(20,224,194,.1) !important; color: var(--accent) !important; border: 1px solid rgba(20,224,194,.3) !important; }
 .btn-warn { background: rgba(245,158,11,.1) !important; color: #f59e0b !important; border: 1px solid rgba(245,158,11,.3) !important; }
 .admin-item .btn-ban { background: rgba(244,63,94,.1) !important; color: var(--danger) !important; border: 1px solid rgba(244,63,94,.3) !important; padding: 10px; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 600; }
+.admin-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px;width:100%}
+.admin-actions button{padding:14px;border-radius:12px;font-weight:600;font-size:14px;width:100%!important;display:block;transition:transform .2s;border:none;box-sizing:border-box}
 
 /* =========================================
    ❄️ АНИМИРОВАННЫЕ СНЕЖИНКИ И ЁЛКА
@@ -205,20 +207,18 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
     0%, 100% { transform: translateY(0) rotate(-5deg); }
     50% { transform: translateY(-3px) rotate(5deg); }
 }
-.profile-name-garland i { animation: blink 1.5s infinite alternate !important; }
-.profile-name-garland i:nth-child(2) { animation-delay: 0.3s !important; background: #ffd93d !important; }
-.profile-name-garland i:nth-child(3) { animation-delay: 0.6s !important; background: #ff6b9d !important; }
 .profile-name-garland i:nth-child(4) { animation-delay: 0.9s !important; background: #14e0c2 !important; }
 @keyframes blink {
-    
-        0% { opacity: 0.3; box-shadow: 0 0 0 transparent; }
+    0% { opacity: 0.3; box-shadow: 0 0 0 transparent; }
     100% { opacity: 1; box-shadow: 0 0 8px currentColor; }
 }
 </style>
 </head>
 <body>
 <div id="snow-layer"></div>
-
+<div id="auth-screen">
+<div id="snow-layer"></div>
+<div id="snow-layer"></div>
 <div id="auth-screen">
     <div class="auth-box">
         <div class="auth-garland"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
