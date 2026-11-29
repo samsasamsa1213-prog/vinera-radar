@@ -1383,16 +1383,6 @@ window.shareGeo = function () {
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
-}; 
-};
-    const text = 'Моя геолокация: https://yandex.ru/maps/?pt=' + myGeo.lon + ',' + myGeo.lat + '&z=18&l=map';
-    if (navigator.share) {
-        navigator.share({ title: 'Моя геолокация', text: text }).catch(function () {});
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () { showToast('Ссылка на гео скопирована!'); });
-    }
-};
-
 window.toggleMarkersSheet = function () {
     const sheet = document.getElementById('markers-sheet');
     const overlay = document.getElementById('markers-sheet-overlay');
