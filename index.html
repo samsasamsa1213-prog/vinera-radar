@@ -1361,9 +1361,29 @@ window.searchCityFromModal = async function () {
         navigator.clipboard.writeText(url).then(function () { showToast('Ссылка скопирована!'); });
     }
 };
-
-window.shareGeo = function () {
-    if (!myGeo) { showToast('Ваше гео не определено', true); return; }
+   window.shareGeo = function () {
+    if (!navigator.geolocation) { showToast('Геолокация не поддерживается', true); return; }
+    
+    showToast('Определяем ваше местоположение...');
+    
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            myGeo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+            localStorage.setItem('vinera_geo', JSON.stringify({ lat: myGeo.lat, lon: myGeo.lon }));
+            
+            const text = 'Моя геолокация: https://yandex.ru/maps/?pt=' + myGeo.lon + ',' + myGeo.lat + '&z=18&l=map';
+            if (navigator.share) {
+                navigator.share({ title: 'Моя геолокация', text: text }).catch(function () {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function () { showToast('Ссылка на гео скопирована!'); });
+            }
+        },
+        function(err) {
+            showToast('Пожалуйста, разрешите доступ к геолокации в настройках', true);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+};
     const text = 'Моя геолокация: https://yandex.ru/maps/?pt=' + myGeo.lon + ',' + myGeo.lat + '&z=18&l=map';
     if (navigator.share) {
         navigator.share({ title: 'Моя геолокация', text: text }).catch(function () {});
