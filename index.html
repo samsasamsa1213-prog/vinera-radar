@@ -1361,7 +1361,7 @@ window.searchCityFromModal = async function () {
         navigator.clipboard.writeText(url).then(function () { showToast('Ссылка скопирована!'); });
     }
 };
-   window.shareGeo = function () {
+window.shareGeo = function () {
     if (!navigator.geolocation) { showToast('Геолокация не поддерживается', true); return; }
     
     showToast('Определяем ваше местоположение...');
@@ -1383,6 +1383,7 @@ window.searchCityFromModal = async function () {
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
+}; 
 };
     const text = 'Моя геолокация: https://yandex.ru/maps/?pt=' + myGeo.lon + ',' + myGeo.lat + '&z=18&l=map';
     if (navigator.share) {
