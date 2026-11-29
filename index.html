@@ -1382,7 +1382,7 @@ window.shareGeo = function () {
             showToast('Пожалуйста, разрешите доступ к геолокации в настройках', true);
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-    );
+       };
 window.toggleMarkersSheet = function () {
     const sheet = document.getElementById('markers-sheet');
     const overlay = document.getElementById('markers-sheet-overlay');
