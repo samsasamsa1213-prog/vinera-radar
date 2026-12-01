@@ -37,13 +37,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 #turnstile-container{display:flex;justify-content:center;margin-bottom:6px;min-height:65px;position:relative;z-index:9999!important}
 #map-container{position:absolute;inset:0;z-index:1;bottom:var(--nav);background:var(--bg)}
 #map{width:100%;height:100%;background:#0a1512}
-.map-tiles {
-    filter: grayscale(100%) contrast(3) brightness(0.4) !important;
-}
-    .leaflet-tile-container {
-    image-rendering: -webkit-optimize-contrast !important;
-    image-rendering: crisp-edges !important;
-}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
 #map-overlay{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:12px;pointer-events:none}
 #map-overlay>*{pointer-events:auto}
@@ -597,10 +590,11 @@ function resetTurnstile() {
 
 function initMap() {
     map = L.map('map', { zoomControl: false }).setView([55.7558, 37.6173], 5);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    className: 'map-tiles'
-}).addTo(map);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_526d_2_dce42f9eb139bc1d6ce6aa0b', {
+        attribution: '© OpenStreetMap contributors © CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+    }).addTo(map);
     layerGroup = L.layerGroup().addTo(map);
     setTimeout(function () { map.invalidateSize(); }, 300);
     map.on('zoomend', function () { drawMarkers(); });
