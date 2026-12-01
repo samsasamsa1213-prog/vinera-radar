@@ -591,7 +591,11 @@ function resetTurnstile() {
 
 function initMap() {
     map = L.map('map', { zoomControl: false }).setView([55.7558, 37.6173], 5);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'dark-tiles', attribution: '' }).addTo(map);
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: '© OpenStreetMap contributors © Esri',
+    maxZoom: 19,
+    maxNativeZoom: 16
+}).addTo(map);
     layerGroup = L.layerGroup().addTo(map);
     setTimeout(function () { map.invalidateSize(); }, 300);
     map.on('zoomend', function () { drawMarkers(); });
