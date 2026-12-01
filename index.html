@@ -938,12 +938,15 @@ function updateCityStatus() {
     const cityBpla   = cityThreats.filter(function (m) { return m.type === 'Гул БПЛА'; }).length;
     const cityExp    = cityThreats.filter(function (m) { return m.type === 'Взрыв'; }).length;
     let alertsHtml = '';
-    if (cityRocket >= 1) alertsHtml += '<div class="alert-card rocket-city"><div class="alert-dot"></div><div class="alert-text"><span>В вашем городе ракетная опасность</span></div></div>';
-    if (citySiren >= 1) alertsHtml += '<div class="alert-card siren-city"><div class="alert-dot"></div><div class="alert-text"><span>В городе воют сирены</span></div></div>';
+    const svgRocket = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2" style="margin-right:6px;"><path d="M12 2c2 3 3 6 3 9v6l-3 3-3-3v-6c0-3 1-6 3-9z"/><path d="M9 14l-3 4M15 14l3 4M12 20v2"/></svg>';
+    const svgSiren = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" style="margin-right:6px;"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2M2 14h2M20 14h2M8 18v2M16 18v2"/></svg>';
+    const svgBpla = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="margin-right:6px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    if (cityRocket >= 1) alertsHtml += '<div class="alert-card rocket-city"><div class="alert-dot"></div><div class="alert-text"><span>' + svgRocket + ' В вашем городе ракетная опасность</span></div></div>';
+    if (citySiren >= 1) alertsHtml += '<div class="alert-card siren-city"><div class="alert-dot"></div><div class="alert-text"><span>' + svgSiren + ' В городе воют сирены</span></div></div>';
     if (cityBpla >= 5) {
-        alertsHtml += '<div class="alert-card critical"><div class="alert-dot"></div><div class="alert-text"><span>Тревога по БПЛА! Срочно в укрытие!</span></div></div>';
+        alertsHtml += '<div class="alert-card critical"><div class="alert-dot"></div><div class="alert-text"><span>' + svgBpla + ' Тревога по БПЛА! Срочно в укрытие!</span></div></div>';
     } else if (cityBpla >= 1) {
-        alertsHtml += '<div class="alert-card info"><div class="alert-dot"></div><div class="alert-text"><span>В городе беспилотная опасность</span></div></div>';
+        alertsHtml += '<div class="alert-card info"><div class="alert-dot"></div><div class="alert-text"><span>' + svgBpla + ' В городе беспилотная опасность</span></div></div>';
     }
     if (cityExp >= 2 && cityBpla >= 2) alertsHtml += '<div class="alert-card critical"><div class="alert-dot"></div><div class="alert-text"><span>Критическая опасность</span></div></div>';
     const currentMarker = markersData.find(function (m) {
