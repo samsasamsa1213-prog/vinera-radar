@@ -38,7 +38,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 #map-container{position:absolute;inset:0;z-index:1;bottom:var(--nav);background:var(--bg)}
 #map{width:100%;height:100%;background:#0a1512}
 .map-tiles {
-    filter: grayscale(100%) brightness(0.3) contrast(1.5) !important;
+    filter: invert(100%) hue-rotate(180deg) brightness(0.9) contrast(1.2) saturate(0) !important;
 }
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
 #map-overlay{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:12px;pointer-events:none}
@@ -593,10 +593,8 @@ function resetTurnstile() {
 
 function initMap() {
     map = L.map('map', { zoomControl: false }).setView([55.7558, 37.6173], 5);
-   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    attribution: '© OpenStreetMap contributors © Esri',
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    maxNativeZoom: 16,
     className: 'map-tiles'
 }).addTo(map);
     layerGroup = L.layerGroup().addTo(map);
