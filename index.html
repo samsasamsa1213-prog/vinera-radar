@@ -77,12 +77,12 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 #status-toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-10px);padding:10px 18px;border-radius:12px;background:rgba(10,22,20,.95);border:1px solid var(--borderS);color:var(--text);font-weight:600;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:5000;text-align:center;max-width:calc(100% - 40px)}
 #loading-spinner{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;display:none;width:40px;height:40px;border:4px solid rgba(20,224,194,.15);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:80px !important;z-index:1000;padding:14px 28px;border-radius:30px;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -5px var(--glow)}
+#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 15px);z-index:1000;padding:14px 28px;border-radius:30px;background:linear-gradient(135deg,#14e0c2,#0ea5a0);color:#02120f;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -5px var(--glow)}
 #show-markers-btn:active{transform:translateX(-50%) scale(.95)}
 #show-markers-btn svg{width:20px;height:20px}
 #markers-sheet-overlay{position:absolute;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none}
-#markers-sheet{position:absolute;bottom:calc(var(--nav) + 10px);left:12px;right:12px;background:linear-gradient(160deg,rgba(10,22,20,.96),rgba(8,18,16,.98));backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:32px;padding:28px 24px;transform:translateY(120%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);z-index:2001;max-height:60vh;overflow-y:auto;display:none}
-#markers-sheet.active{transform:translateY(0);display:block}
+#markers-sheet{position:absolute;bottom:calc(var(--nav) + 10px);left:12px;right:12px;background:linear-gradient(160deg,rgba(10,22,20,.96),rgba(8,18,16,.98));backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:32px;padding:28px 24px;z-index:2001;max-height:60vh;overflow-y:auto;transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1), opacity .3s ease, visibility .3s}
+#markers-sheet.active{transform:translateY(0);opacity:1;visibility:visible}
 .sheet-handle{width:40px;height:5px;background:rgba(20,224,194,.25);border-radius:5px;margin:0 auto 24px}
 #types-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .marker-btn{width:80px;height:80px;border-radius:24px;border:1px solid rgba(20,224,194,.1);background:rgba(20,224,194,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-weight:600;font-size:12px}
@@ -93,6 +93,24 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
     .pulse-marker{animation:glowPulse 2s infinite alternate !important;transition:transform 0.2s ease}
 .pulse-marker:active{transform:scale(1.15)}
 @keyframes glowPulse{0%{box-shadow:0 0 10px currentColor;opacity:0.85}100%{box-shadow:0 0 25px currentColor,inset 0 0 10px currentColor;opacity:1}}
+    /* Анимация для ПВО (радарный пульс) */
+@keyframes radarPulse {
+    0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(14, 165, 233, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+}
+.marker-pvo .pulse-marker {
+    animation: radarPulse 2s infinite !important;
+}
+
+/* Анимация для Вертолета (вращение винта + покачивание) */
+@keyframes hoverHeli {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(5deg); }
+}
+.marker-heli .pulse-marker {
+    animation: hoverHeli 2.5s infinite ease-in-out, glowPulse 2s infinite alternate !important;
+}
 @keyframes ringPulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.6);opacity:0}}
 .pulse-marker svg{width:60%;height:60%;display:block}
 @keyframes pulseSoft{0%{transform:scale(.95);opacity:.6}50%{transform:scale(1.08);opacity:.9}100%{transform:scale(.95);opacity:.6}}
@@ -278,6 +296,8 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
                 <button class="marker-btn" data-type="Сирена"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2M2 14h2M20 14h2M8 18v2M16 18v2"/></svg>Сирена</button>
                 <button class="marker-btn" data-type="Взрыв"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M12 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg>Взрыв</button>
                 <button class="marker-btn" data-type="Тихо"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>Тихо</button>
+                <button class="marker-btn" data-type="Работа ПВО"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>ПВО</button>
+<button class="marker-btn" data-type="Вертолет"><svg viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2"><path d="M4 18h16M12 18v-4M8 14h8M12 10V6M8 6h8M10 2h4"/></svg>Вертолет</button>
             </div>
         </div>
     </div>
@@ -446,7 +466,7 @@ let soundEnabled = false;
 let audioCtx = null;
 let lastSirenPlayedAt = 0;
     const METADATA = {
-'Гул БПЛА':{color:'#6366f1',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 12l-3-3M12 12l3 3M12 12l-3 3M12 12l3-3"/><circle cx="9" cy="9" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="9" cy="15" r="3"/><circle cx="15" cy="9" r="3"/></svg>'},
+'Гул БПЛА':{color:'#6366f1',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/><path d="M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>'},
 'Ракета':{color:'#f43f5e',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 3 3 6 3 9v6l-3 3-3-3v-6c0-3 1-6 3-9z"/><path d="M9 14l-3 4M15 14l3 4M12 20v2"/></svg>'},
 'Истребитель':{color:'#3b82f6',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 7h6l-2 3h-4l1 6-3-2-3 2 1-6H6l-2-3h6l2-7z"/></svg>'},
 'Сирена':{color:'#8b5cf6',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2M2 14h2M20 14h2M8 18v2M16 18v2"/></svg>'},
@@ -631,13 +651,18 @@ function showUserLocation(lat, lon) {
     L.circle([lat, lon], { color:'#14e0c2', fillColor:'#14e0c2', fillOpacity:0.15, radius:200, weight:1 }).addTo(userLocationLayer);
     L.circleMarker([lat, lon], { radius:6, fillColor:'#14e0c2', color:'#fff', weight:2, opacity:1, fillOpacity:1 }).addTo(userLocationLayer).bindPopup('Вы здесь');
 }
-
 function makeIcon(type) {
     const meta = METADATA[type] || METADATA['Гул БПЛА'];
+    
+    // Выдаем уникальный класс для новых меток
+    let extraClass = '';
+    if (type === 'Работа ПВО') extraClass = 'marker-pvo';
+    if (type === 'Вертолет') extraClass = 'marker-heli';
+
     return L.divIcon({
-        className:'',
-        html:'<div class="pulse-marker" style="width:22px;height:22px;background:'+meta.color+';color:'+meta.color+';">'+meta.svg+'</div>',
-        iconSize:[22,22], iconAnchor:[11,11]
+        className: extraClass, // Добавляем класс сюда
+        html:'<div class="pulse-marker" style="width:24px;height:24px;background:'+meta.color+';color:'+meta.color+';">'+meta.svg+'</div>',
+        iconSize:[24,24], iconAnchor:[12,12]
     });
 }
 
