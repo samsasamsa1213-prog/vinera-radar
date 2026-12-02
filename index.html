@@ -93,6 +93,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
     .pulse-marker{animation:glowPulse 2s infinite alternate !important;transition:transform 0.2s ease}
 .pulse-marker:active{transform:scale(1.15)}
 @keyframes glowPulse{0%{box-shadow:0 0 10px currentColor;opacity:0.85}100%{box-shadow:0 0 25px currentColor,inset 0 0 10px currentColor;opacity:1}}
+    @keyframes shine { to { background-position: 200% center; } }
     /* Анимация для ПВО (радарный пульс) */
 @keyframes radarPulse {
     0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7); }
@@ -319,6 +320,13 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
         </div>
         <div class="profile-badge" id="profile-role-badge">ПОЛЬЗОВАТЕЛЬ</div>
         <div class="profile-stats">
+            <div class="profile-stats">
+    <div><div class="profile-stat-value" id="profile-stat-markers">0</div><div class="profile-stat-label">Меток</div></div>
+    <div><div class="profile-stat-value" id="profile-stat-role" style="color:var(--accent);">User</div><div class="profile-stat-label">Статус</div></div>
+    <!-- ВОТ ЭТА СТРОЧКА: -->
+    <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
+</div>
+            <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
             <div><div class="profile-stat-value" id="profile-stat-markers">0</div><div class="profile-stat-label">Меток</div></div>
             <div><div class="profile-stat-value" id="profile-stat-role" style="color:var(--accent);">User</div><div class="profile-stat-label">Статус</div></div>
         </div>
@@ -348,10 +356,61 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
         <div id="admin-content"></div>
     </div>
 </div>
+    <div id="shop-screen" style="position:absolute;inset:0;bottom:var(--nav);background:var(--bg);z-index:1500;display:none;flex-direction:column;padding:24px 20px;overflow-y:auto;">
+    <div class="feed-header" style="margin-bottom:15px;">
+        <h2>Магазин</h2>
+        <div class="feed-filter-badge" style="font-size:14px; font-weight:bold; color:#ffd700;">🪙 <span id="shop-balance">0</span></div>
+    </div>
+
+    <h3 style="color:var(--muted); font-size:14px; margin-bottom:10px; text-transform:uppercase;">Никнеймы</h3>
+    <div style="display:flex; gap:10px; overflow-x:auto; padding-bottom:15px; scrollbar-width:none;">
+        
+        <div style="min-width:140px; background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); text-align:center;">
+            <div style="font-weight:bold; font-size:16px; background:linear-gradient(90deg, #fff, #14e0c2, #fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation: shine 3s linear infinite;">Ник</div>
+            <div style="font-size:11px; color:var(--muted); margin:5px 0;">Снежный</div>
+            <button onclick="buyItem('snow_nick', 100, 'Снежный ник')" style="background:var(--accent); color:#000; padding:8px; border-radius:8px; width:100%; font-weight:bold; margin-top:5px;">100 🪙</button>
+        </div>
+
+        <div style="min-width:140px; background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); text-align:center;">
+            <div style="font-weight:bold; font-size:16px; color:#ffd700; text-shadow:0 0 10px #ffd700;">Ник</div>
+            <div style="font-size:11px; color:var(--muted); margin:5px 0;">Золотой</div>
+            <button onclick="buyItem('gold_nick', 300, 'Золотой ник')" style="background:var(--accent); color:#000; padding:8px; border-radius:8px; width:100%; font-weight:bold; margin-top:5px;">300 🪙</button>
+        </div>
+    </div>
+
+    <h3 style="color:var(--muted); font-size:14px; margin-top:10px; margin-bottom:10px; text-transform:uppercase;">Роли</h3>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+        
+        <div style="background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-weight:bold; color:#3b82f6;">ОПЕРАТОР</div>
+                <div style="font-size:11px; color:var(--muted);">Базовая роль</div>
+            </div>
+            <button onclick="buyItem('role_operator', 50, 'Оператор')" style="background:rgba(59,130,246,.2); color:#3b82f6; border:1px solid #3b82f6; padding:8px 12px; border-radius:8px; font-weight:bold;">50 🪙</button>
+        </div>
+
+        <div style="background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; position:relative; overflow:hidden;">
+            <div style="position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,215,0,.1), transparent); animation: shine 3s infinite;"></div>
+            <div style="position:relative; z-index:1;">
+                <div style="font-weight:bold; color:#ffd700; text-shadow:0 0 5px #ffd700;">ЛЕГЕНДА</div>
+                <div style="font-size:11px; color:var(--muted);">Элитная роль</div>
+            </div>
+            <button onclick="buyItem('role_legend', 200, 'Легенда')" style="position:relative; z-index:1; background:rgba(255,215,0,.2); color:#ffd700; border:1px solid #ffd700; padding:8px 12px; border-radius:8px; font-weight:bold;">200 🪙</button>
+        </div>
+    </div>
+</div>
 <div id="bottom-nav">
     <button class="nav-btn active garland-border" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Карта</span></button>
     <button class="nav-btn garland-border" data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>События</span></button>
     <button class="nav-btn garland-border" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Профиль</span></button>
+    <button class="nav-btn garland-border" data-tab="shop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+    </svg>
+    <span>Магазин</span>
+</button>
 </div>
 
 <div id="search-modal-overlay">
@@ -835,6 +894,15 @@ async function handleMapClick(e) {
         currentMarkerType = null;
         document.querySelectorAll('.marker-btn').forEach(function (b) { b.classList.remove('selected'); });
         window.switchTab('profile');
+        } else if (tab === 'shop') {
+    document.querySelector('.nav-btn[data-tab="shop"]').classList.add('active');
+        document.getElementById('shop-screen').style.display = 'none';
+    document.getElementById('map-container').style.display = 'none';
+    document.getElementById('feed-screen').classList.remove('active');
+    document.getElementById('profile-screen').classList.remove('active');
+    document.getElementById('shop-screen').style.display = 'flex';
+    loadShopBalance();
+} else if (tab === 'profile') {
         return;
     }
     const cd = canPlaceMarker();
@@ -1187,6 +1255,12 @@ async function checkSession() {
         totalMyMarkers = (prof && prof.total_markers) ? prof.total_markers : 0;
     } catch(e) {}
     document.getElementById('profile-stat-markers').textContent = totalMyMarkers;
+        try {
+    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
+    const bal = prof && prof.balance ? prof.balance : 0;
+    const balEl = document.getElementById('profile-stat-balance');
+    if (balEl) balEl.textContent = bal;
+} catch(e) {}
     let roleText = 'ПОЛЬЗОВАТЕЛЬ';
     if (currentRole === 'admin') roleText = 'АДМИНИСТРАТОР';
     else if (currentRole === 'moderator') roleText = 'МОДЕРАТОР';
@@ -1849,7 +1923,49 @@ window.rejectReq = async function(id) {
 } else {
     bootstrap();
 }
+async function loadShopBalance() {
+    if (!supabaseClient || !currentUser) return;
+    const { data } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
+    const bal = data && data.balance ? data.balance : 0;
+    const el = document.getElementById('shop-balance');
+    if (el) el.textContent = bal;
+}
 
+window.buyItem = async function(itemId, price, itemName) {
+    if (!currentUser) return;
+    
+    // Проверяем баланс
+    const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
+    const balance = prof.balance || 0;
+    
+    if (balance < price) {
+        showToast('Недостаточно Vinera коинов!', true);
+        return;
+    }
+    
+    if (!window.confirm('Купить ' + itemName + ' за ' + price + ' монет?')) return;
+
+    // Добавляем в инвентарь
+    let inv = prof.inventory || [];
+    if (!Array.isArray(inv)) inv = []; 
+    inv.push(itemId);
+
+    const { error } = await supabaseClient.from('profiles').update({
+        balance: balance - price,
+        inventory: inv
+    }).eq('username', currentUser);
+
+    if (error) {
+        showToast('Ошибка: ' + error.message, true);
+        return;
+    }
+
+    showToast('Вы купили ' + itemName + '!');
+    loadShopBalance(); // Обновляем баланс в магазине
+    
+    // Обновляем профиль, чтобы там тоже изменился баланс
+    if (typeof renderProfile === 'function') renderProfile();
+};
 })();
 </script>
 </body>
