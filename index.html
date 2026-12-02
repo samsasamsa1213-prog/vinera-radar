@@ -90,6 +90,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .marker-btn.selected{border-color:var(--accent);background:rgba(20,224,194,.12);color:var(--text);box-shadow:0 0 24px var(--glow);transform:scale(1.05)}
 .pulse-marker{border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 18px currentColor;animation:pulseSoft 2.5s infinite ease-in-out;position:relative;opacity:.75}
 .pulse-marker::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:.4;animation:ringPulse 2s infinite}
+    .pulse-marker{animation:glowPulse 2s infinite alternate !important;transition:transform 0.2s ease}
+.pulse-marker:active{transform:scale(1.15)}
+@keyframes glowPulse{0%{box-shadow:0 0 10px currentColor;opacity:0.85}100%{box-shadow:0 0 25px currentColor,inset 0 0 10px currentColor;opacity:1}}
 @keyframes ringPulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.6);opacity:0}}
 .pulse-marker svg{width:60%;height:60%;display:block}
 @keyframes pulseSoft{0%{transform:scale(.95);opacity:.6}50%{transform:scale(1.08);opacity:.9}100%{transform:scale(.95);opacity:.6}}
@@ -442,16 +445,17 @@ let adminSearchTerm = '';
 let soundEnabled = false;
 let audioCtx = null;
 let lastSirenPlayedAt = 0;
-
-const METADATA = {
-'Гул БПЛА':{color:'#6366f1',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/><path d="M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>'},
+    const METADATA = {
+'Гул БПЛА':{color:'#6366f1',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 12l-3-3M12 12l3 3M12 12l-3 3M12 12l3-3"/><circle cx="9" cy="9" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="9" cy="15" r="3"/><circle cx="15" cy="9" r="3"/></svg>'},
 'Ракета':{color:'#f43f5e',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 3 3 6 3 9v6l-3 3-3-3v-6c0-3 1-6 3-9z"/><path d="M9 14l-3 4M15 14l3 4M12 20v2"/></svg>'},
 'Истребитель':{color:'#3b82f6',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 7h6l-2 3h-4l1 6-3-2-3 2 1-6H6l-2-3h6l2-7z"/></svg>'},
 'Сирена':{color:'#8b5cf6',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2M2 14h2M20 14h2M8 18v2M16 18v2"/></svg>'},
 'Взрыв':{color:'#f59e0b',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg>'},
-'Тихо':{color:'#10b981',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>'}
+'Тихо':{color:'#10b981',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>'},
+'Работа ПВО':{color:'#0ea5e9',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>'},
+'Вертолет':{color:'#84cc16',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M12 18v-4M8 14h8M12 10V6M8 6h8M10 2h4"/></svg>'}
 };
-const dangerTypes = ['Взрыв','Сирена','Ракета','Гул БПЛА','Истребитель'];
+const dangerTypes = ['Взрыв','Сирена','Ракета','Гул БПЛА','Истребитель', 'Вертолет'];
 const RF_BOUNDS = { minLat: 41.0, maxLat: 82.0, minLng: 19.0, maxLng: 180.0 };
 
 function isInRussia(lat, lng) {
