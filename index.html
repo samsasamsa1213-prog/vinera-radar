@@ -323,7 +323,6 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
             <div class="profile-stats">
     <div><div class="profile-stat-value" id="profile-stat-markers">0</div><div class="profile-stat-label">Меток</div></div>
     <div><div class="profile-stat-value" id="profile-stat-role" style="color:var(--accent);">User</div><div class="profile-stat-label">Статус</div></div>
-    <!-- ВОТ ЭТА СТРОЧКА: -->
     <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
 </div>
             <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
@@ -1260,6 +1259,12 @@ async function checkSession() {
     const bal = prof && prof.balance ? prof.balance : 0;
     const balEl = document.getElementById('profile-stat-balance');
     if (balEl) balEl.textContent = bal;
+} catch(e) { console.log(e); }
+        try {
+    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
+    const bal = prof && prof.balance ? prof.balance : 0;
+    const balEl = document.getElementById('profile-stat-balance');
+    if (balEl) balEl.textContent = bal;
 } catch(e) {}
     let roleText = 'ПОЛЬЗОВАТЕЛЬ';
     if (currentRole === 'admin') roleText = 'АДМИНИСТРАТОР';
@@ -1528,12 +1533,39 @@ function setMarkerType(type, btn) {
     }
     window.toggleMarkersSheet();
 }
-
 window.switchTab = function (tab) {
     document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
     document.getElementById('feed-screen').classList.remove('active');
     document.getElementById('profile-screen').classList.remove('active');
+    
+    // Скрываем магазин при переходе на другие вкладки
+    const shopScreen = document.getElementById('shop-screen');
+    if (shopScreen) shopScreen.style.display = 'none';
+    
     document.getElementById('map-container').style.display = 'block';
+
+    if (tab === 'map') {
+        document.querySelector('.nav-btn[data-tab="map"]').classList.add('active');
+        setTimeout(function () { if (map) map.invalidateSize(); }, 100);
+    } else if (tab === 'feed') {
+        document.querySelector('.nav-btn[data-tab="feed"]').classList.add('active');
+        document.getElementById('map-container').style.display = 'none';
+        document.getElementById('feed-screen').classList.add('active');
+        loadMarkers();
+    } else if (tab === 'shop') {
+        document.querySelector('.nav-btn[data-tab="shop"]').classList.add('active');
+        document.getElementById('map-container').style.display = 'none';
+        if (shopScreen) {
+            shopScreen.style.display = 'flex';
+            loadShopBalance();
+        }
+    } else if (tab === 'profile') {
+        document.querySelector('.nav-btn[data-tab="profile"]').classList.add('active');
+        document.getElementById('map-container').style.display = 'none';
+        document.getElementById('profile-screen').classList.add('active');
+        renderProfile();
+    }
+};
     if (tab === 'map') {
         document.querySelector('.nav-btn[data-tab="map"]').classList.add('active');
         setTimeout(function () { if (map) map.invalidateSize(); }, 100);
