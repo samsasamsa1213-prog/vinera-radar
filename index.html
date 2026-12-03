@@ -1245,41 +1245,41 @@ async function checkSession() {
     }
     await renderProfile();
 }
-    async function renderProfile() {
+   async function renderProfile() {
     document.getElementById('profile-name').innerHTML = (currentUser || 'user') + '<div class="santa-hat" style="top:-15px; right:-25px; width:28px; height:28px;"></div>';
     document.getElementById('profile-avatar-letter').textContent = (currentUser || 'U').charAt(0).toUpperCase();
+    
     let totalMyMarkers = 0;
     try {
         const { data: prof } = await supabaseClient.from('profiles').select('total_markers').eq('username', currentUser).maybeSingle();
         totalMyMarkers = (prof && prof.total_markers) ? prof.total_markers : 0;
     } catch(e) {}
     document.getElementById('profile-stat-markers').textContent = totalMyMarkers;
-        try {
-    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
-    const bal = prof && prof.balance ? prof.balance : 0;
-    const balEl = document.getElementById('profile-stat-balance');
-    if (balEl) balEl.textContent = bal;
-} catch(e) { console.log(e); }
-        try {
-    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
-    const bal = prof && prof.balance ? prof.balance : 0;
-    const balEl = document.getElementById('profile-stat-balance');
-    if (balEl) balEl.textContent = bal;
-} catch(e) {}
+
+    // Блок баланса (только один раз)
+    try {
+        const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
+        const bal = prof && prof.balance ? prof.balance : 0;
+        const balEl = document.getElementById('profile-stat-balance');
+        if (balEl) balEl.textContent = bal;
+    } catch(e) {}
+
     let roleText = 'ПОЛЬЗОВАТЕЛЬ';
     if (currentRole === 'admin') roleText = 'АДМИНИСТРАТОР';
     else if (currentRole === 'moderator') roleText = 'МОДЕРАТОР';
+    
     document.getElementById('profile-role-badge').textContent = roleText;
     document.getElementById('profile-stat-role').textContent = currentRole;
+    
     const adminBtn = document.getElementById('admin-toggle-btn');
     if (adminBtn) adminBtn.style.display = (currentRole === 'admin' || currentRole === 'moderator') ? 'flex' : 'none';
+
     const reqBtn = document.getElementById('profile-request-btn');
     if (reqBtn) {
         if (isApproved) reqBtn.style.display = 'none';
         else reqBtn.style.display = 'flex';
     }
 }
-
 function showAuthScreen() {
     document.getElementById('auth-screen').style.display = 'flex';
     document.getElementById('app').style.display = 'none';
