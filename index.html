@@ -1566,22 +1566,6 @@ window.switchTab = function (tab) {
         renderProfile();
     }
 };
-    if (tab === 'map') {
-        document.querySelector('.nav-btn[data-tab="map"]').classList.add('active');
-        setTimeout(function () { if (map) map.invalidateSize(); }, 100);
-    } else if (tab === 'feed') {
-        document.querySelector('.nav-btn[data-tab="feed"]').classList.add('active');
-        document.getElementById('map-container').style.display = 'none';
-        document.getElementById('feed-screen').classList.add('active');
-        loadMarkers();
-    } else if (tab === 'profile') {
-        document.querySelector('.nav-btn[data-tab="profile"]').classList.add('active');
-        document.getElementById('map-container').style.display = 'none';
-        document.getElementById('profile-screen').classList.add('active');
-        renderProfile();
-    }
-};
-
 function toggleAdminPanel() {
     adminOpen = !adminOpen;
     const panel = document.getElementById('admin-panel-content');
