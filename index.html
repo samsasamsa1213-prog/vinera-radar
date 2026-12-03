@@ -884,17 +884,6 @@ async function handleMapClick(e) {
         currentMarkerType = null;
         document.querySelectorAll('.marker-btn').forEach(function (b) { b.classList.remove('selected'); });
         window.switchTab('profile');
-        } else if (tab === 'shop') {
-    document.querySelector('.nav-btn[data-tab="shop"]').classList.add('active');
-        document.getElementById('shop-screen').style.display = 'none';
-    document.getElementById('map-container').style.display = 'none';
-    document.getElementById('feed-screen').classList.remove('active');
-    document.getElementById('profile-screen').classList.remove('active');
-    document.getElementById('shop-screen').style.display = 'flex';
-    loadShopBalance();
-} else if (tab === 'profile') {
-        return;
-    }
     const cd = canPlaceMarker();
     if (!cd.allowed) { showToast('⏳ Подождите '+cd.wait+' сек.', true); return; }
     showToast('Сохранение...');
