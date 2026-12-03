@@ -307,119 +307,105 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
     <div class="feed-header"><h2>События</h2><div class="feed-filter-badge">За 24 часа</div></div>
     <div id="feed-list"></div>
 </div>
-   <div id="profile-screen">
-<div class="profile-card" style="padding-top: 80px !important; padding-bottom: 30px !important; height: auto !important; min-height: 300px !important;">
-        <div class="profile-snow-cap"></div>
-        <div class="profile-avatar" id="profile-avatar-letter" style="width: 80px !important; height: 80px !important; min-width: 80px !important; min-height: 80px !important; flex-shrink: 0 !important; margin-top: 10px !important;">U</div>
-        <div class="profile-name-wrapper">
-            <div class="profile-name-garland"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="profile-name" id="profile-name">
-                Загрузка...
-                <div class="santa-hat" style="top:-15px; right:-25px; width:28px; height:28px;"></div>
+  <div id="shop-screen" style="position:absolute;inset:0;bottom:var(--nav);background:var(--bg);z-index:1500;display:none;flex-direction:column;padding:20px;overflow-y:auto;background-image:radial-gradient(circle at top right, rgba(20,224,194,0.05), transparent 50%);">
+    
+    <div style="background:linear-gradient(90deg, rgba(20,224,194,.1), rgba(10,22,20,.8)); border:1px solid rgba(20,224,194,.3); border-radius:20px; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; box-shadow: 0 0 15px rgba(20,224,194,0.1);">
+        <div>
+            <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">Баланс</div>
+            <div style="font-size:28px; font-weight:900; color:#fff; text-shadow:0 0 10px rgba(255,255,255,0.5); display:flex; align-items:center; gap:5px;">
+                <span id="shop-balance">0</span> <span style="font-size:18px; color:#14e0c2;">🪙</span>
             </div>
         </div>
-        <div class="profile-badge" id="profile-role-badge">ПОЛЬЗОВАТЕЛЬ</div>
-        <div class="profile-stats">
-            <div class="profile-stats">
-    <div><div class="profile-stat-value" id="profile-stat-markers">0</div><div class="profile-stat-label">Меток</div></div>
-    <div><div class="profile-stat-value" id="profile-stat-role" style="color:var(--accent);">User</div><div class="profile-stat-label">Статус</div></div>
-    <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
-</div>
-            <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
-            <div><div class="profile-stat-value" id="profile-stat-markers">0</div><div class="profile-stat-label">Меток</div></div>
-            <div><div class="profile-stat-value" id="profile-stat-role" style="color:var(--accent);">User</div><div class="profile-stat-label">Статус</div></div>
-        </div>
-    </div>
-    <div class="profile-menu">
-        <div class="menu-item garland-border" id="profile-request-btn"><span>Оставить заявку на метку</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
-        <div class="menu-item garland-border" id="profile-sound-btn"><span>Включить звук сирены</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
-        <div class="menu-item garland-border" id="profile-share-geo-btn"><span>Поделиться геолокацией</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div class="menu-item garland-border" id="profile-search-city-btn"><span>Выбрать регион / город</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
-        <div class="menu-item garland-border" id="profile-share-btn"><span>Поделиться радаром</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></div>
-        <a href="https://t.me/VineraRadarr" target="_blank" rel="noopener" class="menu-item garland-border"><span>Связь с владельцем</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-        <div class="menu-item garland-border" id="admin-toggle-btn" style="display:none;"><span>Админ-панель</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-        <div class="menu-item danger garland-border" id="logout-btn" style="margin-top:40px;"><span>Выйти из аккаунта</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
-    </div>
-    <div id="admin-panel-content">
-        <div class="admin-menu">
-            <button class="admin-menu-btn active garland-border" data-admin-tab="markers">Метки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 7h6l-2 3h-4l1 6-3-2-3 2 1-6H6l-2-3h6l2-7z"/></svg></button>
-            <button class="admin-menu-btn garland-border" data-admin-tab="users">Пользователи <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-            <button class="admin-menu-btn garland-border" data-admin-tab="requests">Заявки <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></button>
-            <button class="admin-menu-btn garland-border" data-admin-tab="mods">Модераторы <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
-        </div>
-        <button id="clear-all-btn" class="garland-border">Удалить все метки</button>
-        <div id="admin-search-wrapper">
-            <svg id="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" id="admin-search" placeholder="Поиск по нику..." autocomplete="off">
-        </div>
-        <div id="admin-content"></div>
-    </div>
-</div>
-    <div id="shop-screen" style="position:absolute;inset:0;bottom:var(--nav);background:var(--bg);z-index:1500;display:none;flex-direction:column;padding:24px 20px;overflow-y:auto;">
-    <div class="feed-header" style="margin-bottom:15px;">
-        <h2>Магазин</h2>
-        <div class="feed-filter-badge" style="font-size:14px; font-weight:bold; color:#ffd700;">🪙 <span id="shop-balance">0</span></div>
-    </div>
-
-    <h3 style="color:var(--muted); font-size:14px; margin-bottom:10px; text-transform:uppercase;">Никнеймы</h3>
-    <div style="display:flex; gap:10px; overflow-x:auto; padding-bottom:15px; scrollbar-width:none;">
-        
-        <div style="min-width:140px; background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); text-align:center;">
-            <div style="font-weight:bold; font-size:16px; background:linear-gradient(90deg, #fff, #14e0c2, #fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-size:200% auto; animation: shine 3s linear infinite;">Ник</div>
-            <div style="font-size:11px; color:var(--muted); margin:5px 0;">Снежный</div>
-            <button onclick="buyItem('snow_nick', 100, 'Снежный ник')" style="background:var(--accent); color:#000; padding:8px; border-radius:8px; width:100%; font-weight:bold; margin-top:5px;">100 🪙</button>
-        </div>
-
-        <div style="min-width:140px; background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); text-align:center;">
-            <div style="font-weight:bold; font-size:16px; color:#ffd700; text-shadow:0 0 10px #ffd700;">Ник</div>
-            <div style="font-size:11px; color:var(--muted); margin:5px 0;">Золотой</div>
-            <button onclick="buyItem('gold_nick', 300, 'Золотой ник')" style="background:var(--accent); color:#000; padding:8px; border-radius:8px; width:100%; font-weight:bold; margin-top:5px;">300 🪙</button>
+        <div style="background:rgba(20,224,194,.15); border:1px solid #14e0c2; color:#14e0c2; padding:8px 12px; border-radius:12px; font-size:12px; font-weight:bold; display:flex; align-items:center; gap:5px;">
+            Пополнить <span style="font-size:14px;">⊕</span>
         </div>
     </div>
 
-    <h3 style="color:var(--muted); font-size:14px; margin-top:10px; margin-bottom:10px; text-transform:uppercase;">Роли</h3>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px;">
+        <h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:#14e0c2; margin:0; text-shadow:0 0 10px rgba(20,224,194,0.5);">Магазин</h2>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; color:var(--muted); font-size:14px; font-weight:bold;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Никнеймы
+    </div>
+    
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px;">
+        <div style="background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:12px; position:relative; overflow:hidden;">
+            <div style="font-size:16px; font-weight:bold; color:#fff; margin-bottom:2px;">Ник</div>
+            <div style="font-size:10px; color:var(--muted); margin-bottom:10px;">Обычный</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-size:12px; font-weight:bold; color:#fff;">100 🪙</div>
+                <button onclick="buyItem('nick_default', 100, 'Обычный ник')" style="background:#14e0c2; color:#000; border:none; padding:6px 10px; border-radius:8px; font-weight:bold; font-size:11px; cursor:pointer;">Купить</button>
+            </div>
+        </div>
+        <div style="background:var(--panel); border:1px solid rgba(16,185,129,.4); border-radius:16px; padding:12px; position:relative; overflow:hidden; box-shadow:0 0 10px rgba(16,185,129,.1);">
+            <div style="font-size:16px; font-weight:bold; color:#10b981; text-shadow:0 0 8px #10b981; margin-bottom:2px;">Ник</div>
+            <div style="font-size:10px; color:var(--muted); margin-bottom:10px;">Зеленый</div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-size:12px; font-weight:bold; color:#fff;">300 🪙</div>
+                <button onclick="buyItem('nick_green', 300, 'Зеленый ник')" style="background:#10b981; color:#000; border:none; padding:6px 10px; border-radius:8px; font-weight:bold; font-size:11px; cursor:pointer;">Купить</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; color:var(--muted); font-size:14px; font-weight:bold;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Роли
+    </div>
+
     <div style="display:flex; flex-direction:column; gap:10px;">
-        
-        <div style="background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <div style="background:linear-gradient(90deg, rgba(59,130,246,.15), var(--panel)); border:1px solid rgba(59,130,246,.4); border-radius:16px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <div style="font-weight:bold; color:#3b82f6;">ОПЕРАТОР</div>
+                <div style="font-size:15px; font-weight:bold; color:#3b82f6; text-shadow:0 0 5px rgba(59,130,246,.5);">Оператор</div>
                 <div style="font-size:11px; color:var(--muted);">Базовая роль</div>
             </div>
-            <button onclick="buyItem('role_operator', 50, 'Оператор')" style="background:rgba(59,130,246,.2); color:#3b82f6; border:1px solid #3b82f6; padding:8px 12px; border-radius:8px; font-weight:bold;">50 🪙</button>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:bold;">50 🪙</div>
+                <button onclick="buyItem('role_operator', 50, 'Оператор')" style="background:#3b82f6; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:bold; font-size:12px; cursor:pointer;">Купить</button>
+            </div>
         </div>
 
-        <div style="background:var(--panel); padding:15px; border-radius:16px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; position:relative; overflow:hidden;">
-            <div style="position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,215,0,.1), transparent); animation: shine 3s infinite;"></div>
-            <div style="position:relative; z-index:1;">
-                <div style="font-weight:bold; color:#ffd700; text-shadow:0 0 5px #ffd700;">ЛЕГЕНДА</div>
+        <div style="background:linear-gradient(90deg, rgba(244,63,94,.15), var(--panel)); border:1px solid rgba(244,63,94,.4); border-radius:16px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-size:15px; font-weight:bold; color:#f43f5e; text-shadow:0 0 5px rgba(244,63,94,.5);">Спонсор</div>
+                <div style="font-size:11px; color:var(--muted);">Поддержка проекта</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:bold;">300 🪙</div>
+                <button onclick="buyItem('role_sponsor', 300, 'Спонсор')" style="background:#f43f5e; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:bold; font-size:12px; cursor:pointer;">Купить</button>
+            </div>
+        </div>
+
+        <div style="background:linear-gradient(90deg, rgba(139,92,246,.15), var(--panel)); border:1px solid rgba(139,92,246,.4); border-radius:16px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-size:15px; font-weight:bold; color:#8b5cf6; text-shadow:0 0 5px rgba(139,92,246,.5);">Легенда</div>
                 <div style="font-size:11px; color:var(--muted);">Элитная роль</div>
             </div>
-            <button onclick="buyItem('role_legend', 200, 'Легенда')" style="position:relative; z-index:1; background:rgba(255,215,0,.2); color:#ffd700; border:1px solid #ffd700; padding:8px 12px; border-radius:8px; font-weight:bold;">200 🪙</button>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:bold;">200 🪙</div>
+                <button onclick="buyItem('role_legend', 200, 'Легенда')" style="background:#8b5cf6; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-weight:bold; font-size:12px; cursor:pointer;">Купить</button>
+            </div>
+        </div>
+
+        <div style="background:linear-gradient(90deg, rgba(255,215,0,.15), var(--panel)); border:1px solid rgba(255,215,0,.4); border-radius:16px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-size:15px; font-weight:bold; color:#ffd700; text-shadow:0 0 5px rgba(255,215,0,.5);">Премиум</div>
+                <div style="font-size:11px; color:var(--muted);">Топ статус</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="font-size:13px; font-weight:bold;">500 🪙</div>
+                <button onclick="buyItem('role_premium', 500, 'Премиум')" style="background:#ffd700; color:#000; border:none; padding:8px 14px; border-radius:10px; font-weight:bold; font-size:12px; cursor:pointer;">Купить</button>
+            </div>
         </div>
     </div>
 </div>
-<div id="bottom-nav">
-    <button class="nav-btn active garland-border" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Карта</span></button>
-    <button class="nav-btn garland-border" data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>События</span></button>
-    <button class="nav-btn garland-border" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Профиль</span></button>
-    <button class="nav-btn garland-border" data-tab="shop">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <path d="M16 10a4 4 0 0 1-8 0"/>
-    </svg>
-    <span>Магазин</span>
-</button>
-</div>
 
-<div id="search-modal-overlay">
-    <div class="search-modal">
-        <h3>Выбор региона</h3>
-        <input type="text" id="modal-city-input" placeholder="Введите город" autocomplete="off" maxlength="64">
-        <div class="modal-buttons">
-            <button class="modal-btn-cancel" id="modal-cancel-btn">Отмена</button>
-            <button class="modal-btn-primary" id="modal-search-btn">Найти</button>
-        </div>
+<div id="inventory-screen" style="position:absolute;inset:0;bottom:var(--nav);background:var(--bg);z-index:1500;display:none;flex-direction:column;padding:24px 20px;overflow-y:auto;">
+    <div class="feed-header" style="margin-bottom:20px;">
+        <h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:#14e0c2; margin:0;">Инвентарь</h2>
+        <div class="feed-filter-badge" onclick="switchTab('profile')" style="cursor:pointer;">Закрыть</div>
+    </div>
+    <div id="inventory-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+</div>
     </div>
 </div>
 
@@ -1559,6 +1545,14 @@ window.switchTab = function (tab) {
             shopScreen.style.display = 'flex';
             loadShopBalance();
         }
+            } else if (tab === 'inventory') {
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.getElementById('map-container').style.display = 'none';
+        document.getElementById('feed-screen').classList.remove('active');
+        document.getElementById('profile-screen').classList.remove('active');
+        document.getElementById('shop-screen').style.display = 'none';
+        document.getElementById('inventory-screen').style.display = 'flex';
+        loadInventory();
     } else if (tab === 'profile') {
         document.querySelector('.nav-btn[data-tab="profile"]').classList.add('active');
         document.getElementById('map-container').style.display = 'none';
@@ -1946,13 +1940,19 @@ async function loadShopBalance() {
     const el = document.getElementById('shop-balance');
     if (el) el.textContent = bal;
 }
-
-window.buyItem = async function(itemId, price, itemName) {
+   window.buyItem = async function(itemId, price, itemName) {
     if (!currentUser) return;
     
-    // Проверяем баланс
     const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
     const balance = prof.balance || 0;
+    let inv = prof.inventory || [];
+    if (!Array.isArray(inv)) inv = []; 
+
+    // Проверка: если предмет уже есть, не даем купить
+    if (inv.includes(itemId)) {
+        showToast('У вас уже есть этот предмет!', true);
+        return;
+    }
     
     if (balance < price) {
         showToast('Недостаточно Vinera коинов!', true);
@@ -1961,11 +1961,7 @@ window.buyItem = async function(itemId, price, itemName) {
     
     if (!window.confirm('Купить ' + itemName + ' за ' + price + ' монет?')) return;
 
-    // Добавляем в инвентарь
-    let inv = prof.inventory || [];
-    if (!Array.isArray(inv)) inv = []; 
     inv.push(itemId);
-
     const { error } = await supabaseClient.from('profiles').update({
         balance: balance - price,
         inventory: inv
@@ -1977,11 +1973,31 @@ window.buyItem = async function(itemId, price, itemName) {
     }
 
     showToast('Вы купили ' + itemName + '!');
-    loadShopBalance(); // Обновляем баланс в магазине
-    
-    // Обновляем профиль, чтобы там тоже изменился баланс
+    loadShopBalance(); 
     if (typeof renderProfile === 'function') renderProfile();
-};
+}
+    async function loadInventory() {
+    const list = document.getElementById('inventory-list');
+    if (!list) return;
+    list.innerHTML = '<div style="color:var(--muted);text-align:center;">Загрузка...</div>';
+    
+    const { data: prof } = await supabaseClient.from('profiles').select('inventory').eq('username', currentUser).single();
+    let inv = prof.inventory || [];
+    if (!Array.isArray(inv)) inv = [];
+
+    if (inv.length === 0) {
+        list.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Инвентарь пуст. Купите что-нибудь в магазине!</div>';
+        return;
+    }
+
+    list.innerHTML = '';
+    inv.forEach(function(item) {
+        const div = document.createElement('div');
+        div.className = 'admin-item';
+        div.innerHTML = '<b>' + item + '</b> <button onclick="alert(\'Скоро\')" style="float:right;background:#14e0c2;color:#000;padding:5px 10px;border-radius:5px;font-weight:bold;">Надеть</button>';
+        list.appendChild(div);
+    });
+})
 })();
 </script>
 </body>
