@@ -647,7 +647,12 @@ function triggerCityAlarm() {
             theme: 'dark',
             callback: function (token) { window.turnstileToken = token; },
             'expired-callback': function () { window.turnstileToken = null; },
-            'error-callback': function () { window.turnstileToken = null; }
+                        'error-callback': function (code) {
+                console.error('Turnstile error:', code);
+                showAuthError('Капча: ошибка ' + code);
+                window.turnstileToken = null;
+            }
+
         });
     } catch (e) { setTimeout(initTurnstile, 1000); }
 }
@@ -1288,7 +1293,11 @@ async function handleAuth() {
     if (!login || !password) { showAuthError('Введите логин и пароль'); return; }
     if (login.length < 3) { showAuthError('Логин не короче 3 символов'); return; }
     if (!/^[a-z0-9_]+$/.test(login)) { showAuthError('Только латиница, цифры, _'); return; }
-    if (password.length < 6) { showAuthError('Пароль не короче 6 символов'); return; }
+       if (password.length < 6) { showAuthError('Пароль не короче 6 символов'); return; }
+    if (!window.turnstileToken) {
+        showAuthError(window.turnstile ? 'Пройдите проверку капчи' : 'Капча не загрузилась, обновите страницу');
+        return;
+    }
     const btn = document.getElementById('auth-btn');
     btn.disabled = true;
     btn.textContent = 'Подождите...';
