@@ -250,12 +250,11 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
         <input type="text" id="auth-login" placeholder="Логин" autocomplete="username" maxlength="32">
         <input type="password" id="auth-password" placeholder="Пароль" autocomplete="current-password" maxlength="72">
         <div id="auth-error"></div>
-        <div id="turnstile-container"></div>
         <button id="auth-btn">Войти</button>
         <button id="auth-toggle">Создать аккаунт</button>
+        <div id="turnstile-container"></div>
     </div>
 </div>
-
 <div id="onboarding-screen">
     <h2>Добро пожаловать</h2>
     <p>Чтобы ставить метки, нам нужно знать ваше местоположение. Метки можно ставить только в своём городе.</p>
@@ -635,7 +634,12 @@ function initTurnstile() {
     if (!window.turnstile) { setTimeout(initTurnstile, 300); return; }
     const container = document.getElementById('turnstile-container');
     if (!container) { setTimeout(initTurnstile, 300); return; }
+    
+    // Принудительно делаем контейнер видимым
     container.style.display = 'flex';
+    container.style.justifyContent = 'center';
+    container.style.marginBottom = '10px';
+
     if (turnstileWidgetId !== null) {
         try { window.turnstile.remove(turnstileWidgetId); } catch(e){}
         turnstileWidgetId = null;
@@ -644,10 +648,13 @@ function initTurnstile() {
         turnstileWidgetId = window.turnstile.render('#turnstile-container', {
             sitekey: TURNSTILE_SITEKEY,
             theme: 'dark',
-            callback: function (token) { window.turnstileToken = token; },
+            callback: function (token) { 
+                window.turnstileToken = token; 
+                console.log('Капча пройдена!');
+            },
             'expired-callback': function () { window.turnstileToken = null; },
             'error-callback': function (code) {
-                console.error('Turnstile error:', code);
+                console.error('Ошибка капчи:', code);
                 showAuthError('Капча: ошибка ' + code);
                 window.turnstileToken = null;
             }
