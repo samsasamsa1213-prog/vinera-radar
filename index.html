@@ -252,7 +252,7 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
         <div id="auth-error"></div>
         <button id="auth-btn">Войти</button>
         <button id="auth-toggle">Создать аккаунт</button>
-        <div id="turnstile-container"></div>
+      <div id="turnstile-container" style="display: flex; justify-content: center; min-height: 65px; margin-top: 10px;"></div>
     </div>
 </div>
 <div id="onboarding-screen">
@@ -637,6 +637,8 @@ function initTurnstile() {
     
     // Принудительно делаем контейнер видимым
     container.style.display = 'flex';
+    container.style.minHeight = '70px';
+container.style.width = '100%';
     container.style.justifyContent = 'center';
     container.style.marginBottom = '10px';
 
