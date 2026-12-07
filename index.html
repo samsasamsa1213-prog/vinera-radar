@@ -453,13 +453,26 @@ button, .menu-item, .marker-btn, .nav-btn, .admin-menu-btn, .modal-btn-cancel, .
         </div>
     </div>
 </div>
+    <div id="bottom-nav">
+    <button class="nav-btn active garland-border" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Карта</span></button>
+    <button class="nav-btn garland-border" data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>События</span></button>
+    <button class="nav-btn garland-border" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Профиль</span></button>
+    <button class="nav-btn garland-border" data-tab="shop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>Магазин</span>
+    </button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
 'use strict';
 const SUPABASE_URL = 'https://hpzemwurwkuthcgmtvlw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_H5gZUb84H06cxMb1OfH5Mg_eIWaikbz';
-const ADMIN_USERNAME = 'Mollu';
+const ADMIN_USERNAME = 'Vineraq';
 const MAX_MARKERS = 2;
 const COOLDOWN_MS = 30000;
 const LIFETIME_MS = 900000;
@@ -1916,7 +1929,13 @@ window.rejectReq = async function(id) {
     if (bootstrapped) return;
     bootstrapped = true;
     if (!checkTelegramAccess()) return;
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+        persistSession: true,
+        storage: window.localStorage,
+        autoRefreshToken: true
+    }
+});
     initSnow();
     bindEvents();
     initMap();
