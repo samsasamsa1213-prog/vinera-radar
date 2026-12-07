@@ -534,14 +534,13 @@ function isInRussia(lat, lng) {
     return allowedRegions.some(function (r) {
         return lat >= r.minLat && lat <= r.maxLat && lng >= r.minLng && lng <= r.maxLng;
     });
-}
-    function initSnow(){
+    function initSnow() {
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
     for (let i = 0; i < 22; i++) {
         const flake = document.createElement('div');
         flake.className = 'snowflake';
-        flake.textContent = ['❄','❅','❆','✦'][Math.floor(Math.random()*4)];
+        flake.textContent = ['❅','❆','✦','❄'][Math.floor(Math.random()*4)];
         flake.style.left = (Math.random()*100) + '%';
         flake.style.fontSize = (8 + Math.random()*10) + 'px';
         flake.style.animationDuration = (6 + Math.random()*8) + 's';
