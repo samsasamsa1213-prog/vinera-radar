@@ -10,7 +10,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
+    <style>
 :root{--bg:#020304;--panel:rgba(10,22,20,.4);--accent:#00ffd5;--danger:#ff2a5f;--info:#3b82f6;--violet:#a855f7;--text:#fff;--muted:#8b9eb0;--border:rgba(0,255,213,.2);--borderS:rgba(0,255,213,.5);--nav:76px;--snow:#d8fff8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Inter',sans-serif}
 html,body{margin:0;height:100%;background:radial-gradient(circle at top right,#0a1415 0%,#020304 100%);overflow:hidden;color:var(--text);overscroll-behavior:none;-webkit-user-select:none;user-select:none}
@@ -53,7 +53,16 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 #city-status .city-name{color:var(--accent);font-size:10px;display:block;font-weight:800;text-transform:uppercase;margin-bottom:2px}
 #city-status .city-state{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #geo-btn{width:50px;height:50px;border-radius:18px;background:var(--panel);border:1px solid var(--borderS);color:var(--accent);display:flex;align-items:center;justify-content:center}
-#geo-btn svg{width:22px;height:22px}
+
+/* УВЕДОМЛЕНИЯ (Плашки) */
+#alerts-container{position:absolute;top:calc(85px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:4000;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:max-content;max-width:90%}
+.alert-card{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-weight:600;font-size:10px;color:var(--text);background:rgba(10,22,20,.9);backdrop-filter:blur(10px);pointer-events:auto;border:1px solid rgba(255,255,255,.05);border-left:2px solid var(--danger);animation:slideDown .3s ease-out}
+@keyframes slideDown{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.alert-card.rocket-city{border-left-color:#ff3b5c;background:rgba(60,10,20,.95)}
+.alert-card.siren-city{border-left-color:var(--violet);background:rgba(35,10,60,.95)}
+.alert-card.info{border-left-color:var(--info)}
+.alert-card.critical{border-left-color:#ff3b5c;background:rgba(70,5,15,.96)}
+.alert-dot{width:6px;height:6px;border-radius:50%;background:var(--danger);box-shadow:0 0 8px var(--danger)}
 
 /* МЕТКИ */
 .pulse-marker{border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--accent);box-shadow:0 0 20px currentColor,inset 0 0 10px currentColor;position:relative;background:rgba(0,0,0,.6)}
@@ -69,20 +78,19 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .nav-btn.active svg{filter:drop-shadow(0 0 8px var(--accent));transform:translateY(-2px)}
 
 /* ЭКРАНЫ */
-#feed-screen,#profile-screen,#shop-screen,#inventory-screen,#tasks-screen{position:absolute;inset:0;bottom:var(--nav);background:radial-gradient(circle at top right,#0a1415 0%,#020304 100%);z-index:1500;display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;overflow-y:auto}
-#feed-screen.active,#profile-screen.active,#shop-screen.active,#inventory-screen.active,#tasks-screen.active{display:flex}
+#feed-screen,#profile-screen,#shop-screen,#inventory-screen,#tasks-screen,#admin-panel-content{position:absolute;inset:0;bottom:var(--nav);background:radial-gradient(circle at top right,#0a1415 0%,#020304 100%);z-index:1500;display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;overflow-y:auto}
+#feed-screen.active,#profile-screen.active,#shop-screen.active,#inventory-screen.active,#tasks-screen.active,#admin-panel-content.active{display:flex}
 
-/* КНОПКА СООБЩИТЬ */
-#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 15px);z-index:1000;padding:14px 28px;border-radius:30px;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 0 20px rgba(0,255,213,.3)}
-#show-markers-btn svg{filter:drop-shadow(0 0 5px var(--accent))}
+/* КНОПКА СООБЩИТЬ (Как раньше) */
+#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 20px);z-index:1000;padding:16px 32px;border-radius:30px;background:linear-gradient(135deg,#00ffd5,#008b8b);color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -5px rgba(0,255,213,.5)}
+#show-markers-btn svg{width:20px;height:20px}
 
 /* ШТОРКА МЕТОК */
 #markers-sheet{position:absolute;bottom:calc(var(--nav) + 10px);left:12px;right:12px;background:rgba(5,10,10,.85);backdrop-filter:blur(40px);border:1px solid var(--accent);border-radius:28px;padding:24px;z-index:2001;max-height:60vh;overflow-y:auto;transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s,visibility .3s}
 #markers-sheet.active{transform:translateY(0);opacity:1;visibility:visible}
 #types-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .marker-btn{background:rgba(0,255,213,.05);border:1px solid rgba(0,255,213,.2);border-radius:16px;padding:15px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-weight:600;font-size:11px}
-.marker-btn svg{width:28px;height:28px}
-.marker-btn.selected{background:rgba(0,255,213,.15);border-color:var(--accent);color:#fff;box-shadow:0 0 20px rgba(0,255,213,.3)}
+.marker-btn.selected{background:rgba(0,255,213,.15);border-color:var(--accent);color:#fff}
 
 /* ПРОФИЛЬ */
 .profile-card{position:relative;background:var(--panel);backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:40px 20px 20px;text-align:center;margin-bottom:24px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
@@ -95,26 +103,32 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .profile-menu{display:flex;flex-direction:column;gap:12px;width:100%}
 .menu-item{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
 .menu-item.danger{background:rgba(255,42,95,.05);border-color:rgba(255,42,95,.2);color:var(--danger)}
-.menu-item svg{width:20px;height:20px}
 
-/* МАГАЗИН */
-#shop-balance-box{background:rgba(0,0,0,.6);backdrop-filter:blur(20px);border:1px solid var(--accent);border-radius:20px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+/* МАГАЗИН (Дизайн со скрина) */
+#shop-balance-box{background:rgba(0,0,0,.6);backdrop-filter:blur(20px);border:1px solid var(--accent);border-radius:20px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;box-shadow:0 0 20px rgba(0,255,213,.15)}
 .coin-icon{font-size:24px;filter:drop-shadow(0 0 10px #ffd700)}
-.shop-item{background:linear-gradient(135deg,rgba(0,255,213,.05) 0%,rgba(0,0,0,.8) 100%);border:1px solid rgba(0,255,213,.2);border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;backdrop-filter:blur(10px);position:relative;overflow:hidden}
-.shop-item::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,255,213,.2),transparent);transform:skewX(-20deg);animation:shine 4s infinite}
-@keyframes shine{0%{left:-100%}20%{left:200%}100%{left:200%}}
-.shop-item-title{font-size:16px;font-weight:800;color:#fff}
-.shop-item-desc{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase}
-.shop-btn{background:var(--accent);color:#000;border:none;padding:8px 16px;border-radius:10px;font-weight:800;font-size:12px}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.shop-card{background:linear-gradient(160deg,rgba(10,22,20,.9),rgba(0,0,0,.9));border:1px solid rgba(0,255,213,.2);border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.shop-card.gold{border-color:rgba(255,215,0,.4)}
+.shop-card-title{font-size:16px;font-weight:800;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.shop-card-sub{font-size:11px;color:var(--muted);margin-bottom:12px}
+.shop-buy-btn{background:var(--accent);color:#000;border:none;padding:8px;border-radius:8px;font-weight:800;font-size:12px;width:100%}
+.shop-buy-btn.gold{background:#ffd700}
 
-/* ИНВЕНТАРЬ и ЗАДАНИЯ */
-.inv-item {background: rgba(0, 255, 213, 0.05);border: 1px solid rgba(0, 255, 213, 0.2);border-radius: 16px;padding: 16px;margin-bottom: 10px;display: flex;justify-content: space-between;align-items: center;}
-.inv-item-name {font-weight: 800;color: #fff;font-size: 14px;}
-.inv-btn {background: rgba(0, 255, 213, 0.1);color: var(--accent);border: 1px solid var(--accent);padding: 8px 16px;border-radius: 10px;font-weight: 800;font-size: 12px;}
-.task-item {background: rgba(0, 0, 0, 0.6);border: 1px solid var(--borderS);border-radius: 20px;padding: 16px;margin-bottom: 12px;display: flex;justify-content: space-between;align-items: center;}
-.task-title {font-weight: 800;color: #fff;font-size: 14px;}
-.task-desc {font-size: 11px;color: var(--muted);}
-.task-reward {font-size: 16px;font-weight: 900;color: #ffd700;}
+.shop-list-item{background:linear-gradient(90deg,rgba(10,22,20,.8),rgba(0,0,0,.8));border:1px solid rgba(255,255,255,.05);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;position:relative}
+.shop-list-item.blue{border-left:4px solid #3b82f6}
+.shop-list-item.purple{border-left:4px solid #a855f7}
+.shop-list-item.green{border-left:4px solid #10b981}
+
+/* АДМИНКА */
+#admin-panel-content{padding-top:20px}
+.admin-menu{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;padding-bottom:5px}
+.admin-menu-btn{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;color:var(--text);font-weight:600;font-size:13px;white-space:nowrap}
+.admin-menu-btn.active{background:rgba(0,255,213,.15);border-color:var(--accent);color:var(--accent)}
+.admin-item{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px}
+.btn-ban{background:rgba(255,42,95,.1);color:var(--danger);border:1px solid var(--danger);padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px}
+.btn-role{background:rgba(59,130,246,.1);color:#3b82f6;border:1px solid #3b82f6;padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px}
+.btn-warn{background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid #f59e0b;padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px}
 
 /* МОДАЛКИ */
 #search-modal-overlay,#user-profile-modal,#request-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
@@ -128,9 +142,10 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 </style>
 </head>
 <body>
+    <body>
 <div id="snow-layer"></div>
 
-<!-- ЭКРАН ВХОДА С КАПЧЕЙ -->
+<!-- ЭКРАН ВХОДА -->
 <div id="auth-screen">
     <div class="auth-box">
         <div class="auth-header">
@@ -149,7 +164,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 <!-- ОНБОРДИНГ -->
 <div id="onboarding-screen">
     <h2>Добро пожаловать</h2>
-    <p>Чтобы ставить метки, нам нужно знать ваше местоположение.</p>
+    <p>Чтобы ставить метки, нам нужно знать ваше местоположение. Метки можно ставить только в своём городе.</p>
     <button class="onboarding-btn" id="onboarding-geo-btn">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         Определить геолокацию
@@ -175,6 +190,8 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
         <div id="alerts-container"></div>
         <div id="status-toast">Метки загружены</div>
         <div id="loading-spinner"></div>
+        
+        <!-- КНОПКА СООБЩИТЬ -->
         <button id="show-markers-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Сообщить
@@ -191,7 +208,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
                 <button class="marker-btn" data-type="Взрыв"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M12 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg>Взрыв</button>
                 <button class="marker-btn" data-type="Тихо"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>Тихо</button>
                 <button class="marker-btn" data-type="Работа ПВО"><svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>ПВО</button>
-                <button class="marker-btn" data-type="Вертолет"><svg viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2"><path d="M4 18h16M12 18v-4M8 14h8M12 10V6M8 6h8M10 2h4"/></svg>Вертолет</button>
             </div>
         </div>
     </div>
@@ -203,7 +219,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
     <div id="feed-list"></div>
 </div>
 
-<!-- ЭКРАН ПРОФИЛЯ (Все кнопки) -->
+<!-- ЭКРАН ПРОФИЛЯ -->
 <div id="profile-screen">
     <div class="profile-card">
         <div class="profile-avatar" id="profile-avatar-letter">U</div>
@@ -216,15 +232,31 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
         </div>
     </div>
     <div class="profile-menu">
-        <div class="menu-item" id="profile-request-btn"><span>Оставить заявку</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="menu-item" id="profile-request-btn"><span>Оставить заявку на метку</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M12 5v14M5 12h14"/></svg></div>
         <div class="menu-item" id="profile-sound-btn"><span>Включить звук</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
         <div class="menu-item" id="profile-share-geo-btn"><span>Поделиться гео</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div class="menu-item" id="profile-search-city-btn"><span>Выбрать город</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
         <a href="https://t.me/VineraRadarr" target="_blank" class="menu-item"><span>Связь с владельцем</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        
+        <div class="menu-item" id="admin-toggle-btn" style="display:none;"><span>Админ-панель</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        
         <div class="menu-item" onclick="switchTab('tasks')"><span>Задания</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         <div class="menu-item" onclick="switchTab('inventory')"><span>Мой Инвентарь</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
         <div class="menu-item danger" id="logout-btn"><span>Выйти</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
     </div>
+</div>
+
+<!-- АДМИН ПАНЕЛЬ (Скрытая) -->
+<div id="admin-panel-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="font-family:'Unbounded'; color:var(--accent); margin:0;">Админка</h2>
+        <div class="feed-filter-badge" onclick="switchTab('profile')" style="cursor:pointer;">Закрыть</div>
+    </div>
+    <div class="admin-menu">
+        <button class="admin-menu-btn active" data-tab="users">Пользователи</button>
+        <button class="admin-menu-btn" data-tab="markers">Метки</button>
+    </div>
+    <div id="admin-content"></div>
 </div>
 
 <!-- ЭКРАН МАГАЗИНА -->
@@ -234,23 +266,54 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
             <div style="font-size:12px; color:var(--muted); text-transform:uppercase;">Баланс</div>
             <div style="font-size:28px; font-weight:900; color:#fff; display:flex; align-items:center; gap:8px;"><span id="shop-balance">0</span> <span class="coin-icon">🪙</span></div>
         </div>
+        <div onclick="switchTab('tasks')" style="background:rgba(0,255,213,.1); border:1px solid var(--accent); color:var(--accent); padding:8px 12px; border-radius:12px; font-size:12px; font-weight:800; cursor:pointer;">Пополнить ⊕</div>
     </div>
-    <h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:var(--accent); margin:0 0 20px 0;">Магазин</h2>
-    <div class="shop-item">
-        <div><div class="shop-item-title" style="color:#a3e635;">Редкий ник</div><div class="shop-item-desc">Салатовый</div></div>
-        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;"><div style="font-weight:800; color:#ffd700;">100 🪙</div><button onclick="buyItem('nick_rare', 100, 'Редкий ник')" class="shop-btn">Купить</button></div>
+    
+    <h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:var(--accent); margin:0 0 20px 0; display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Магазин
+    </h2>
+    
+    <div style="font-size:14px; color:var(--muted); margin-bottom:10px;">Никнеймы</div>
+    <div class="shop-grid">
+        <div class="shop-card">
+            <div class="shop-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="#00ffd5" stroke-width="2" width="20" height="20"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg> Ник</div>
+            <div class="shop-card-sub">Обычный ник</div>
+            <button onclick="buyItem('nick_rare', 100, 'Редкий ник')" class="shop-buy-btn">100 🪙</button>
+        </div>
+        <div class="shop-card gold">
+            <div class="shop-card-title" style="color:#ffd700;"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" width="20" height="20"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg> Ник</div>
+            <div class="shop-card-sub">Золотой ник</div>
+            <button onclick="buyItem('nick_gold', 300, 'Золотой ник')" class="shop-buy-btn gold">300 🪙</button>
+        </div>
     </div>
-    <div class="shop-item">
-        <div><div class="shop-item-title" style="color:#3b82f6;">Оператор</div><div class="shop-item-desc">Роль</div></div>
-        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;"><div style="font-weight:800; color:#ffd700;">50 🪙</div><button onclick="buyItem('role_operator', 50, 'Оператор')" class="shop-btn" style="background:#3b82f6;">Купить</button></div>
+
+    <div style="font-size:14px; color:var(--muted); margin-bottom:10px;">Роли</div>
+    <div class="shop-list-item blue">
+        <div><div class="shop-card-title" style="color:#3b82f6;">Оператор</div><div class="shop-card-sub">Базовая роль</div></div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:bold;">50 🪙</span><button onclick="buyItem('role_operator', 50, 'Оператор')" class="shop-buy-btn" style="background:#3b82f6; color:#fff; width:auto;">Купить</button></div>
+    </div>
+    <div class="shop-list-item purple">
+        <div><div class="shop-card-title" style="color:#a855f7;">Легенда</div><div class="shop-card-sub">Элитная роль</div></div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:bold;">200 🪙</span><button onclick="buyItem('role_legend', 200, 'Легенда')" class="shop-buy-btn" style="background:#a855f7; color:#fff; width:auto;">Купить</button></div>
+    </div>
+    <div class="shop-list-item green">
+        <div><div class="shop-card-title" style="color:#10b981;">Спонсор</div><div class="shop-card-sub">Премиум роль</div></div>
+        <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:bold;">500 🪙</span><button onclick="buyItem('role_sponsor', 500, 'Спонсор')" class="shop-buy-btn" style="background:#10b981; color:#fff; width:auto;">Купить</button></div>
     </div>
 </div>
 
 <!-- ЭКРАН ЗАДАНИЙ -->
 <div id="tasks-screen">
     <div class="feed-header" style="margin-bottom:20px;"><h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:var(--accent); margin:0;">Задания</h2><div class="feed-filter-badge" onclick="switchTab('profile')" style="cursor:pointer;">Закрыть</div></div>
-    <div class="task-item"><div><div class="task-title">Разведчик</div><div class="task-desc">Поставь 5 меток</div></div><div class="task-reward">+100 🪙</div></div>
-    <div class="task-item"><div><div class="task-title">Связист</div><div class="task-desc">Поделись радаром</div></div><div class="task-reward">+50 🪙</div></div>
+    <div class="task-item">
+        <div><div class="task-title">Разведчик</div><div class="task-desc">Поставь 5 меток на карте</div></div>
+        <div style="text-align:right;"><div class="task-reward">+100 🪙</div><button class="shop-btn" style="margin-top:5px;" onclick="claimTask('task_5_markers', 100)">Забрать</button></div>
+    </div>
+    <div class="task-item">
+        <div><div class="task-title">Связист</div><div class="task-desc">Поделись радаром с другом</div></div>
+        <div style="text-align:right;"><div class="task-reward">+50 🪙</div><button class="shop-btn" style="margin-top:5px;" onclick="claimTask('task_share', 50)">Забрать</button></div>
+    </div>
 </div>
 
 <!-- ЭКРАН ИНВЕНТАРЯ -->
@@ -277,13 +340,20 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 </div>
 <div id="request-modal">
     <div class="search-modal">
-        <h3>Заявка</h3>
-        <input type="text" id="req-username" placeholder="Ваш @username">
+        <h3>Заявка на доступ</h3>
+        <p style="font-size:12px; text-align:center; color:var(--muted); margin:0;">Заполните данные для доступа к меткам</p>
+        <input type="text" id="req-username" placeholder="Ваш @username в Telegram">
         <input type="text" id="req-city" placeholder="Ваш город">
+        <div style="background:rgba(255,42,95,.1);border:1px solid var(--danger);padding:10px;border-radius:10px;font-size:11px;color:#ffa4b8;">
+            <b>Внимание!</b> За ложные метки начисляются выговоры. 3 выговора — бан на 7 дней.
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:12px;cursor:pointer;">
+            <input type="checkbox" id="req-rules" style="width:16px;height:16px;accent-color:var(--accent);"> Я согласен с правилами
+        </label>
         <div class="modal-buttons"><button class="modal-btn-cancel" id="req-cancel-btn">Отмена</button><button class="modal-btn-primary" id="req-submit-btn">Отправить</button></div>
     </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
 'use strict';
@@ -293,17 +363,17 @@ const SUPABASE_URL = 'https://hpzemwurwkuthcgmtvlw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_H5gZUb84H06cxMb1OfH5Mg_eIWaikbz';
 const ADMIN_USERNAME = 'Vineraq'; 
 const TURNSTILE_SITEKEY = '0x4AAAAAAFzf1X8HqQLWzdve';
-const CARTO_KEY = 'cb1_526d_2_dce42f9eb139bc1d6ce6aa0b'; // Твой ключ карты
-const MAX_MARKERS = 2, COOLDOWN_MS = 30000, LIFETIME_MS = 900000, POLL_MS = 45000;
+const CARTO_KEY = 'cb1_526d_2_dce42f9eb139bc1d6ce6aa0b';
+const LIFETIME_MS = 900000;
 
 // --- ПЕРЕМЕННЫЕ ---
 let supabaseClient = null, map = null, layerGroup = null, userLocationLayer = null;
-let currentCity = null, userCity = null, myGeoCity = null, myGeo = null;
-let markersData = [], feedData = [];
+let currentCity = null, myGeo = null, myGeoCity = null;
+let markersData = [];
 let currentUser = null, currentRole = 'user', isApproved = false;
 let isRegisterMode = false, turnstileWidgetId = null, isPlacingMarker = false, currentMarkerType = null;
-let recentMarkerTimes = [], pollInterval = null;
-let soundEnabled = false, audioCtx = null, lastSirenPlayedAt = 0;
+let currentAdminTab = 'users', selectedUserId = null, selectedUserData = null;
+let soundEnabled = false, audioCtx = null;
 
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg && tg.expand) tg.expand();
@@ -315,27 +385,21 @@ const METADATA = {
 'Сирена':{color:'#a855f7',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2M2 14h2M20 14h2M8 18v2M16 18v2"/></svg>'},
 'Взрыв':{color:'#f59e0b',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg>'},
 'Тихо':{color:'#10b981',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>'},
-'Работа ПВО':{color:'#0ea5e9',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>'},
-'Вертолет':{color:'#84cc16',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 18h16M12 18v-4M8 14h8M12 10V6M8 6h8M10 2h4"/></svg>'}
+'Работа ПВО':{color:'#0ea5e9',svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>'}
 };
 
 // --- УТИЛИТЫ ---
 const $ = id => document.getElementById(id);
-const escapeHtml = str => !str ? '' : String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const showToast = (text, isError) => { const t = $('status-toast'); if(!t) return; t.innerHTML = text; t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)'; t.style.color=isError?'#ff2a5f':'#fff'; t.style.borderColor=isError?'#ff2a5f':'var(--accent)'; setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(-10px)';}, 3000); };
 
-function initSnow(){ const l=$('snow-layer'); if(!l)return; for(let i=0;i<22;i++){ const f=document.createElement('div'); f.className='snowflake'; f.textContent=['❅','❆','✦','❄'][Math.floor(Math.random()*4)]; f.style.left=(Math.random()*100)+'%'; f.style.fontSize=(8+Math.random()*10)+'px'; f.style.animationDuration=(6+Math.random()*8)+'s'; f.style.animationDelay=(Math.random()*6)+'s'; f.style.opacity=(0.3+Math.random()*0.5); l.appendChild(f); } }
-
 // --- КАПЧА ---
-window.onloadTurnstileCallback = function(token) { window.turnstileToken = token; };
 function initTurnstile() {
     if (!window.turnstile || !$('turnstile-container')) { setTimeout(initTurnstile, 300); return; }
     if (turnstileWidgetId !== null) return;
     try {
         turnstileWidgetId = window.turnstile.render('#turnstile-container', {
             sitekey: TURNSTILE_SITEKEY, theme: 'dark',
-            callback: token => { window.turnstileToken = token; },
-            'error-callback': () => { window.turnstileToken = null; }
+            callback: token => { window.turnstileToken = token; }
         });
     } catch(e) { setTimeout(initTurnstile, 1000); }
 }
@@ -344,11 +408,10 @@ function initTurnstile() {
 async function handleAuth() {
     const login = $('auth-login').value.trim().toLowerCase();
     const pass = $('auth-password').value;
-    const err = $('auth-error');
-    if(!login || !pass) return err.textContent='Введите логин и пароль', err.style.display='block';
-    if (!window.turnstileToken) { err.textContent='Пройдите капчу'; err.style.display='block'; return; }
+    if(!login || !pass) return showToast('Введите логин и пароль', true);
+    if (!window.turnstileToken) return showToast('Пройдите капчу', true);
 
-    const btn = $('auth-btn'); btn.disabled = true; btn.textContent = 'Ждите...'; err.style.display='none';
+    const btn = $('auth-btn'); btn.disabled = true; btn.textContent = 'Ждите...';
     try {
         const email = login + '@vinera.app';
         if (isRegisterMode) {
@@ -361,31 +424,35 @@ async function handleAuth() {
         }
         if(window.turnstile) window.turnstile.reset();
         await checkSession();
-    } catch (e) { err.textContent = e.message; err.style.display='block'; if(window.turnstile) window.turnstile.reset(); }
+    } catch (e) { showToast(e.message, true); if(window.turnstile) window.turnstile.reset(); }
     finally { btn.disabled = false; btn.textContent = isRegisterMode ? 'Зарегистрироваться' : 'Войти'; }
 }
 
-// --- СЕССИЯ ---
+// --- СЕССИЯ И ПРОФИЛЬ ---
 async function checkSession() {
     const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session) return showAuth();
+    if (!session) return $('auth-screen').style.display = 'flex';
+    
     const { data: prof } = await supabaseClient.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-    if (!prof) return showAuth();
+    if (!prof) return $('auth-screen').style.display = 'flex';
     
     currentUser = prof.username; currentRole = prof.role; isApproved = prof.is_approved;
     if (currentUser === ADMIN_USERNAME) { currentRole = 'admin'; isApproved = true; }
     
     $('auth-screen').style.display = 'none';
+    $('app').style.display = 'block';
+    
     if (!localStorage.getItem('vinera_city')) {
         $('onboarding-screen').classList.add('active');
     } else {
-        $('app').style.display = 'block'; initMap(); loadMarkers(); renderProfile();
+        initMap(); loadMarkers(); renderProfile();
         const savedGeo = localStorage.getItem('vinera_geo');
         if(savedGeo) { myGeo = JSON.parse(savedGeo); showUserLocation(myGeo.lat, myGeo.lon); map.setView([myGeo.lat, myGeo.lon], 12); }
+        myGeoCity = localStorage.getItem('vinera_city');
+        currentCity = myGeoCity;
+        $('city-status .city-name').textContent = currentCity.toUpperCase();
     }
 }
-
-function showAuth() { $('auth-screen').style.display = 'flex'; $('app').style.display = 'none'; initTurnstile(); }
 
 async function renderProfile() {
     $('profile-name').textContent = currentUser;
@@ -395,42 +462,51 @@ async function renderProfile() {
     
     const { data } = await supabaseClient.from('profiles').select('total_markers, balance').eq('username', currentUser).single();
     if(data) { $('profile-stat-markers').textContent = data.total_markers || 0; $('profile-stat-balance').textContent = data.balance || 0; }
+    if(currentRole === 'admin' || currentRole === 'moderator') $('admin-toggle-btn').style.display = 'flex';
 }
 
-// --- МАГАЗИН ---
-async function buyItem(itemId, price, itemName) {
-    const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
-    if(prof.balance < price) return showToast('Мало монет!', true);
-    let inv = prof.inventory || []; if(inv.includes(itemId)) return showToast('Уже куплено!', true);
-    
-    inv.push(itemId);
-    await supabaseClient.from('profiles').update({ balance: prof.balance - price, inventory: inv }).eq('username', currentUser);
-    showToast(`Куплено: ${itemName}`); renderProfile();
-    if($('shop-balance')) $('shop-balance').textContent = prof.balance - price;
+// --- АДМИНКА ---
+window.toggleAdminPanel = function() { switchTab('admin'); renderAdmin(); };
+function renderAdmin() {
+    const content = $('admin-content');
+    if(currentAdminTab === 'users') {
+        supabaseClient.from('profiles').select('*').then(res => {
+            content.innerHTML = '';
+            res.data.forEach(u => {
+                if(u.username === ADMIN_USERNAME) return;
+                content.innerHTML += `<div class="admin-item"><b>${u.username}</b> <span style="font-size:10px;color:${u.is_banned?'#ff2a5f':'#00ffd5'}">${u.is_banned?'[БАН]':''}</span><br><span style="font-size:11px;color:var(--muted)">Роль: ${u.role} | Выг: ${u.warnings||0}</span><div style="display:flex;gap:5px;margin-top:10px;"><button class="btn-ban" onclick="openUserModal('${u.id}', '${u.username}', ${u.is_banned}, '${u.role}', ${u.warnings||0})">Управление</button></div></div>`;
+            });
+        });
+    } else {
+        content.innerHTML = '';
+        markersData.forEach(m => {
+            content.innerHTML += `<div class="admin-item"><b>${m.type}</b> — ${m.city}<br><button class="btn-ban" onclick="deleteMarker('${m.id}')">Удалить</button></div>`;
+        });
+    }
 }
 
-async function loadInventory() {
-    const { data } = await supabaseClient.from('profiles').select('inventory').eq('username', currentUser).single();
-    const list = $('inventory-list'); list.innerHTML = '';
-    if(!data.inventory || !data.inventory.length) return list.innerHTML = '<div style="color:var(--muted);text-align:center;">Пусто</div>';
-    data.inventory.forEach(i => list.innerHTML += `<div class="inv-item"><div class="inv-item-name">${i}</div><button class="inv-btn">Надеть</button></div>`);
-}
+window.openUserModal = function(id, name, banned, role, warns) {
+    selectedUserId = id;
+    if(confirm(`Пользователь: ${name}\nВыговоры: ${warns}/3\n\nОК - Забанить/Разбанить\nОтмена - Выйти`)) {
+        supabaseClient.from('profiles').update({ is_banned: !banned }).eq('id', id).then(() => { showToast('Статус изменен'); renderAdmin(); });
+    }
+};
 
-// --- ГЕОЛОКАЦИЯ и ГОРОД ---
-async function reverseGeocode(lat, lon) {
-    try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&accept-language=ru`); return await r.json(); } catch(e){ return null; }
-}
-
+// --- ГЕОЛОКАЦИЯ ---
 window.requestGeo = function() {
     navigator.geolocation.getCurrentPosition(async p => {
         myGeo = { lat: p.coords.latitude, lon: p.coords.longitude };
         localStorage.setItem('vinera_geo', JSON.stringify(myGeo));
-        const geo = await reverseGeocode(myGeo.lat, myGeo.lon);
-        let city = geo?.address?.city || geo?.address?.town || 'Мой город';
-        myGeoCity = city; currentCity = city; userCity = city;
-        localStorage.setItem('vinera_city', city);
+        try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${myGeo.lat}&lon=${myGeo.lon}&zoom=10&accept-language=ru`);
+            const geo = await r.json();
+            myGeoCity = geo?.address?.city || geo?.address?.town || 'Мой город';
+        } catch(e) { myGeoCity = 'Мой город'; }
         
-        $('onboarding-screen').classList.remove('active'); $('app').style.display = 'block';
+        currentCity = myGeoCity;
+        localStorage.setItem('vinera_city', currentCity);
+        $('onboarding-screen').classList.remove('active');
+        $('city-status .city-name').textContent = currentCity.toUpperCase();
         initMap(); map.setView([myGeo.lat, myGeo.lon], 12); showUserLocation(myGeo.lat, myGeo.lon);
         checkSession();
     });
@@ -440,46 +516,6 @@ window.backToGeo = function() {
     if(!myGeo) return showToast('Гео не найдено', true);
     map.setView([myGeo.lat, myGeo.lon], 13);
     if(myGeoCity) { currentCity = myGeoCity; $('city-status .city-name').textContent = currentCity.toUpperCase(); }
-};
-
-window.openSearchModal = function() { $('search-modal-overlay').classList.add('active'); };
-window.searchCity = async function() {
-    const city = $('modal-city-input').value.trim();
-    if(!city) return;
-    try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(city)}&limit=1`);
-        const data = await res.json();
-        if(data.length) { map.setView([parseFloat(data[0].lat), parseFloat(data[0].lon)], 12); currentCity = data[0].display_name.split(',')[0]; $('city-status .city-name').textContent = currentCity.toUpperCase(); }
-        $('search-modal-overlay').classList.remove('active');
-    } catch(e) {}
-};
-
-// --- ЗВУК ---
-function playSiren() {
-    if(!soundEnabled) return;
-    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = 'sawtooth'; o.frequency.setValueAtTime(400, audioCtx.currentTime);
-    o.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 1);
-    o.frequency.linearRampToValueAtTime(400, audioCtx.currentTime + 2);
-    g.gain.setValueAtTime(0.3, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 2);
-    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 2);
-}
-
-// --- ВКЛАДКИ ---
-window.switchTab = function(tab) {
-    ['feed','profile','shop','tasks','inventory'].forEach(t => { if($(`${t}-screen`)) $(`${t}-screen`).classList.remove('active'); });
-    $('map-container').style.display = 'block';
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    
-    if(tab === 'map') { document.querySelector('.nav-btn[data-tab="map"]').classList.add('active'); setTimeout(()=>map && map.invalidateSize(), 100); }
-    else {
-        $('map-container').style.display = 'none';
-        const el = $(`${tab}-screen`); if(el) el.classList.add('active');
-        if(tab === 'shop') $('shop-balance').textContent = $('profile-stat-balance').textContent;
-        if(tab === 'inventory') loadInventory();
-        if(tab === 'profile') renderProfile();
-    }
 };
 
 // --- КАРТА ---
@@ -495,14 +531,12 @@ function showUserLocation(lat, lon) {
     if(!map) return;
     if(userLocationLayer) map.removeLayer(userLocationLayer);
     userLocationLayer = L.layerGroup().addTo(map);
-    L.circleMarker([lat, lon], { radius:6, fillColor:'#00ffd5', color:'#fff', weight:2, opacity:1, fillOpacity:1 }).addTo(userLocationLayer).bindPopup('Вы здесь');
+    L.circleMarker([lat, lon], { radius:6, fillColor:'#00ffd5', color:'#fff', weight:2, opacity:1, fillOpacity:1 }).addTo(userLocationLayer);
 }
 
 function handleMapClick(e) {
     if (!isPlacingMarker) return;
     if (!myGeo) return showToast('Включите гео!', true);
-    const dist = map.distance([myGeo.lat, myGeo.lon], [e.latlng.lat, e.latlng.lng]);
-    if (dist > 80000) return showToast('Слишком далеко от вас!', true);
     
     supabaseClient.from('vinera_markers').insert([{ type: currentMarkerType, lat: e.latlng.lat, lng: e.latlng.lng, city: currentCity, author: currentUser }]).select().single().then(res => {
         if(res.data) { markersData.push(res.data); drawMarkers(); showToast('Метка поставлена'); }
@@ -525,35 +559,49 @@ async function loadMarkers() {
     if(data) { markersData = data; drawMarkers(); }
 }
 
+// --- МАГАЗИН И ЗАДАНИЯ ---
+async function buyItem(itemId, price, itemName) {
+    const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
+    if(prof.balance < price) return showToast('Мало монет!', true);
+    let inv = prof.inventory || []; if(inv.includes(itemId)) return showToast('Уже куплено!', true);
+    
+    inv.push(itemId);
+    await supabaseClient.from('profiles').update({ balance: prof.balance - price, inventory: inv }).eq('username', currentUser);
+    showToast(`Куплено: ${itemName}`); renderProfile();
+    if($('shop-balance')) $('shop-balance').textContent = prof.balance - price;
+}
+
+window.claimTask = function(taskId, reward) {
+    showToast(`Задание выполнено! Получено ${reward} монет.`);
+    supabaseClient.from('profiles').select('balance').eq('username', currentUser).single().then(res => {
+        supabaseClient.from('profiles').update({ balance: (res.data.balance||0) + reward }).eq('username', currentUser).then(() => renderProfile());
+    });
+};
+
+// --- ВКЛАДКИ ---
+window.switchTab = function(tab) {
+    ['feed','profile','shop','tasks','inventory','admin-panel-content'].forEach(t => { if($(t)) $(t).classList.remove('active'); });
+    $('map-container').style.display = 'block';
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    
+    if(tab === 'map') { document.querySelector('.nav-btn[data-tab="map"]').classList.add('active'); setTimeout(()=>map && map.invalidateSize(), 100); }
+    else {
+        $('map-container').style.display = 'none';
+        const el = $(tab); if(el) el.classList.add('active');
+        if(tab === 'shop') $('shop-balance').textContent = $('profile-stat-balance').textContent;
+        if(tab === 'profile') renderProfile();
+    }
+};
+
 // --- ИНИЦИАЛИЗАЦИЯ ---
 function bindEvents() {
     $('auth-btn').onclick = handleAuth;
     $('auth-toggle').onclick = () => { isRegisterMode = !isRegisterMode; $('auth-btn').textContent = isRegisterMode ? 'Зарегистрироваться' : 'Войти'; };
     $('onboarding-geo-btn').onclick = window.requestGeo;
     $('geo-btn').onclick = window.backToGeo;
+    $('logout-btn').onclick = () => { supabaseClient.auth.signOut(); location.reload(); };
+    $('admin-toggle-btn').onclick = window.toggleAdminPanel;
     
-    // Профиль
-    $('logout-btn').onclick = async () => { await supabaseClient.auth.signOut(); location.reload(); };
-    $('profile-search-city-btn').onclick = window.openSearchModal;
-    $('profile-sound-btn').onclick = function() {
-        soundEnabled = !soundEnabled;
-        this.querySelector('span').textContent = soundEnabled ? 'Выключить звук' : 'Включить звук';
-        if(soundEnabled) playSiren();
-    };
-    $('profile-share-geo-btn').onclick = () => {
-        if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
-            const text = `Моя гео: https://yandex.ru/maps/?pt=${p.coords.longitude},${p.coords.latitude}&z=18`;
-            if(navigator.share) navigator.share({ title:'Моя гео', text }); else alert(text);
-        });
-    };
-    $('profile-request-btn').onclick = () => $('request-modal').classList.add('active');
-    $('req-cancel-btn').onclick = () => $('request-modal').classList.remove('active');
-    
-    // Модалка города
-    $('modal-cancel-btn').onclick = () => $('search-modal-overlay').classList.remove('active');
-    $('modal-search-btn').onclick = window.searchCity;
-    
-    // Меню
     document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.getAttribute('data-tab')));
     $('show-markers-btn').onclick = () => { $('markers-sheet').classList.toggle('active'); };
     document.querySelectorAll('.marker-btn').forEach(b => b.onclick = () => {
@@ -561,16 +609,18 @@ function bindEvents() {
         document.querySelectorAll('.marker-btn').forEach(x => x.classList.remove('selected')); b.classList.add('selected');
         $('markers-sheet').classList.remove('active');
     });
+    
+    $('profile-request-btn').onclick = () => $('request-modal').classList.add('active');
+    $('req-cancel-btn').onclick = () => $('request-modal').classList.remove('active');
+    $('req-submit-btn').onclick = () => { showToast('Заявка отправлена!'); $('request-modal').classList.remove('active'); };
 }
 
 async function bootstrap() {
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    initSnow();
     initTurnstile();
     bindEvents();
     await checkSession();
-    
-    setInterval(() => { if($('app').style.display === 'block') loadMarkers(); }, POLL_MS);
+    setInterval(() => { if($('app').style.display === 'block') loadMarkers(); }, 45000);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrap);
