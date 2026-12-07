@@ -530,11 +530,11 @@ function isInRussia(lat, lng) {
     if (lat >= RF_BOUNDS.minLat && lat <= RF_BOUNDS.maxLat && lng >= RF_BOUNDS.minLng && lng <= RF_BOUNDS.maxLng) {
         return true;
     }
-    return allowedRegions.some(function (r) {
+     return allowedRegions.some(function (r) {
         return lat >= r.minLat && lat <= r.maxLat && lng >= r.minLng && lng <= r.maxLng;
     });
-    }
-    function initSnow() {
+}
+function initSnow() {
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
     for (let i = 0; i < 22; i++) {
@@ -883,6 +883,9 @@ async function handleMapClick(e) {
         currentMarkerType = null;
         document.querySelectorAll('.marker-btn').forEach(function (b) { b.classList.remove('selected'); });
         window.switchTab('profile');
+        return;
+    } 
+    
     const cd = canPlaceMarker();
     if (!cd.allowed) { showToast('⏳ Подождите '+cd.wait+' сек.', true); return; }
     showToast('Сохранение...');
@@ -1923,13 +1926,14 @@ window.rejectReq = async function(id) {
             await supabaseClient.from('vinera_markers').delete().lt('created_at', cutoff);
             await loadMarkers();
         } catch (e) { console.warn('Cleanup failed:', e); }
-       }, CLEANUP_MS);
+    }, CLEANUP_MS);
 }
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrap);
-     } else {
- bootstrap();
-     }
+} else {
+    bootstrap();
+}
     async function loadShopBalance() {
     if (!supabaseClient || !currentUser) return;
     const { data } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
