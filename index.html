@@ -443,7 +443,7 @@ async function checkSession() {
     $('app').style.display = 'block';
     
     if (!localStorage.getItem('vinera_city')) {
-        $('onboarding-screen').classList.add('active');
+        $('onboarding-screen').style.display = 'flex';
     } else {
         initMap(); loadMarkers(); renderProfile();
         const savedGeo = localStorage.getItem('vinera_geo');
@@ -505,7 +505,7 @@ window.requestGeo = function() {
         
         currentCity = myGeoCity;
         localStorage.setItem('vinera_city', currentCity);
-        $('onboarding-screen').classList.remove('active');
+       $('onboarding-screen').style.display = 'none';
         $('city-status .city-name').textContent = currentCity.toUpperCase();
         initMap(); map.setView([myGeo.lat, myGeo.lon], 12); showUserLocation(myGeo.lat, myGeo.lon);
         checkSession();
@@ -577,20 +577,25 @@ window.claimTask = function(taskId, reward) {
         supabaseClient.from('profiles').update({ balance: (res.data.balance||0) + reward }).eq('username', currentUser).then(() => renderProfile());
     });
 };
-
-// --- ВКЛАДКИ ---
-window.switchTab = function(tab) {
-    ['feed','profile','shop','tasks','inventory','admin-panel-content'].forEach(t => { if($(t)) $(t).classList.remove('active'); });
+    window.switchTab = function(tab) {
+    // ПРИНУДИТЕЛЬНО СКРЫВАЕМ ВСЕ ЭКРАНЫ
+    ['feed-screen','profile-screen','shop-screen','tasks-screen','inventory-screen','admin-panel-content'].forEach(id => {
+        const el = $(id);
+        if(el) el.style.display = 'none';
+    });
     $('map-container').style.display = 'block';
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     
     if(tab === 'map') { document.querySelector('.nav-btn[data-tab="map"]').classList.add('active'); setTimeout(()=>map && map.invalidateSize(), 100); }
-    else {
-        $('map-container').style.display = 'none';
-        const el = $(tab); if(el) el.classList.add('active');
-        if(tab === 'shop') $('shop-balance').textContent = $('profile-stat-balance').textContent;
-        if(tab === 'profile') renderProfile();
-    }
+        else {
+    $('map-container').style.display = 'none';
+    const screenId = tab === 'map' ? '' : `${tab}-screen`;
+    const el = $(screenId); 
+    if(el) el.style.display = 'flex'; // Принудительно показываем
+    
+    if(tab === 'shop') $('shop-balance').textContent = $('profile-stat-balance').textContent;
+    if(tab === 'profile') renderProfile();
+}
 };
 
 // --- ИНИЦИАЛИЗАЦИЯ ---
