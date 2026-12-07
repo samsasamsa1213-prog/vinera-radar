@@ -1287,10 +1287,6 @@ async function handleAuth() {
        if (password.length < 6) { showAuthError('Пароль не короче 6 символов'); return; }
        // Проверяем капчу только если мы в Telegram (а не на компьютере в тестовом режиме)
     const isDebugMode = new URLSearchParams(location.search).get('debug') === '1';
-    if (!window.turnstileToken && !isDebugMode) {
-        showAuthError(window.turnstile ? 'Пройдите проверку капчи' : 'Капча не загрузилась, обновите страницу');
-        return;
-    }
     const btn = document.getElementById('auth-btn');
     btn.disabled = true;
     btn.textContent = 'Подождите...';
