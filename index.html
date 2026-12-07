@@ -1923,14 +1923,14 @@ window.rejectReq = async function(id) {
             await supabaseClient.from('vinera_markers').delete().lt('created_at', cutoff);
             await loadMarkers();
         } catch (e) { console.warn('Cleanup failed:', e); }
-    }, CLEANUP_MS);
+       }, CLEANUP_MS);
 }
-    if (document.readyState === 'loading') {
+if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrap);
-} else {
-    bootstrap();
-}
-async function loadShopBalance() {
+     } else {
+ bootstrap();
+     }
+    async function loadShopBalance() {
     if (!supabaseClient || !currentUser) return;
     const { data } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).maybeSingle();
     const bal = data && data.balance ? data.balance : 0;
