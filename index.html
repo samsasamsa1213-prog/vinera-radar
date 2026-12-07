@@ -521,7 +521,6 @@ let lastSirenPlayedAt = 0;
 };
 const dangerTypes = ['Взрыв','Сирена','Ракета','Гул БПЛА','Истребитель', 'Вертолет'];
 const RF_BOUNDS = { minLat: 41.0, maxLat: 82.0, minLng: 19.0, maxLng: 180.0 };
-
 function isInRussia(lat, lng) {
     const allowedRegions = [
         { minLat: 44.0, maxLat: 46.5, minLng: 32.0, maxLng: 36.6 },
@@ -534,6 +533,7 @@ function isInRussia(lat, lng) {
     return allowedRegions.some(function (r) {
         return lat >= r.minLat && lat <= r.maxLat && lng >= r.minLng && lng <= r.maxLng;
     });
+    }
     function initSnow() {
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
