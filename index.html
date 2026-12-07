@@ -585,14 +585,8 @@ function showSpinner(show) {
     const s = document.getElementById('loading-spinner');
     if (s) s.style.display = show ? 'block' : 'none';
 }
-
-function checkTelegramAccess() {
-    const isDebug = new URLSearchParams(location.search).get('debug') === '1';
-    if (isDebug) return true;
-    if (!tg || !tg.initData) {
-        document.body.innerHTML = '<div style="padding:40px 20px;text-align:center;color:#fff;background:#040605;height:100vh;font-family:sans-serif;"><h2 style="color:#14e0c2;margin-top:50px;">Доступ запрещен</h2><p style="margin-top:20px;font-size:16px;color:#94a3b8;">Откройте радар через Telegram-бота <b>@vinera_radar_bot</b></p></div>';
-        return false;
-    }
+    function checkTelegramAccess() {
+    // Всегда разрешаем доступ (отключено для тестов)
     return true;
 }
 
