@@ -51,29 +51,33 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
 
 /* ВЕРХНЯЯ ПАНЕЛЬ */
-#top-panel{position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;right:12px;z-index:1100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#top-panel{position:absolute;top:calc(12px + env(safe-area-inset-top));left:10px;right:10px;z-index:1100;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 #top-panel>*{pointer-events:auto}
-.tp-row{display:flex;gap:10px;align-items:center}
-.tp-box{background:rgba(8,14,20,.82);backdrop-filter:blur(20px);border:1px solid rgba(120,160,200,.25);border-radius:26px;box-shadow:0 4px 24px rgba(0,0,0,.5)}
-#tp-left{display:flex;align-items:center;gap:10px;padding:9px 12px;flex-shrink:0}
-#tp-radar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,255,213,.08);border:1px solid rgba(0,255,213,.35);flex-shrink:0}
-#tp-radar svg{width:20px;height:20px}
-#tp-city-col{display:flex;flex-direction:column;gap:2px}
-#tp-city-name{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
-#status-pill{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;white-space:nowrap}
-#status-dot{width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:dotPulse 1.6s infinite}
+.tp-row{display:flex;gap:8px;align-items:center}
+.tp-box{background:rgba(8,14,20,.82);backdrop-filter:blur(20px);border:1px solid rgba(120,160,200,.25);border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+#tp-left{display:flex;align-items:center;gap:8px;padding:7px 10px;flex:1;min-width:0}
+#tp-radar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,255,213,.08);border:1px solid rgba(0,255,213,.35);flex-shrink:0}
+#tp-radar svg{width:17px;height:17px}
+#tp-city-col{display:flex;flex-direction:column;gap:1px;min-width:0}
+#tp-city-name{font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px}
+#status-pill{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;white-space:nowrap}
+#status-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:dotPulse 1.6s infinite;flex-shrink:0}
 @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
-#tp-right{margin-left:auto;display:flex;align-items:center;gap:8px;padding:6px}
-.mode-btn{padding:8px 16px;border-radius:20px;background:transparent;color:var(--muted);font-weight:700;font-size:13px;transition:all .25s}
-.mode-btn.active{background:rgba(160,200,235,.95);color:#0a1520;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-#tp-geo{width:40px;height:40px;border-radius:50%;background:rgba(8,14,20,.82);border:1px solid rgba(120,160,200,.25);color:var(--accent);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(20px);box-shadow:0 4px 24px rgba(0,0,0,.5)}
-#tp-geo svg{width:19px;height:19px}
-#time-chips{align-self:flex-end;background:rgba(8,14,20,.82);backdrop-filter:blur(20px);border:1px solid rgba(120,160,200,.25);border-radius:22px;padding:4px;display:flex;gap:2px;box-shadow:0 4px 24px rgba(0,0,0,.5)}
-.chip{padding:7px 14px;border-radius:18px;background:transparent;color:var(--muted);font-weight:800;font-size:12px}
+#tp-geo{width:36px;height:36px;border-radius:50%;background:rgba(8,14,20,.82);border:1px solid rgba(120,160,200,.25);color:var(--accent);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(20px);box-shadow:0 4px 24px rgba(0,0,0,.5);flex-shrink:0;margin-left:auto}
+#tp-geo svg{width:17px;height:17px}
+
+/* ЧИПЫ ВРЕМЕНИ + LIVE */
+#time-chips{align-self:flex-end;background:rgba(8,14,20,.82);backdrop-filter:blur(20px);border:1px solid rgba(120,160,200,.25);border-radius:20px;padding:3px;display:flex;gap:2px;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:transparent;color:var(--muted);font-weight:800;font-size:11px}
 .chip.active{background:rgba(160,200,235,.95);color:#0a1520}
+.chip-live .live-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#ff2a5f;box-shadow:0 0 6px #ff2a5f;flex-shrink:0}
+.chip-live .live-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid #ff2a5f;animation:liveRing 1.4s infinite linear}
+@keyframes liveRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.chip-live{animation:liveBlink 2.2s infinite alternate}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.82}}
 
 /* УВЕДОМЛЕНИЯ */
-#alerts-container{position:absolute;top:calc(120px + env(safe-area-inset-top));left:12px;right:12px;z-index:1200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+#alerts-container{position:absolute;top:calc(104px + env(safe-area-inset-top));left:12px;right:12px;z-index:1200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .alert-banner{display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:24px;font-size:13px;font-weight:700;max-width:95%;animation:alertIn .4s cubic-bezier(.34,1.4,.64,1),alertOut .4s ease 9s forwards;backdrop-filter:blur(14px)}
 .alert-banner.city{background:rgba(30,12,10,.9);border:1px solid var(--danger);color:#ffd3dc;box-shadow:0 0 24px rgba(255,42,95,.35)}
 .alert-banner.area{background:rgba(34,24,6,.9);border:1px solid #f59e0b;color:#ffe9c2;box-shadow:0 0 24px rgba(245,158,11,.3)}
@@ -121,7 +125,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .task-item{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 
 /* КНОПКА СООБЩИТЬ */
-#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--nav);z-index:1000;padding:14px 40px;border-radius:28px;background:linear-gradient(180deg,#9fdcff,#4f9ee8);color:#0a1520;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 30px rgba(79,158,232,.45)}
+#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--nav);z-index:1000;padding:14px 40px;border-radius:28px;background:linear-gradient(135deg,#00ffd5,#008b8b);color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 30px rgba(0,255,213,.4)}
 #show-markers-btn svg{width:20px;height:20px}
 
 /* ШТОРКА МЕТОК */
@@ -158,8 +162,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 
 /* МОНЕТА */
 .coin-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.18em;filter:drop-shadow(0 0 6px rgba(220,230,255,.6))}
-.coin-ico .shine{animation:coinShine 2.2s ease-in-out infinite;transform-origin:center}
-@keyframes coinShine{0%,100%{opacity:.15}50%{opacity:.85}}
 
 /* МАГАЗИН */
 #shop-balance-box{background:linear-gradient(120deg,rgba(8,30,28,.85),rgba(4,10,10,.9));backdrop-filter:blur(20px);border:1px solid rgba(0,255,213,.35);border-radius:24px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;box-shadow:0 0 24px rgba(0,255,213,.08)}
@@ -191,18 +193,18 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 /* АДМИНКА */
 #admin-panel-content{padding-top:20px}
 .admin-menu{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;padding-bottom:5px}
-.admin-menu-btn{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;color:var(--text);font-weight:600;font-size:13px;white-space:nowrap}
+.admin-menu-btn{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;color:var(--text);font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer}
 .admin-menu-btn.active{background:rgba(0,255,213,.15);border-color:var(--accent);color:var(--accent)}
-.admin-item{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px}
-.btn-ban{background:rgba(255,42,95,.1);color:var(--danger);border:1px solid var(--danger);padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px}
-.btn-ok{background:rgba(16,185,129,.1);color:#10b981;border:1px solid #10b981;padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px}
-.admin-danger-all{background:rgba(255,42,95,.15);color:#fff;border:1px solid var(--danger);padding:14px;border-radius:12px;font-weight:800;width:100%;margin-bottom:14px}
 .admin-tabs-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
 .admin-tabs-list .admin-menu-btn{padding:16px;text-align:left;font-size:15px;border-radius:16px}
+.admin-item{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px}
+.btn-ban{background:rgba(255,42,95,.1);color:var(--danger);border:1px solid var(--danger);padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px;cursor:pointer}
+.btn-ok{background:rgba(16,185,129,.1);color:#10b981;border:1px solid #10b981;padding:10px;border-radius:8px;font-weight:600;width:100%;margin-top:10px;cursor:pointer}
+.admin-danger-all{background:rgba(255,42,95,.15);color:#fff;border:1px solid var(--danger);padding:14px;border-radius:12px;font-weight:800;width:100%;margin-bottom:14px;cursor:pointer}
 
 /* МОДАЛКИ */
-#search-modal-overlay,#user-profile-modal,#request-modal,#buy-modal,#buy-anim-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-#search-modal-overlay.active,#user-profile-modal.active,#request-modal.active,#buy-modal.active,#buy-anim-modal.active{display:flex}
+#search-modal-overlay,#request-modal,#buy-modal,#buy-anim-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+#search-modal-overlay.active,#request-modal.active,#buy-modal.active,#buy-anim-modal.active{display:flex}
 .search-modal{background:rgba(10,22,20,.6);backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:24px;padding:24px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px}
 .search-modal h3{margin:0;text-align:center;font-size:20px;font-family:'Unbounded',sans-serif;color:var(--accent)}
 .search-modal input{padding:16px;border-radius:14px;border:1px solid var(--border);background:rgba(0,0,0,.5);color:var(--text);outline:none;font-size:15px}
@@ -216,7 +218,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 @keyframes checkPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .buy-status-text{font-weight:800;font-size:15px;color:var(--accent)}
 
-/* ЖЕСТКИЙ ФИКС ИКОНОК */
+/* ИКОНКИ */
 .marker-btn svg{width:28px!important;height:28px!important}
 .nav-btn svg{width:22px!important;height:22px!important}
 </style>
@@ -254,7 +256,6 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
     <div id="map-container">
         <div id="map"></div>
 
-        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
         <div id="top-panel">
             <div class="tp-row">
                 <div class="tp-box" id="tp-left">
@@ -266,16 +267,13 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
                         <div id="status-pill"><span id="status-dot"></span><span id="status-text">Тихо</span></div>
                     </div>
                 </div>
-                <div class="tp-box" style="display:flex;align-items:center;gap:2px;padding:6px;">
-                    <button class="mode-btn active" id="mode-live">• Лайв</button>
-                    <button class="mode-btn" id="mode-history">История</button>
-                </div>
-                <button id="tp-geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+                <button id="tp-geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
             </div>
             <div id="time-chips">
-                <button class="chip" data-h="1">1 ч</button>
-                <button class="chip" data-h="6">6 ч</button>
-                <button class="chip active" data-h="24">24 ч</button>
+                <button class="chip chip-live active" data-ms="live"><span class="live-dot"></span>Live</button>
+                <button class="chip" data-ms="3600000">1 ч</button>
+                <button class="chip" data-ms="21600000">6 ч</button>
+                <button class="chip" data-ms="86400000">24 ч</button>
             </div>
         </div>
 
@@ -339,7 +337,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 <div id="admin-panel-content">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
         <h2 style="font-family:'Unbounded'; color:var(--accent); margin:0;">Админка</h2>
-        <div class="feed-filter-badge" onclick="switchTab('profile')">Закрыть</div>
+        <div class="feed-filter-badge" onclick="switchAdminHome()">Назад</div>
     </div>
     <div class="admin-tabs-list" id="admin-tabs-home"></div>
     <div class="admin-menu" id="admin-menu" style="display:none;">
@@ -367,13 +365,13 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
     <div class="shop-grid">
         <div class="shop-card">
             <svg class="sil" viewBox="0 0 100 100" style="color:#a3e635;"><path d="M28 98c0-20 10-30 22-30s22 10 22 30z" fill="currentColor"/><circle cx="50" cy="50" r="13" fill="currentColor"/><path d="M33 26l7 7 10-12 10 12 7-7 3 15H30z" fill="currentColor"/></svg>
-            <div class="shop-card-title nick-neon-lime" style="font-size:15px;"><svg viewBox="0 0 24 24" fill="#a3e635" width="20" height="20"><path d="M3 8l4 4 5-7 5 7 4-4v10H3z"/></svg>Ник</div>
+            <div class="shop-card-title nick-neon-lime" style="font-size:15px;">Ник</div>
             <div class="shop-card-sub">Салатовый ник</div>
             <div class="shop-buy-row"><span class="price-chip">100 <span class="coin-ico-slot"></span></span><button onclick="buyItem('nick_rare', 100, 'Ник (салатовый)')" class="shop-buy-btn">Купить</button></div>
         </div>
         <div class="shop-card gold">
             <svg class="sil" viewBox="0 0 100 100" style="color:#ffd700;"><path d="M28 98c0-20 10-30 22-30s22 10 22 30z" fill="currentColor"/><circle cx="50" cy="50" r="13" fill="currentColor"/><path d="M33 26l7 7 10-12 10 12 7-7 3 15H30z" fill="currentColor"/></svg>
-            <div class="shop-card-title nick-neon-gold" style="font-size:15px;"><svg viewBox="0 0 24 24" fill="#ffd700" width="20" height="20"><path d="M3 8l4 4 5-7 5 7 4-4v10H3z"/></svg>Ник</div>
+            <div class="shop-card-title nick-neon-gold" style="font-size:15px;">Ник</div>
             <div class="shop-card-sub">Золотой ник</div>
             <div class="shop-buy-row"><span class="price-chip">300 <span class="coin-ico-slot"></span></span><button onclick="buyItem('nick_gold', 300, 'Золотой ник')" class="shop-buy-btn gold">Купить</button></div>
         </div>
@@ -397,7 +395,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
     </div>
     <div class="shop-list-item red">
         <div style="display:flex;align-items:center;">
-            <svg class="sil" viewBox="0 0 100 100" style="color:#ff2a5f;"><path d="M28 98c0-20 10-30 22-30s22 10 22 30z" fill="currentColor"/><circle cx="50" cy="50" r="13" fill="currentColor"/><path d="M28 20l9 6 13-13 13 13 9-6-4 14H32z" fill="currentColor"/><circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/></svg>
+            <svg class="sil" viewBox="0 0 100 100" style="color:#ff2a5f;"><path d="M28 98c0-20 10-30 22-30s22 10 22 30z" fill="currentColor"/><circle cx="50" cy="50" r="13" fill="currentColor"/><path d="M28 20l9 6 13-13 13 13 9-6-4 14H32z" fill="currentColor"/></svg>
             <div><div class="shop-card-title" style="color:var(--danger);">Спонсор</div><div class="shop-card-sub">Премиум роль</div></div>
         </div>
         <div style="display:flex; align-items:center; gap:10px;"><span class="price-chip">500 <span class="coin-ico-slot"></span></span><button onclick="buyItem('role_sponsor', 500, 'Спонсор')" class="shop-buy-btn red">Купить</button></div>
@@ -479,15 +477,15 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 // --- КОНСТАНТЫ ---
 const SUPABASE_URL = 'https://hpzemwurwkuthcgmtvlw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_H5gZUb84H06cxMb1OfH5Mg_eIWaikbz';
-const ADMIN_USERNAME = 'Vineraq'; // только для защиты строки в списке; права admin берутся из БД
+const ADMIN_USERNAME = 'Vineraq'; // только защита строки в списке; права admin берутся из БД
 const TURNSTILE_SITEKEY = '0x4AAAAAAFzf1X8HqQLWzdve';
 const CARTO_KEY = 'cb1_526d_2_dce42f9eb139bc1d6ce6aa0b';
-const MARKER_TTL_MS = 15 * 60 * 1000; // метка живёт 15 минут
+const LIVE_WINDOW_MS = 15 * 60 * 1000; // Live = последние 15 минут
 
 // --- МОНЕТА (SVG) ---
-const COIN_SVG = `<svg class="coin-ico" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="35%" cy="30%"><stop offset="0%" stop-color="#f4f8ff"/><stop offset="55%" stop-color="#aab6c8"/><stop offset="100%" stop-color="#5d6a7e"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#cg)"/><circle cx="12" cy="12" r="10" fill="none" stroke="#e8eef8" stroke-width="1" opacity=".7"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#4a5568" stroke-width="1.2"/><path d="M12 7.5v9M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.5-2.5 1.9-2.5 1-2.5 2 1 1.9 2.5 1.9 2.5-.8 2.5-1.8" fill="none" stroke="#39424f" stroke-width="1.3" stroke-linecap="round"/><path class="shine" d="M5 9A8 8 0 0 1 12 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const COIN_SVG = `<svg class="coin-ico" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="35%" cy="30%"><stop offset="0%" stop-color="#f4f8ff"/><stop offset="55%" stop-color="#aab6c8"/><stop offset="100%" stop-color="#5d6a7e"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#cg)"/><circle cx="12" cy="12" r="10" fill="none" stroke="#e8eef8" stroke-width="1" opacity=".7"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#4a5568" stroke-width="1.2"/><path d="M12 7.5v9M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.5-2.5 1.9-2.5 1-2.5 2 1 1.9 2.5 1.9 2.5-.8 2.5-1.8" fill="none" stroke="#39424f" stroke-width="1.3" stroke-linecap="round"/><path d="M5 9A8 8 0 0 1 12 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>`;
 
-// --- КВАДРОКОПТЕР (SVG, анимированный) ---
+// --- КВАДРОКОПТЕР (SVG) ---
 const DRONE_SVG = (color) => `<svg viewBox="0 0 44 44" fill="none">
 <g style="transform-origin:9px 9px" class="rotor"><line x1="2" y1="9" x2="16" y2="9" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/></g>
 <g style="transform-origin:35px 9px" class="rotor"><line x1="28" y1="9" x2="42" y2="9" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/></g>
@@ -497,16 +495,15 @@ const DRONE_SVG = (color) => `<svg viewBox="0 0 44 44" fill="none">
 <rect x="17" y="17" width="10" height="10" rx="3" fill="rgba(0,0,0,.7)" stroke="${color}" stroke-width="2"/>
 <circle cx="22" cy="22" r="2.2" fill="${color}"/></svg>`;
 
-const SIL = (color) => `<svg class="sil" viewBox="0 0 100 100" style="color:${color};"><path d="M28 98c0-20 10-30 22-30s22 10 22 30z" fill="currentColor"/><circle cx="50" cy="50" r="13" fill="currentColor"/><path d="M33 26l7 7 10-12 10 12 7-7 3 15H30z" fill="currentColor"/></svg>`;
-
 // --- ПЕРЕМЕННЫЕ ---
 let supabaseClient = null, map = null, layerGroup = null, userLocationLayer = null;
-let currentCity = null, myGeo = null, myGeoCity = null;
+let currentCity = null, myGeo = null;
 let markersData = [], knownMarkerIds = new Set();
 let currentUser = null, currentRole = 'user', isApproved = false;
 let isRegisterMode = false, turnstileWidgetId = null, isPlacingMarker = false, currentMarkerType = null;
 let soundEnabled = false, audioCtx = null;
-let historyHours = 24, pendingBuy = null;
+let timeWindow = LIVE_WINDOW_MS; // текущее окно отображения меток
+let pendingBuy = null;
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg && tg.expand) tg.expand();
 
@@ -525,7 +522,7 @@ const ITEM_NAMES = { nick_rare:'Ник (салатовый)', nick_gold:'Зол�
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const showToast = (text, isError) => { const t = $('status-toast'); if(!t) return; t.innerHTML = text; t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)'; t.style.color=isError?'#ff2a5f':'#fff'; setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(-10px)';}, 3000); };
-const isMarkerAlive = m => m.created_at && (Date.now() - new Date(m.created_at).getTime()) < MARKER_TTL_MS;
+const withinWindow = m => m.created_at && (Date.now() - new Date(m.created_at).getTime()) < timeWindow;
 
 // --- КАПЧА ---
 function initTurnstile() {
@@ -563,7 +560,8 @@ async function handleAuth() {
     finally { btn.disabled = false; btn.textContent = isRegisterMode ? 'Зарегистрироваться' : 'Войти'; }
 }
 
-// --- СЕССИЯ ---
+// --- СЕССИЯ (АВТОЗАХОД) ---
+// Supabase сам хранит сессию в localStorage: если раньше входил — сразу пускает на карту
 async function checkSession() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (!session) { $('auth-screen').style.display = 'flex'; return; }
@@ -582,8 +580,7 @@ async function checkSession() {
     if (!localStorage.getItem('vinera_city')) {
         $('onboarding-screen').style.display = 'flex';
     } else {
-        myGeoCity = localStorage.getItem('vinera_city');
-        currentCity = myGeoCity;
+        currentCity = localStorage.getItem('vinera_city');
         $('tp-city-name').textContent = currentCity.toUpperCase();
         const savedGeo = localStorage.getItem('vinera_geo');
         if(savedGeo && map) { myGeo = JSON.parse(savedGeo); showUserLocation(myGeo.lat, myGeo.lon); map.setView([myGeo.lat, myGeo.lon], 12); }
@@ -601,10 +598,9 @@ window.requestGeo = function() {
         try {
             const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${myGeo.lat}&lon=${myGeo.lon}&zoom=10&accept-language=ru`);
             const geo = await r.json();
-            myGeoCity = geo?.address?.city || geo?.address?.town || 'Мой город';
-        } catch(e) { myGeoCity = 'Мой город'; }
+            currentCity = geo?.address?.city || geo?.address?.town || 'Мой город';
+        } catch(e) { currentCity = currentCity || 'Мой город'; }
 
-        currentCity = myGeoCity;
         localStorage.setItem('vinera_city', currentCity);
         $('onboarding-screen').style.display = 'none';
         $('tp-city-name').textContent = currentCity.toUpperCase();
@@ -645,11 +641,10 @@ function handleMapClick(e) {
     supabaseClient.from('vinera_markers').insert([{ type: currentMarkerType, lat: e.latlng.lat, lng: e.latlng.lng, city: currentCity, author: currentUser }]).select().single().then(res => {
         if(res.error) return showToast('Ошибка: ' + res.error.message, true);
         if(res.data) {
-            if (!knownMarkerIds.has(res.data.id)) { knownMarkerIds.add(res.data.id); }
-            markersData.push(res.data);
+            knownMarkerIds.add(res.data.id);
+            markersData.unshift(res.data);
             drawMarkers();
             showToast('Метка поставлена');
-            notifyNewMarker(res.data, true);
             if (res.data.type === 'Взрыв') triggerAirDefense(res.data);
         }
     });
@@ -657,7 +652,7 @@ function handleMapClick(e) {
     document.querySelectorAll('.marker-btn').forEach(b => b.classList.remove('selected'));
 }
 
-// --- ОТРИСОВКА МЕТОК ---
+// --- ПОПАП МЕТКИ ---
 function buildPopup(m) {
     const meta = METADATA[m.type] || METADATA['Тихо'];
     const time = m.created_at ? new Date(m.created_at).toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'}) : '';
@@ -679,11 +674,11 @@ async function fillDistrict(m) {
     } catch(e) { el.textContent = currentCity || 'неизвестен'; }
 }
 
+// --- ОТРИСОВКА МЕТОК (по выбранному окну времени) ---
 function drawMarkers() {
-    if(!layerGroup) return;
+    if(!layerGroup || !map) return;
     layerGroup.clearLayers();
-    markersData = markersData.filter(isMarkerAlive);
-    markersData.forEach(m => {
+    markersData.filter(withinWindow).forEach(m => {
         const meta = METADATA[m.type] || METADATA['Тихо'];
         let icon;
         if (m.type === 'БПЛА') {
@@ -699,10 +694,11 @@ function drawMarkers() {
 }
 
 async function loadMarkers() {
-    const cutoff = new Date(Date.now() - MARKER_TTL_MS).toISOString();
+    if (!currentCity || !supabaseClient) return;
+    const cutoff = new Date(Date.now() - timeWindow).toISOString();
     const { data } = await supabaseClient.from('vinera_markers')
         .select('*').eq('city', currentCity).gte('created_at', cutoff)
-        .order('created_at', { ascending: false }).limit(100);
+        .order('created_at', { ascending: false }).limit(200);
     if(data) {
         const fresh = data.filter(m => !knownMarkerIds.has(m.id) && m.author !== currentUser);
         data.forEach(m => knownMarkerIds.add(m.id));
@@ -712,24 +708,23 @@ async function loadMarkers() {
     }
 }
 
-// --- СТАТУС В ПАНЕЛИ ---
+// --- СТАТУС В ПАНЕЛИ (только живые метки, последние 15 минут) ---
 function updateStatusPill() {
-    const alive = markersData.filter(isMarkerAlive);
+    const live = markersData.filter(m => m.created_at && (Date.now() - new Date(m.created_at).getTime()) < LIVE_WINDOW_MS);
     let type = 'Тихо';
-    const priority = ['Взрыв','БПЛА','Ракета','Работа ПВО','Сирена','Истребитель','Тихо'];
-    for (const t of priority) { if (alive.some(m => m.type === t)) { type = t; break; } }
+    const priority = ['Взрыв','БПЛА','Ракета','Работа ПВО','Сирена','Истребитель'];
+    for (const t of priority) { if (live.some(m => m.type === t)) { type = t; break; } }
     const meta = METADATA[type] || METADATA['Тихо'];
     $('status-text').textContent = type;
     $('status-dot').style.background = meta.color;
     $('status-dot').style.boxShadow = `0 0 8px ${meta.color}`;
 }
 
-// --- УВЕДОМЛЕНИЯ О МЕТКАХ ---
+// --- УВЕДОМЛЕНИЯ ---
 const DANGER_TYPES = ['БПЛА','Ракета','Взрыв','Сирена','Работа ПВО'];
 function notifyNewMarker(m, mine) {
     if (mine) knownMarkerIds.add(m.id);
     if (!DANGER_TYPES.includes(m.type) || m.author === currentUser) return;
-    const meta = METADATA[m.type] || METADATA['Тихо'];
     let distKm = null;
     if (myGeo && map) distKm = Math.round(map.distance([myGeo.lat, myGeo.lon], [m.lat, m.lng]) / 1000);
 
@@ -747,13 +742,12 @@ function notifyNewMarker(m, mine) {
     setTimeout(() => alert.remove(), 9600);
 }
 
-// Реалтайм-подписка на новые метки
 function subscribeRealtime() {
     if (!supabaseClient || supabaseClient._radarSub) return;
     try {
         supabaseClient._radarSub = supabaseClient.channel('vinera-markers')
             .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'vinera_markers' },
-                payload => { if (payload.new) { knownMarkerIds.add(payload.new.id); notifyNewMarker(payload.new, false); } })
+                payload => { if (payload.new) { knownMarkerIds.add(payload.new.id); markersData.unshift(payload.new); drawMarkers(); notifyNewMarker(payload.new, false); } })
             .subscribe();
     } catch(e) {}
 }
@@ -761,7 +755,7 @@ function subscribeRealtime() {
 // --- ПВО АНИМАЦИЯ ---
 function triggerAirDefense(explosionMarker) {
     let targetDrone = null, minDist = Infinity;
-    markersData.filter(isMarkerAlive).forEach(m => {
+    markersData.filter(withinWindow).forEach(m => {
         if (m.type === 'БПЛА') {
             const d = map.distance([explosionMarker.lat, explosionMarker.lng], [m.lat, m.lng]);
             if (d < 2000 && d < minDist) { minDist = d; targetDrone = m; }
@@ -773,7 +767,7 @@ function triggerAirDefense(explosionMarker) {
     const tracer = L.polyline([
         [explosionMarker.lat, explosionMarker.lng],
         [targetDrone.lat, targetDrone.lng]
-    ], { color: '#f59e0b', weight: 3, className: 'tracer-line' }).addTo(map);
+    ], { color: '#f59e0b', weight: 3 }).addTo(map);
 
     setTimeout(() => {
         map.removeLayer(tracer);
@@ -799,7 +793,7 @@ async function renderProfile() {
     $('profile-avatar-letter').textContent = (currentUser || 'U').charAt(0).toUpperCase();
     $('profile-role-badge').textContent = (currentRole || 'user').toUpperCase();
     $('profile-role-badge').className = 'profile-badge ' + (ROLE_BADGE_CLASS[currentRole] || '');
-    $('profile-stat-role').textContent = currentRole === 'admin' ? 'Admin' : (ITEM_NAMES['role_' + currentRole]?.split(' ')[0] || currentRole);
+    $('profile-stat-role').textContent = currentRole;
 
     const { data } = await supabaseClient.from('profiles').select('total_markers, balance, active_nick, role').eq('username', currentUser).single();
     if(data) {
@@ -812,22 +806,20 @@ async function renderProfile() {
         if (data.active_nick === 'nick_gold') nameEl.classList.add('nick-neon-gold');
     }
     if(currentRole === 'admin' || currentRole === 'moderator') $('admin-toggle-btn').style.display = 'flex';
-    insertCoinIcons();
 }
 
-// --- МАГАЗИН ---
-async function buyItem(itemId, price, itemName) {
+// --- МАГАЗИН (с модалкой и анимацией) ---
+window.buyItem = async function(itemId, price, itemName) {
     if (!currentUser) return;
-    pendingBuy = { itemId, price, itemName };
     const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
     if (!prof) return showToast('Профиль не найден', true);
     if((prof.balance || 0) < price) return showToast('Мало монет!', true);
     if((prof.inventory || []).includes(itemId)) return showToast('Уже куплено!', true);
 
-    $('buy-modal-title').textContent = 'Покупка';
+    pendingBuy = { itemId, price, itemName };
     $('buy-modal-text').innerHTML = `Купить <b>${esc(itemName)}</b> за <b>${price}</b> ${COIN_SVG}?`;
     $('buy-modal').classList.add('active');
-}
+};
 
 $('buy-cancel-btn').onclick = () => { $('buy-modal').classList.remove('active'); pendingBuy = null; };
 $('buy-confirm-btn').onclick = async () => {
@@ -835,7 +827,6 @@ $('buy-confirm-btn').onclick = async () => {
     const { itemId, price, itemName } = pendingBuy;
     $('buy-modal').classList.remove('active');
 
-    // Анимация покупки
     $('buy-anim-coin').style.display = 'block';
     $('buy-anim-check').style.display = 'none';
     $('buy-anim-text').textContent = 'Покупка...';
@@ -843,7 +834,9 @@ $('buy-confirm-btn').onclick = async () => {
     $('buy-anim-modal').classList.add('active');
 
     const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
-    if (!prof || (prof.balance || 0) < price) { $('buy-anim-modal').classList.remove('active'); showToast('Мало монет!', true); pendingBuy = null; return; }
+    if (!prof || (prof.balance || 0) < price) {
+        $('buy-anim-modal').classList.remove('active'); showToast('Мало монет!', true); pendingBuy = null; return;
+    }
 
     const inv = prof.inventory || [];
     inv.push(itemId);
@@ -852,22 +845,21 @@ $('buy-confirm-btn').onclick = async () => {
     if (itemId.startsWith('role_')) updateData.role = itemId.replace('role_', '');
 
     const { error } = await supabaseClient.from('profiles').update(updateData).eq('username', currentUser);
-    setTimeout(async () => {
+    setTimeout(() => {
         $('buy-anim-coin').style.display = 'none';
         $('buy-anim-check').style.display = 'flex';
         $('buy-anim-text').textContent = 'Куплено!';
         if (error) { $('buy-anim-modal').classList.remove('active'); showToast('Ошибка: ' + error.message, true); pendingBuy = null; return; }
-
         if (updateData.role) {
             currentRole = updateData.role;
             if (currentUser === ADMIN_USERNAME) currentRole = 'admin';
         }
-        setTimeout(async () => {
+        setTimeout(() => {
             $('buy-anim-modal').classList.remove('active');
             pendingBuy = null;
             showToast(`Куплено: ${itemName}`);
+            renderProfile();
             switchTab('profile');
-            await renderProfile();
         }, 900);
     }, 1400);
 };
@@ -885,7 +877,7 @@ async function loadInventory() {
             <div style="font-weight:800; color:#fff; font-size:14px;">${esc(ITEM_NAMES[i] || i)}</div>
             ${isActive
                 ? '<span style="color:var(--accent); font-weight:800; font-size:12px;">Активно</span>'
-                : `<button onclick="applyItem('${esc(i)}')" style="background:rgba(0,255,213,.1); color:var(--accent); border:1px solid var(--accent); padding:8px 16px; border-radius:10px; font-weight:800; font-size:12px;">Надеть</button>`}
+                : `<button onclick="applyItem('${esc(i)}')" style="background:rgba(0,255,213,.1); color:var(--accent); border:1px solid var(--accent); padding:8px 16px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">Надеть</button>`}
         </div>`;
     });
     insertCoinIcons();
@@ -952,7 +944,7 @@ window.claimTask = async function(taskId, reward) {
     await supabaseClient.from('profiles').update({ balance: newBalance }).eq('username', currentUser);
     claimed.push(taskId);
     localStorage.setItem(claimedKey, JSON.stringify(claimed));
-    showToast(`Задание выполнено! +${reward} ${COIN_SVG}`);
+    showToast(`Задание выполнено! +${reward} монет`);
     renderProfile();
     if($('shop-balance')) $('shop-balance').textContent = newBalance;
 };
@@ -963,10 +955,6 @@ window.switchTab = function(tab) {
     screens.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
     $('map-container').style.display = 'block';
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-    // Панелька Лайв/История
-    $('mode-live').classList.toggle('active', tab === 'map');
-    $('mode-history').classList.toggle('active', tab === 'feed');
 
     if(tab === 'map') {
         const btn = document.querySelector('.nav-btn[data-tab="map"]');
@@ -989,26 +977,17 @@ window.switchTab = function(tab) {
     }
 };
 
-// --- ЛЕНТА / ИСТОРИЯ ---
-async function loadHistory(hours) {
-    const cutoff = new Date(Date.now() - hours * 3600 * 1000).toISOString();
-    const { data } = await supabaseClient.from('vinera_markers')
-        .select('*').eq('city', currentCity).gte('created_at', cutoff)
-        .order('created_at', { ascending: false }).limit(200);
-    return data || [];
-}
-
-async function renderFeed() {
+// --- ЛЕНТА СОБЫТИЙ ---
+function renderFeed() {
     const list = $('feed-list');
     if(!list) return;
-    list.innerHTML = '<div style="text-align:center;color:var(--muted);">Загрузка...</div>';
-    const data = await loadHistory(historyHours);
     list.innerHTML = '';
-    if(data.length === 0) {
-        list.innerHTML = `<div style="color:var(--muted);text-align:center;padding:20px;">Событий за ${historyHours} ч нет</div>`;
+    const sorted = markersData.slice().sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+    if(sorted.length === 0) {
+        list.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Событий нет</div>';
         return;
     }
-    data.forEach(m => {
+    sorted.forEach(m => {
         const meta = METADATA[m.type] || METADATA['Тихо'];
         const time = new Date(m.created_at).toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
         list.innerHTML += `
@@ -1036,6 +1015,7 @@ window.openAdmin = function() {
         <button class="admin-menu-btn" onclick="enterAdminTab('requests')">Заявки — одобрение доступа</button>`;
 };
 
+window.switchAdminHome = function() { openAdmin(); };
 window.enterAdminTab = function(tab) {
     $('admin-tabs-home').style.display = 'none';
     $('admin-menu').style.display = 'flex';
@@ -1067,20 +1047,20 @@ window.renderAdmin = async function(tab = 'users') {
                 </div>`;
         });
     } else if(tab === 'markers') {
-        const alive = markersData.filter(isMarkerAlive);
+        const visible = markersData.filter(withinWindow);
         let html = '';
         if (currentRole === 'admin') {
             html += `<button class="admin-danger-all" onclick="adminDeleteAllMarkers()">Удалить ВСЕ метки с карты</button>`;
         }
-        if(alive.length === 0) html += '<div style="text-align:center; color:var(--muted); padding:20px;">Активных меток нет</div>';
-        alive.forEach(m => {
+        if(visible.length === 0) html += '<div style="text-align:center; color:var(--muted); padding:20px;">Активных меток нет</div>';
+        visible.forEach(m => {
             const time = new Date(m.created_at).toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
             html += `<div class="admin-item"><b>${esc(m.type)}</b> — ${esc(m.city || '?')} · ${time}<br><button class="btn-ban" onclick="adminDelMarker('${m.id}')">Удалить</button></div>`;
         });
         content.innerHTML = html;
     } else {
         const { data: reqs, error } = await supabaseClient.from('vinera_requests').select('*').eq('status', 'pending').order('created_at', { ascending: false });
-        if (error) { content.innerHTML = `<div style="text-align:center;color:var(--muted);">Нужна таблица vinera_requests (username, city, status, created_at)</div>`; return; }
+        if (error) { content.innerHTML = '<div style="text-align:center;color:var(--muted);">Нужна таблица vinera_requests (username, city, status, created_at)</div>'; return; }
         content.innerHTML = '';
         if(!reqs || !reqs.length) content.innerHTML = '<div style="text-align:center; color:var(--muted); padding:20px;">Заявок нет</div>';
         (reqs || []).forEach(r => {
@@ -1127,30 +1107,31 @@ window.adminWarn = async (id, warns) => {
 };
 window.adminDelMarker = (id) => supabaseClient.from('vinera_markers').delete().eq('id', id).then(() => { showToast('Метка удалена'); loadMarkers(); renderAdmin('markers'); });
 
-// --- ОБРАБОТЧИКИ ---
+// --- ОБРАБОТЧИКИ (безопасная привязка: если элемента нет — не падаем) ---
 function bindEvents() {
-    $('auth-btn').onclick = handleAuth;
+    const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+
+    on('auth-btn', handleAuth);
     $('auth-toggle').onclick = () => {
         isRegisterMode = !isRegisterMode;
         $('auth-btn').textContent = isRegisterMode ? 'Зарегистрироваться' : 'Войти';
         $('auth-toggle').textContent = isRegisterMode ? 'У меня уже есть аккаунт' : 'Создать аккаунт';
     };
 
-    $('onboarding-geo-btn').onclick = window.requestGeo;
-    $('tp-geo').onclick = () => { if(myGeo) map.setView([myGeo.lat, myGeo.lon], 13); else window.requestGeo(); };
-    $('geo-btn').onclick = () => { if(myGeo) map.setView([myGeo.lat, myGeo.lon], 13); else window.requestGeo(); };
+    on('onboarding-geo-btn', window.requestGeo);
+    on('tp-geo', () => { if(myGeo) map.setView([myGeo.lat, myGeo.lon], 13); else window.requestGeo(); });
 
-    $('mode-live').onclick = () => switchTab('map');
-    $('mode-history').onclick = () => switchTab('feed');
-
-    document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-        document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    // Чипы времени: Live / 1ч / 6ч / 24ч — переключают окно меток на карте
+    document.querySelectorAll('#time-chips .chip').forEach(c => c.onclick = () => {
+        document.querySelectorAll('#time-chips .chip').forEach(x => x.classList.remove('active'));
         c.classList.add('active');
-        historyHours = parseInt(c.getAttribute('data-h'));
-        if ($('mode-history').classList.contains('active')) renderFeed();
+        const v = c.getAttribute('data-ms');
+        timeWindow = v === 'live' ? LIVE_WINDOW_MS : parseInt(v);
+        loadMarkers();
+        showToast(v === 'live' ? 'Live: показываю актуальные метки' : `Показываю метки за ${c.textContent.trim()}`);
     });
 
-    $('show-markers-btn').onclick = () => { $('markers-sheet').classList.toggle('active'); };
+    on('show-markers-btn', () => $('markers-sheet').classList.toggle('active'));
 
     document.querySelectorAll('.marker-btn').forEach(b => b.onclick = () => {
         isPlacingMarker = true;
@@ -1163,36 +1144,36 @@ function bindEvents() {
 
     document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.getAttribute('data-tab')));
 
-    $('logout-btn').onclick = () => { supabaseClient.auth.signOut(); location.reload(); };
-    $('admin-toggle-btn').onclick = () => switchTab('admin');
+    on('logout-btn', () => { supabaseClient.auth.signOut(); location.reload(); });
+    on('admin-toggle-btn', () => switchTab('admin'));
 
-    $('profile-request-btn').onclick = () => { $('req-username').value = currentUser || ''; $('req-city').value = currentCity || ''; $('request-modal').classList.add('active'); };
-    $('req-cancel-btn').onclick = () => $('request-modal').classList.remove('active');
-    $('req-submit-btn').onclick = async () => {
+    on('profile-request-btn', () => { $('req-username').value = currentUser || ''; $('req-city').value = currentCity || ''; $('request-modal').classList.add('active'); });
+    on('req-cancel-btn', () => $('request-modal').classList.remove('active'));
+    on('req-submit-btn', async () => {
         if (!$('req-rules').checked) return showToast('Согласитесь с правилами', true);
         const { error } = await supabaseClient.from('vinera_requests').insert([{ username: $('req-username').value.trim(), city: $('req-city').value.trim(), status: 'pending' }]);
         if (error) return showToast('Ошибка: ' + error.message, true);
         showToast('Заявка отправлена!');
         $('request-modal').classList.remove('active');
-    };
+    });
 
-    $('profile-sound-btn').onclick = function() {
+    on('profile-sound-btn', function() {
         soundEnabled = !soundEnabled;
         this.querySelector('span').textContent = soundEnabled ? 'Выключить звук' : 'Включить звук';
         if (soundEnabled) { playSiren(); showToast('Звук сирены включен'); }
-    };
+    });
 
-    $('profile-share-geo-btn').onclick = async () => {
+    on('profile-share-geo-btn', async () => {
         if (!myGeo) { window.requestGeo(); return; }
-        const url = `https://yandex.ru/maps/?pt=${myGeo.lon},${myGeo.lat}&z=16&l=map`;
+        const url = `https://www.openstreetmap.org/?mlat=${myGeo.lat}&mlon=${myGeo.lon}#map=16/${myGeo.lat}/${myGeo.lon}`;
         const text = `Мой радар здесь: ${url}`;
         if (navigator.share) navigator.share({ title: 'Vinera Radar', text }).catch(()=>{});
         else { navigator.clipboard.writeText(text); showToast('Ссылка скопирована!'); }
-    };
+    });
 
-    $('profile-search-city-btn').onclick = () => $('search-modal-overlay').classList.add('active');
-    $('modal-cancel-btn').onclick = () => $('search-modal-overlay').classList.remove('active');
-    $('modal-search-btn').onclick = async () => {
+    on('profile-search-city-btn', () => $('search-modal-overlay').classList.add('active'));
+    on('modal-cancel-btn', () => $('search-modal-overlay').classList.remove('active'));
+    on('modal-search-btn', async () => {
         const city = $('modal-city-input').value.trim();
         if (!city) return;
         try {
@@ -1201,20 +1182,20 @@ function bindEvents() {
             if (data.length) {
                 map.setView([parseFloat(data[0].lat), parseFloat(data[0].lon)], 12);
                 currentCity = data[0].display_name.split(',')[0];
+                localStorage.setItem('vinera_city', currentCity);
                 $('tp-city-name').textContent = currentCity.toUpperCase();
                 await loadMarkers();
                 updateStatusPill();
             }
             $('search-modal-overlay').classList.remove('active');
         } catch(e) {}
-    };
+    });
 }
 
-// Вставка монет в статичные места разметки
+// Вставка монет в статичные места
 function insertCoinIcons() {
     document.querySelectorAll('.coin-ico-slot').forEach(el => { el.innerHTML = COIN_SVG; });
     const shopCoin = $('shop-coin-ico'); if (shopCoin) shopCoin.innerHTML = COIN_SVG;
-    const prCoin = $('profile-coin-ico'); if (prCoin) prCoin.innerHTML = COIN_SVG;
 }
 
 // --- СНЕГ ---
@@ -1241,14 +1222,14 @@ async function bootstrap() {
     initTurnstile();
     bindEvents();
     insertCoinIcons();
-    await checkSession();
+    await checkSession(); // авто-вход: если сессия живая — сразу на карту
 
-    // Автообновление меток: новые метки дают уведомления
+    // Автообновление меток каждые 45 сек
     setInterval(() => {
         if($('app').style.display === 'block' && currentCity) loadMarkers();
     }, 45000);
 
-    // Каждую минуту перерисовка: метки старше 15 минут исчезают сами
+    // Каждую минуту перерисовка: в Live-режиме метки старше 15 минут исчезают сами
     setInterval(() => {
         if($('app').style.display === 'block' && map) drawMarkers();
     }, 60000);
