@@ -661,7 +661,7 @@ window.applyItem = async function(itemId) {
 };
 
 // --- ЗАДАНИЯ ---
-window.claimTaskOld = function(taskId, reward) {
+window.claimTask = function(taskId, reward) {
     showToast(`Награда получена: +${reward} 🪙`);
     supabaseClient.from('profiles').select('balance').eq('username', currentUser).single().then(res => {
         supabaseClient.from('profiles').update({ balance: (res.data.balance||0) + reward }).eq('username', currentUser).then(() => renderProfile());
