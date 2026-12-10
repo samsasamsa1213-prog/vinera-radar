@@ -294,7 +294,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
         <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:bold;">200 🪙</span><button onclick="buyItem('role_legend', 200, 'Легенда')" class="shop-buy-btn" style="background:#a855f7; color:#fff; width:auto;">Купить</button></div>
     </div>
     <div class="shop-list-item green">
-        <div><div class="shop-card-title" style="color:#10b981;">Спонсор</div><div class="shop-card-sub">Премиум роль</div></div>
+        <div><div class="shop-card-title" style="color:#ff2a5f;">Спонсор</div><div class="shop-card-sub">Премиум роль</div></div>
         <div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:bold;">500 🪙</span><button onclick="buyItem('role_sponsor', 500, 'Спонсор')" class="shop-buy-btn" style="background:#10b981; color:#fff; width:auto;">Купить</button></div>
     </div>
 </div>
@@ -302,20 +302,31 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 <!-- ЭКРАН ЗАДАНИЙ -->
 <div id="tasks-screen">
     <div class="feed-header" style="margin-bottom:20px;"><h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:var(--accent); margin:0;">Задания</h2><div class="feed-filter-badge" onclick="switchTab('profile')" style="cursor:pointer;">Закрыть</div></div>
-    <div class="task-item">
-        <div><div style="font-weight:800; color:#fff; font-size:14px;">Разведчик</div><div style="font-size:11px; color:var(--muted);">Поставь 5 меток</div></div>
-        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+100 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_5_markers', 100)">Забрать</button></div>
+    
+    <div class="task-item" style="background:rgba(0,0,0,.6); border:1px solid var(--borderS); border-radius:20px; padding:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div><div style="font-weight:800; color:#fff; font-size:14px;">Разведчик I</div><div style="font-size:11px; color:var(--muted);">Поставь 5 меток</div></div>
+        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+100 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_5', 100, 5)">Забрать</button></div>
     </div>
-    <div class="task-item">
-        <div><div style="font-weight:800; color:#fff; font-size:14px;">Связист</div><div style="font-size:11px; color:var(--muted);">Поделись радаром</div></div>
-        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+50 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_share', 50)">Забрать</button></div>
-    </div>
-</div>
 
-<!-- ЭКРАН ИНВЕНТАРЯ -->
-<div id="inventory-screen">
-    <div class="feed-header" style="margin-bottom:20px;"><h2 style="font-family:'Unbounded', sans-serif; font-size:24px; color:var(--accent); margin:0;">Инвентарь</h2><div class="feed-filter-badge" onclick="switchTab('profile')" style="cursor:pointer;">Закрыть</div></div>
-    <div id="inventory-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <div class="task-item" style="background:rgba(0,0,0,.6); border:1px solid var(--borderS); border-radius:20px; padding:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div><div style="font-weight:800; color:#fff; font-size:14px;">Разведчик II</div><div style="font-size:11px; color:var(--muted);">Поставь 10 меток</div></div>
+        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+250 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_10', 250, 10)">Забрать</button></div>
+    </div>
+
+    <div class="task-item" style="background:rgba(0,0,0,.6); border:1px solid var(--borderS); border-radius:20px; padding:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div><div style="font-weight:800; color:#fff; font-size:14px;">Разведчик III</div><div style="font-size:11px; color:var(--muted);">Поставь 15 меток</div></div>
+        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+500 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_15', 500, 15)">Забрать</button></div>
+    </div>
+
+    <div class="task-item" style="background:rgba(0,0,0,.6); border:1px solid var(--borderS); border-radius:20px; padding:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div><div style="font-weight:800; color:#fff; font-size:14px;">Разведчик IV</div><div style="font-size:11px; color:var(--muted);">Поставь 20 меток</div></div>
+        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+1000 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_20', 1000, 20)">Забрать</button></div>
+    </div>
+
+    <div class="task-item" style="background:rgba(0,0,0,.6); border:1px solid var(--borderS); border-radius:20px; padding:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div><div style="font-weight:800; color:#fff; font-size:14px;">Разведчик V</div><div style="font-size:11px; color:var(--muted);">Поставь 30 меток</div></div>
+        <div style="text-align:right;"><div style="font-size:16px; font-weight:900; color:#ffd700;">+2000 🪙</div><button class="shop-buy-btn" style="margin-top:5px; width:auto;" onclick="claimTask('task_30', 2000, 30)">Забрать</button></div>
+    </div>
 </div>
 
 <!-- НИЖНЕЕ МЕНЮ -->
@@ -448,6 +459,10 @@ async function checkSession() {
 
 // --- ГЕОЛОКАЦИЯ ---
 window.requestGeo = function() {
+    if (!navigator.geolocation) return showToast('Геолокация не поддерживается', true);
+    
+    showToast('Определяем ваш город...');
+    
     navigator.geolocation.getCurrentPosition(async p => {
         myGeo = { lat: p.coords.latitude, lon: p.coords.longitude };
         localStorage.setItem('vinera_geo', JSON.stringify(myGeo));
@@ -463,14 +478,14 @@ window.requestGeo = function() {
         $('onboarding-screen').style.display = 'none';
         $('city-status .city-name').textContent = currentCity.toUpperCase();
         
+        // ВОТ ГЛАВНОЕ: перекидываем карту на гео
         if (map) {
             map.setView([myGeo.lat, myGeo.lon], 13);
             showUserLocation(myGeo.lat, myGeo.lon);
         }
-        showToast('Вы вернулись на гео: ' + currentCity);
-    });
+        showToast('Город: ' + currentCity);
+    }, () => showToast('Разрешите геолокацию!', true), { enableHighAccuracy: true, timeout: 10000 });
 };
-
 // --- КАРТА ---
 function initMap() {
     if(map) return;
@@ -647,11 +662,24 @@ window.applyItem = async function(itemId) {
 };
 
 // --- ЗАДАНИЯ ---
-window.claimTask = async function(taskId, reward) {
+window.claimTask = async function(taskId, reward, requiredMarkers) {
     if (!currentUser) return showToast('Войдите в аккаунт', true);
-    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).single();
+    
+    const { data: prof } = await supabaseClient.from('profiles').select('balance, total_markers').eq('username', currentUser).single();
+    
+    if ((prof.total_markers || 0) < requiredMarkers) {
+        return showToast(`Нужно поставить ${requiredMarkers} меток!`, true);
+    }
+    
+    // Проверка, не забрал ли уже
+    const { data: existing } = await supabaseClient.from('task_claims').select('*').eq('username', currentUser).eq('task_id', taskId).maybeSingle();
+    if (existing) return showToast('Вы уже забрали эту награду!', true);
+    
+    // Начисляем
     const newBalance = (prof.balance || 0) + reward;
     await supabaseClient.from('profiles').update({ balance: newBalance }).eq('username', currentUser);
+    await supabaseClient.from('task_claims').insert({ username: currentUser, task_id: taskId });
+    
     showToast(`Задание выполнено! +${reward} 🪙`);
     renderProfile();
     if($('shop-balance')) $('shop-balance').textContent = newBalance;
