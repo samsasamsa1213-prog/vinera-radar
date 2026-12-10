@@ -133,6 +133,16 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 .modal-buttons{display:flex;gap:12px}
 .modal-btn-cancel{flex:1;background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:600}
 .modal-btn-primary{flex:1;background:var(--accent);color:#000;padding:15px;border-radius:14px;font-weight:800}
+    /* ЖЕСТКИЙ ФИКС ИКОНОК */
+.menu-item svg, .nav-btn svg, .marker-btn svg, .shop-card svg, .admin-menu-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    flex-shrink: 0;
+}
+.marker-btn svg { width: 28px !important; height: 28px !important; }
+.nav-btn svg { width: 22px !important; height: 22px !important; }
 </style>
 </head>
 <body>
@@ -652,27 +662,37 @@ window.claimTask = function(taskId, reward) {
 };
     // --- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
 window.switchTab = function(tab) {
-    // Принудительно скрываем все экраны
-    ['feed-screen','profile-screen','shop-screen','tasks-screen','inventory-screen','admin-panel-content'].forEach(id => { 
-        const el = $(id); 
+    // 1. Прячем ВСЕ экраны
+    const screens = ['feed-screen','profile-screen','shop-screen','tasks-screen','inventory-screen','admin-panel-content'];
+    screens.forEach(id => { 
+        const el = document.getElementById(id); 
         if(el) el.style.display = 'none'; 
     });
     
-    // Показываем карту (по умолчанию)
-    $('map-container').style.display = 'block';
+    // 2. Показываем карту
+    document.getElementById('map-container').style.display = 'block';
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     
+    // 3. Если это карта
     if(tab === 'map') { 
-        document.querySelector('.nav-btn[data-tab="map"]').classList.add('active'); 
-        setTimeout(()=>map && map.invalidateSize(), 100); 
-    } else {
-        $('map-container').style.display = 'none';
+        const btn = document.querySelector('.nav-btn[data-tab="map"]');
+        if(btn) btn.classList.add('active');
+        setTimeout(()=> { if(map) map.invalidateSize(); }, 100); 
+    } 
+    // 4. Если это другой экран
+    else {
+        document.getElementById('map-container').style.display = 'none';
         const screenId = tab === 'admin' ? 'admin-panel-content' : `${tab}-screen`;
-        const el = $(screenId); 
-        if(el) el.style.display = 'flex';
+        const el = document.getElementById(screenId); 
         
-        // Обновление данных при открытии
-        if(tab === 'shop') $('shop-balance').textContent = $('profile-stat-balance').textContent;
+        if(el) {
+            el.style.display = 'flex'; // Принудительно включаем
+            // Подсвечиваем кнопку в меню (если она есть)
+            const btn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
+            if(btn) btn.classList.add('active');
+        }
+        
+        if(tab === 'shop') document.getElementById('shop-balance').textContent = document.getElementById('profile-stat-balance').textContent;
         if(tab === 'profile') renderProfile();
         if(tab === 'inventory') loadInventory();
         if(tab === 'admin') renderAdmin();
