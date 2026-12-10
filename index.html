@@ -837,20 +837,20 @@ $('profile-share-geo-btn').onclick = async () => {
         return;
     }
     
-    const url = `https://yandex.ru/maps/?pt=${myGeo.lon},${myGeo.lat}&z=16&l=map`;
-    const text = `Мой радар здесь: ${url}`;
-    
-    if (navigator.share) {
-        navigator.share({ title: 'Vinera Radar', text: text }).catch(()=>{});
-    } else {
-        navigator.clipboard.writeText(text);
-        showToast('Ссылка скопирована!');
-    }
-};
-        if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
-            const text = `Моя гео: https://yandex.ru/maps/?pt=${p.coords.longitude},${p.coords.latitude}&z=18`;
-            if (navigator.share) navigator.share({ title: 'Моя гео', text }); else alert(text);
-        });
+       $('profile-share-geo-btn').onclick = async () => {
+        if (!myGeo) {
+            window.requestGeo();
+            return;
+        }
+        const url = `https://yandex.ru/maps/?pt=${myGeo.lon},${myGeo.lat}&z=16&l=map`;
+        const text = `Мой радар здесь: ${url}`;
+        
+        if (navigator.share) {
+            navigator.share({ title: 'Vinera Radar', text: text }).catch(()=>{});
+        } else {
+            navigator.clipboard.writeText(text);
+            showToast('Ссылка скопирована!');
+        }
     };
 
     // Выбор города (модалка)
@@ -870,8 +870,9 @@ $('profile-share-geo-btn').onclick = async () => {
             $('search-modal-overlay').classList.remove('active');
         } catch(e) {}
     };
-    }
-    // --- СНЕГ ---
+} // <--- ВОТ ЭТА СКОБКА ЗАКРЫВАЕТ bindEvents
+
+// --- СНЕГ ---
 function initSnow() {
     const layer = document.getElementById('snow-layer');
     if (!layer) return;
