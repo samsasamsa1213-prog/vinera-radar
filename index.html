@@ -325,9 +325,6 @@ background:linear-gradient(0deg,rgba(2,6,8,.85),transparent);}
 
 .feed-dot{width:34px;height:34px;border-radius:50%;flex-shrink:0;border:2px solid currentColor;box-shadow:0 0 14px currentColor;position:relative}
 .feed-dot::after{content:'';position:absolute;inset:5px;border-radius:50%;background:currentColor;opacity:.85}
-
-.marker-btn svg{width:20px!important;height:20px!important}
-.nav-btn svg{width:22px!important;height:22px!important}
 </style>
 </head>
 <body>
@@ -489,9 +486,9 @@ background:linear-gradient(0deg,rgba(2,6,8,.85),transparent);}
     <div id="shop-balance-box">
         <div>
             <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Баланс</div>
-            <div style="font-size:30px;font-weight:900;color:#fff;display:flex;align-items:center;gap:9px;margin-top:2px;"><span id="shop-balance">0</span> <span class="coin-icon" id="shop-coin-ico"></span></div>
+            <div style="font-size:30px;font-weight:900;color:#fff;display:flex;align-items:center;gap:9px;margin-top:2px;"><span id="shop-balance">0</span> <span id="shop-coin-ico"></span></div>
         </div>
-        <div onclick="switchTab('tasks')" style="background:rgba(0,255,213,.1);border:1px solid var(--accent);color:var(--accent);padding:10px 16px;border-radius:16px;font-size:12px;font-weight:800;">Пополнить ⊕</div>
+        <div onclick="switchTab('tasks')" style="background:rgba(0,255,213,.1);border:1px solid var(--accent);color:var(--accent);padding:10px 16px;border-radius:16px;font-size:12px;font-weight:800;">Заработать ⊕</div>
     </div>
     <h2 style="font-family:'Unbounded',sans-serif;font-size:26px;color:var(--accent);margin:0 0 6px 0;">Магазин</h2>
     <div style="font-size:13px;color:var(--muted);margin-bottom:24px;">Покупайте роли и улучшения</div>
@@ -827,11 +824,13 @@ window.placeMarkerNearGeo=function(type){
         }
         if(res.data){
             myPlacedTimes.push(Date.now());
+            // ФИКС ДВОЙНОЙ МЕТКИ: realtime мог добавить её раньше — добавляем только если ещё нет
+            const isNew=!knownMarkerIds.has(res.data.id);
             knownMarkerIds.add(res.data.id);
-            markersData.unshift(res.data);
-            drawMarkers();refreshAlerts();renderTasks();
+            if(isNew){markersData.unshift(res.data);drawMarkers();refreshAlerts();}
+            renderTasks();
             showToast('Метка поставлена');
-            if(res.data.type==='Взрыв')triggerAirDefense(res.data);
+            if(res.data.type==='Взрыв'&&isNew)triggerAirDefense(res.data);
         }
     });
 };
@@ -973,6 +972,8 @@ function subscribeRealtime(){
         supabaseClient._radarSub=supabaseClient.channel('vinera-markers')
             .on('postgres_changes',{event:'INSERT',schema:'public',table:'vinera_markers'},payload=>{
                 if(!payload.new)return;
+                // ФИКС ДВОЙНОЙ МЕТКИ: если метка уже добавлена из ответа вставки — пропускаем
+                if(knownMarkerIds.has(payload.new.id))return;
                 knownMarkerIds.add(payload.new.id);
                 if(payload.new.city===currentCity){markersData.unshift(payload.new);drawMarkers();refreshAlerts();}
             }).subscribe();
@@ -1001,7 +1002,7 @@ window.openUserProfile=async function(username){
     $('up-markers').textContent=u.total_markers||0;
     $('up-balance').textContent=u.balance||0;
     const act=$('up-admin-actions');
-    const self=currentUser===username;
+        const self=currentUser===username;
     if(currentRole==='admin'&&!self&&username!==ADMIN_USERNAME){
         act.style.display='flex';
         const isMod=role==='moderator';
@@ -1016,42 +1017,39 @@ window.openUserProfile=async function(username){
 };
 $('up-close-btn').onclick=()=>{$('user-profile-modal').classList.remove('active');};
 
-// --- РОЛИ И БАЛАНС: ТОЛЬКО ЧЕРЕЗ СЕРВЕР ---
-window.toggleModerator=async function(username,isMod){
-    const{error}=await supabaseClient.rpc('rpc_admin_set_role',{p_username:username,p_role:isMod?'user':'moderator'});
-    if(error)return showToast('Ошибка: '+error.message,true);
-    showToast(isMod?'Модератор снят':'Назначен модератором');
-    $('user-profile-modal').classList.remove('active');
-    renderAdmin('users');
-};
-window.adminGiveCoins=async function(username){
-    const input=$('up-coin-input');
-    const amount=parseInt(input?input.value:0);
-    if(!amount||amount<=0)return showToast('Введите сумму',true);
-    const{error}=await supabaseClient.rpc('rpc_admin_give_coins',{p_username:username,p_amount:amount});
-    if(error)return showToast('Ошибка: '+error.message,true);
-    showToast(`Выдано ${amount} коинов: ${username}`);
-    $('user-profile-modal').classList.remove('active');
-    renderAdmin('users');
-};
-window.giveCoinsPrompt=function(username){
-    const amount=prompt('Сколько коинов выдать пользователю '+username+'?');
-    if(amount===null)return;
-    const n=parseInt(amount);
-    if(!n||n<=0)return showToast('Введите корректную сумму',true);
-    adminGiveCoinsNum(username,n);
-};
-window.adminGiveCoinsNum=async function(username,amount){
-    const{error}=await supabaseClient.rpc('rpc_admin_give_coins',{p_username:username,p_amount:amount});
-    if(error)return showToast('Ошибка: '+error.message,true);
-    showToast(`Выдано ${amount} коинов: ${username}`);
-    renderAdmin('users');
-};
-document.addEventListener('click',e=>{
-    const el=e.target.closest('.pop-author,.admin-username');
-    if(el&&el.dataset.user)openUserProfile(el.dataset.user);
-});
-    // --- МАГАЗИН ---
+// --- ПРОФИЛЬ ---
+function displayRole(){
+    if(currentRole==='admin')return 'Админ';
+    if(currentRole==='moderator')return 'Модератор';
+    const c=cosRole();
+    if(c)return COSMETIC_NAMES[c];
+    return 'Пользователь';
+}
+function badgeForDisplay(){
+    if(currentRole==='admin')return 'badge-admin';
+    if(currentRole==='moderator')return 'badge-moderator';
+    return BADGE_CLASS[cosRole()]||'';
+}
+async function renderProfile(){
+    $('profile-name').textContent=currentUser;
+    $('profile-avatar-letter').textContent=(currentUser||'U').charAt(0).toUpperCase();
+    const badge=$('profile-role-badge');
+    badge.textContent=displayRole().toUpperCase();
+    badge.className='profile-badge '+badgeForDisplay();
+    $('profile-stat-role').textContent=displayRole();
+    const{data}=await supabaseClient.from('profiles').select('total_markers, balance, active_nick').eq('id',currentUserId).single();
+    if(data){
+        $('profile-stat-markers').textContent=data.total_markers||0;
+        $('profile-stat-balance').textContent=data.balance||0;
+        const nameEl=$('profile-name');
+        nameEl.className='profile-name';
+        if(data.active_nick==='nick_rare')nameEl.classList.add('nick-neon-lime');
+        if(data.active_nick==='nick_gold')nameEl.classList.add('nick-neon-gold');
+    }
+    if(currentRole==='admin'||currentRole==='moderator')$('admin-toggle-btn').style.display='flex';
+}
+
+// --- МАГАЗИН: ПОКУПКА ТОЛЬКО ЧЕРЕЗ СЕРВЕР ---
 window.buyItem=async function(itemId,price,itemName){
     if(!currentUser)return;
     const{data:prof}=await supabaseClient.from('profiles').select('balance, inventory').eq('id',currentUserId).single();
@@ -1094,86 +1092,8 @@ $('buy-confirm-btn').onclick=async()=>{
         },900);
     },1400);
 };
-// --- ПРОФИЛЬ ---
-function displayRole(){
-    if(currentRole==='admin')return 'Админ';
-    if(currentRole==='moderator')return 'Модератор';
-    const c=cosRole();
-    if(c)return COSMETIC_NAMES[c];
-    return 'Пользователь';
-}
-function badgeForDisplay(){
-    if(currentRole==='admin')return 'badge-admin';
-    if(currentRole==='moderator')return 'badge-moderator';
-    return BADGE_CLASS[cosRole()]||'';
-}
-async function renderProfile(){
-    $('profile-name').textContent=currentUser;
-    $('profile-avatar-letter').textContent=(currentUser||'U').charAt(0).toUpperCase();
-    const badge=$('profile-role-badge');
-    badge.textContent=displayRole().toUpperCase();
-    badge.className='profile-badge '+badgeForDisplay();
-    $('profile-stat-role').textContent=displayRole();
-    const{data}=await supabaseClient.from('profiles').select('total_markers, balance, active_nick').eq('id',currentUserId).single();
-    if(data){
-        $('profile-stat-markers').textContent=data.total_markers||0;
-        $('profile-stat-balance').textContent=data.balance||0;
-        const nameEl=$('profile-name');
-        nameEl.className='profile-name';
-        if(data.active_nick==='nick_rare')nameEl.classList.add('nick-neon-lime');
-        if(data.active_nick==='nick_gold')nameEl.classList.add('nick-neon-gold');
-    }
-    if(currentRole==='admin'||currentRole==='moderator')$('admin-toggle-btn').style.display='flex';
-}
 
-// --- ЗАДАНИЯ С ПРОГРЕССОМ (забранные читаем из базы) ---
-async function renderTasks(){
-    const list=$('tasks-list');
-    if(!list||!currentUserId)return;
-    list.innerHTML='';
-    const{data:p}=await supabaseClient.from('profiles').select('total_markers').eq('id',currentUserId).single();
-    if(!p)return;
-    const done=p.total_markers||0;
-    let claimed=[];
-    const{data:claimedRows}=await supabaseClient.from('user_tasks').select('task_id');
-    if(claimedRows)claimed=claimedRows.map(r=>r.task_id);
-
-    TASKS.forEach(t=>{
-        const isClaimed=claimed.includes(t.id);
-        const isDone=done>=t.need;
-        const pct=Math.min(100,Math.round(done/t.need*100));
-        let btn;
-        if(isClaimed)btn=`<button class="task-btn claimed" disabled>Получено</button>`;
-        else if(isDone)btn=`<button class="task-btn ready" onclick="claimTask('${t.id}')">Получить награду</button>`;
-        else btn=`<button class="task-btn pending" disabled>В процессе</button>`;
-        list.innerHTML+=`<div class="task-card">
-            <div class="task-top">
-                <div class="task-name">Поставь ${t.need} меток</div>
-                <div class="task-reward">+${t.reward} <span class="coin-ico-slot-mini"></span></div>
-            </div>
-            <div class="task-bar"><div class="task-bar-fill" style="width:${pct}%"></div></div>
-            <div class="task-bottom">
-                <div class="task-percent">${done} / ${t.need} меток · ${pct}%</div>
-                ${btn}
-            </div>
-        </div>`;
-    });
-    document.querySelectorAll('.coin-ico-slot-mini').forEach(el=>{el.innerHTML=COIN_SVG;el.style.display='inline-block';el.style.width='1em';el.style.verticalAlign='-0.15em';});
-}
-    window.claimTask=async function(taskId){
-    const{data:reward,error}=await supabaseClient.rpc('rpc_claim_task',{p_task_id:taskId});
-    if(error){
-        const msg=String(error.message||'');
-        if(msg.includes('already'))return showToast('Награда уже получена',true);
-        if(msg.includes('not_done'))return showToast('Ещё не выполнено',true);
-        return showToast('Ошибка: '+msg,true);
-    }
-    showToast(`Награда получена! +${reward} коинов`);
-    renderProfile();
-    renderTasks();
-};
-
-// --- ИНВЕНТАРЬ (вкладки + карточки как на фото) ---
+// --- ИНВЕНТАРЬ ---
 function invCategory(itemId){
     const it=ITEMS[itemId];
     return it?it.cat:'nicks';
@@ -1249,6 +1169,54 @@ window.toggleItem=async function(itemId){
     loadInventory();
 };
 
+// --- ЗАДАНИЯ (награда через сервер) ---
+async function renderTasks(){
+    const list=$('tasks-list');
+    if(!list||!currentUserId)return;
+    list.innerHTML='';
+    const{data:p}=await supabaseClient.from('profiles').select('total_markers').eq('id',currentUserId).single();
+    if(!p)return;
+    const done=p.total_markers||0;
+    let claimed=[];
+    const{data:claimedRows}=await supabaseClient.from('user_tasks').select('task_id');
+    if(claimedRows)claimed=claimedRows.map(r=>r.task_id);
+
+    TASKS.forEach(t=>{
+        const isClaimed=claimed.includes(t.id);
+        const isDone=done>=t.need;
+        const pct=Math.min(100,Math.round(done/t.need*100));
+        let btn;
+        if(isClaimed)btn=`<button class="task-btn claimed" disabled>Получено</button>`;
+        else if(isDone)btn=`<button class="task-btn ready" onclick="claimTask('${t.id}')">Получить награду</button>`;
+        else btn=`<button class="task-btn pending" disabled>В процессе</button>`;
+        list.innerHTML+=`<div class="task-card">
+            <div class="task-top">
+                <div class="task-name">Поставь ${t.need} меток</div>
+                <div class="task-reward">+${t.reward} <span class="coin-ico-slot-mini"></span></div>
+            </div>
+            <div class="task-bar"><div class="task-bar-fill" style="width:${pct}%"></div></div>
+            <div class="task-bottom">
+                <div class="task-percent">${done} / ${t.need} меток · ${pct}%</div>
+                ${btn}
+            </div>
+        </div>`;
+    });
+    document.querySelectorAll('.coin-ico-slot-mini').forEach(el=>{el.innerHTML=COIN_SVG;el.style.display='inline-block';el.style.width='1em';el.style.verticalAlign='-0.15em';});
+}
+
+window.claimTask=async function(taskId){
+    const{data:reward,error}=await supabaseClient.rpc('rpc_claim_task',{p_task_id:taskId});
+    if(error){
+        const msg=String(error.message||'');
+        if(msg.includes('already'))return showToast('Награда уже получена',true);
+        if(msg.includes('not_done'))return showToast('Ещё не выполнено',true);
+        return showToast('Ошибка: '+msg,true);
+    }
+    showToast(`Награда получена! +${reward} коинов`);
+    renderProfile();
+    renderTasks();
+};
+
 // --- ЗВУК СИРЕНЫ ---
 window.playSiren=function(){
     if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
@@ -1259,7 +1227,7 @@ window.playSiren=function(){
     osc.frequency.setValueAtTime(300,now);
     osc.frequency.linearRampToValueAtTime(900,now+0.8);
     osc.frequency.linearRampToValueAtTime(300,now+1.6);
-    osc.frequency.linearRampToValueAtTime(900,now+2.4);
+    osc.frequency.linearRampToValueAtTime(2000,now+2.4);
     osc.frequency.linearRampToValueAtTime(300,now+3.2);
     gain.gain.setValueAtTime(0.001,now);
     gain.gain.linearRampToValueAtTime(0.3,now+0.3);
@@ -1352,12 +1320,12 @@ window.renderAdmin=async function(tab='users'){
                     <button class="btn-ban" onclick="adminBan('${u.id}',${!!u.is_banned})">${u.is_banned?'Разбанить':'Забанить'}</button>
                     <button class="btn-ban" style="background:#f59e0b;border-color:#f59e0b;color:#000;" onclick="adminWarn('${u.id}')">Выговор</button>
                     ${currentRole==='admin'?`<button class="btn-coin" onclick="giveCoinsPrompt('${esc(u.username)}')">Выдать монеты</button>`:''}
-                </div></div>`;
+                </div></div>;
         });
     }else if(tab==='markers'){
         const visible=markersData.filter(withinLive);
         let html='';
-        if(currentRole==='admin')html+=`<button class="admin-danger-all" onclick="adminDeleteAllMarkers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Удалить все метки с карты</button>`;
+        if(currentRole==='admin')html+=`<button class="admin-danger-all" onclick="adminDeleteAllMarkers()"><svg viewBox="0 0 23 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Удалить все метки с карты</button>`;
         if(!visible.length)html+='<div style="text-align:center;color:var(--muted);padding:20px;">Активных меток нет</div>';
         visible.forEach(m=>{
             const c=TYPE_COLOR[m.type]||'#10b981';
@@ -1365,7 +1333,7 @@ window.renderAdmin=async function(tab='users'){
             html+=`<div class="am-card">
                 <span class="am-dot" style="color:${c};"></span>
                 <div class="am-info">
-                    <div class="am-type" style="color:${c};">${esc(m.type)}</div>
+                    <div class="am-type" stroke="currentColor" style="color:${c};">${esc(m.type)}</div>
                     <div class="am-meta">${esc(m.city||'?')} · ${time} · ${esc(m.author||'Аноним')}</div>
                 </div>
                 <button class="am-del" onclick="adminDelMarker('${m.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
@@ -1417,6 +1385,29 @@ window.adminWarn=async(id)=>{
     renderAdmin();
 };
 window.adminDelMarker=(id)=>supabaseClient.from('vinera_markers').delete().eq('id',id).then(()=>{showToast('Метка удалена');loadMarkers();renderAdmin('markers');});
+window.giveCoinsPrompt=function(username){
+    const amount=prompt('Сколько коинов выдать пользователю '+username+'?');
+    if(amount===null)return;
+    const n=parseInt(amount);
+    if(!n||n<=0)return showToast('Введите корректную сумму',true);
+    adminGiveCoinsNum(username,n);
+};
+window.adminGiveCoinsNum=async function(username,amount){
+    const{error}=await supabaseClient.rpc('rpc_admin_give_coins',{p_username:username,p_amount:amount});
+    if(error)return showToast('Ошибка: '+error.message,true);
+    showToast(`Выдано ${amount} коинов: ${username}`);
+    renderAdmin('users');
+};
+window.adminGiveCoins=async function(username){
+    const input=$('up-coin-input');
+    const amount=parseInt(input?input.value:0);
+    if(!amount||amount<=0)return showToast('Введите сумму',true);
+    const{error}=await supabaseClient.rpc('rpc_admin_give_coins',{p_username:username,p_amount:amount});
+    if(error)return showToast('Ошибка: '+error.message,true);
+    showToast(`Выдано ${amount} коинов: ${username}`);
+    $('user-profile-modal').classList.remove('active');
+    renderAdmin('users');
+};
 
 // --- ОБРАБОТЧИКИ ---
 function bindEvents(){
@@ -1432,7 +1423,6 @@ function bindEvents(){
     on('onboarding-geo-btn',window.requestGeo);
     on('tp-geo',()=>{if(myGeo)map.setView([myGeo.lat,myGeo.lon],13);else window.requestGeo();});
 
-    // Выбор метки = автопостановка рядом с гео
     document.querySelectorAll('.marker-btn').forEach(b=>b.onclick=()=>{
         document.querySelectorAll('.marker-btn').forEach(x=>x.classList.remove('selected'));
         b.classList.add('selected');
@@ -1484,7 +1474,7 @@ function bindEvents(){
             const data=await res.json();
             if(data.length){
                 map.setView([parseFloat(data[0].lat),parseFloat(data[0].lon)],13);
-                currentCity=data[0].display_name.split(',')[0];
+                currentCity=String(data[0].display_name).split(',')[0];
                 localStorage.setItem('vinera_city',currentCity);
                 $('tp-city-name').textContent=currentCity.toUpperCase();
                 await loadMarkers();
@@ -1523,12 +1513,9 @@ async function bootstrap(){
     bindEvents();
     insertCoinIcons();
     await checkSession();
-
-    // Автообновление меток и уведомлений
     setInterval(()=>{
         if($('app').style.display==='block'&&currentCity){loadMarkers();refreshAlerts();}
     },45000);
-    // Каждую минуту чистим протухшие метки (15 мин)
     setInterval(()=>{
         if($('app').style.display==='block'&&map){drawMarkers();refreshAlerts();}
     },60000);
@@ -1543,3 +1530,4 @@ if(document.readyState==='loading'){
 </script>
 </body>
 </html>
+
