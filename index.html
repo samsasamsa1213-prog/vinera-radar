@@ -77,8 +77,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 #feed-screen.active,#profile-screen.active,#shop-screen.active,#inventory-screen.active,#tasks-screen.active,#admin-panel-content.active{display:flex}
 
 /* КНОПКА СООБЩИТЬ */
-#show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 20px);z-index:1000;padding:16px 32px;border-radius:30px;background:linear-gradient(135deg,#00ffd5,#008b8b);color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -5px rgba(0,255,213,.5)}
-#show-markers-btn svg{width:20px;height:20px}
+    #show-markers-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--nav);z-index:1000;padding:12px 32px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,#00ffd5,#008b8b);color:#000;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:0 -5px 20px rgba(0,255,213,.3)}
 
 /* ШТОРКА МЕТОК */
 #markers-sheet{position:absolute;bottom:calc(var(--nav) + 10px);left:12px;right:12px;background:rgba(5,10,10,.85);backdrop-filter:blur(40px);border:1px solid var(--accent);border-radius:28px;padding:24px;z-index:2001;max-height:60vh;overflow-y:auto;transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s,visibility .3s}
@@ -452,6 +451,7 @@ window.requestGeo = function() {
     navigator.geolocation.getCurrentPosition(async p => {
         myGeo = { lat: p.coords.latitude, lon: p.coords.longitude };
         localStorage.setItem('vinera_geo', JSON.stringify(myGeo));
+        
         try {
             const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${myGeo.lat}&lon=${myGeo.lon}&zoom=10&accept-language=ru`);
             const geo = await r.json();
@@ -462,10 +462,17 @@ window.requestGeo = function() {
         localStorage.setItem('vinera_city', currentCity);
         $('onboarding-screen').style.display = 'none';
         $('city-status .city-name').textContent = currentCity.toUpperCase();
-        map.setView([myGeo.lat, myGeo.lon], 13); showUserLocation(myGeo.lat, myGeo.lon);
-        showToast('Город определен: ' + currentCity);
+        
+        if (map) {
+            map.setView([myGeo.lat, myGeo.lon], 13);
+            showUserLocation(myGeo.lat, myGeo.lon);
+        }
+        showToast('Вы вернулись на гео: ' + currentCity);
     });
 };
+
+// Привязка кнопки гео (если её нет в bindEvents)
+$('geo-btn').onclick = window.requestGeo;
 
 // --- КАРТА ---
 function initMap() {
@@ -654,7 +661,7 @@ window.applyItem = async function(itemId) {
 };
 
 // --- ЗАДАНИЯ ---
-window.claimTask = function(taskId, reward) {
+window.claimTaskOld = function(taskId, reward) {
     showToast(`Награда получена: +${reward} 🪙`);
     supabaseClient.from('profiles').select('balance').eq('username', currentUser).single().then(res => {
         supabaseClient.from('profiles').update({ balance: (res.data.balance||0) + reward }).eq('username', currentUser).then(() => renderProfile());
@@ -824,7 +831,22 @@ function bindEvents() {
     };
 
     // Поделиться гео
-    $('profile-share-geo-btn').onclick = () => {
+$('profile-share-geo-btn').onclick = async () => {
+    if (!myGeo) {
+        window.requestGeo(); // Если гео нет — сначала запрашиваем
+        return;
+    }
+    
+    const url = `https://yandex.ru/maps/?pt=${myGeo.lon},${myGeo.lat}&z=16&l=map`;
+    const text = `Мой радар здесь: ${url}`;
+    
+    if (navigator.share) {
+        navigator.share({ title: 'Vinera Radar', text: text }).catch(()=>{});
+    } else {
+        navigator.clipboard.writeText(text);
+        showToast('Ссылка скопирована!');
+    }
+};
         if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
             const text = `Моя гео: https://yandex.ru/maps/?pt=${p.coords.longitude},${p.coords.latitude}&z=18`;
             if (navigator.share) navigator.share({ title: 'Моя гео', text }); else alert(text);
@@ -915,7 +937,7 @@ window.playSiren = function() {
 };
 
 // --- ЛОГИКА ЗАДАНИЙ (Начисление монет) ---
-window.claimTask = async function(taskId, reward) {
+window.claimTask = function(taskId, reward) {
     if (!currentUser) return showToast('Войдите в аккаунт', true);
     
     const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).single();
