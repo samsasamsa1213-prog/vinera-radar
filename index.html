@@ -1051,7 +1051,49 @@ document.addEventListener('click',e=>{
     const el=e.target.closest('.pop-author,.admin-username');
     if(el&&el.dataset.user)openUserProfile(el.dataset.user);
 });
-
+    // --- МАГАЗИН ---
+window.buyItem=async function(itemId,price,itemName){
+    if(!currentUser)return;
+    const{data:prof}=await supabaseClient.from('profiles').select('balance, inventory').eq('id',currentUserId).single();
+    if(!prof)return showToast('Профиль не найден',true);
+    if((prof.balance||0)<price)return showToast('Мало монет!',true);
+    if((prof.inventory||[]).includes(itemId))return showToast('Уже куплено!',true);
+    pendingBuy={itemId,price,itemName};
+    $('buy-modal-text').innerHTML=`Купить <b>${esc(itemName)}</b> за <b>${price}</b> ${COIN_SVG}?`;
+    $('buy-modal').classList.add('active');
+};
+$('buy-cancel-btn').onclick=()=>{$('buy-modal').classList.remove('active');pendingBuy=null;};
+$('buy-confirm-btn').onclick=async()=>{
+    if(!pendingBuy)return;
+    const{itemId,price,itemName}=pendingBuy;
+    $('buy-modal').classList.remove('active');
+    $('buy-anim-coin').style.display='block';
+    $('buy-anim-check').style.display='none';
+    $('buy-anim-text').textContent='Покупка...';
+    $('buy-anim-coin').innerHTML=COIN_SVG;
+    $('buy-anim-modal').classList.add('active');
+    const{data:ok,error:rpcErr}=await supabaseClient.rpc('rpc_buy_item',{p_item_id:itemId});
+    const local=getLocalInventory();
+    if(!local.includes(itemId)){local.push(itemId);saveLocalInventory(local);}
+    if(itemId.startsWith('role_')){const c=itemId.replace('role_','');localStorage.setItem('vinera_cos_role_'+currentUser,c);}
+    setTimeout(()=>{
+        $('buy-anim-coin').style.display='none';
+        $('buy-anim-check').style.display='flex';
+        $('buy-anim-text').textContent='Куплено!';
+        if(rpcErr||ok!=='ok'){
+            $('buy-anim-modal').classList.remove('active');
+            showToast(ok==='low'?'Мало монет!':ok==='owned'?'Уже куплено!':ok==='unknown'?'Товар не найден':'Ошибка покупки',true);
+            pendingBuy=null;return;
+        }
+        setTimeout(()=>{
+            $('buy-anim-modal').classList.remove('active');
+            pendingBuy=null;
+            showToast(`Куплено: ${itemName}`);
+            renderProfile();
+            switchTab('profile');
+        },900);
+    },1400);
+};
 // --- ПРОФИЛЬ ---
 function displayRole(){
     if(currentRole==='admin')return 'Админ';
