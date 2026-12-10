@@ -471,9 +471,6 @@ window.requestGeo = function() {
     });
 };
 
-// Привязка кнопки гео (если её нет в bindEvents)
-$('geo-btn').onclick = window.requestGeo;
-
 // --- КАРТА ---
 function initMap() {
     if(map) return;
@@ -489,12 +486,12 @@ function showUserLocation(lat, lon) {
     userLocationLayer = L.layerGroup().addTo(map);
     L.circleMarker([lat, lon], { radius:6, fillColor:'#00ffd5', color:'#fff', weight:2, opacity:1, fillOpacity:1 }).addTo(userLocationLayer);
 }
-    // --- ПОСТАНОВКА МЕТОК ---
+
+// --- ПОСТАНОВКА МЕТОК ---
 function handleMapClick(e) {
     if (!isPlacingMarker) return;
     if (!myGeo) return showToast('Включите гео!', true);
     
-    // Проверка: только в своем городе
     const dist = map.distance([myGeo.lat, myGeo.lon], [e.latlng.lat, e.latlng.lng]);
     if (dist > 50000) return showToast('Метки можно ставить только в своём городе!', true);
     
@@ -505,8 +502,6 @@ function handleMapClick(e) {
             markersData.push(res.data); 
             drawMarkers(); 
             showToast('Метка поставлена'); 
-            
-            // Если поставили Взрыв, проверяем ПВО
             if (res.data.type === 'Взрыв') triggerAirDefense(res.data);
         }
     });
@@ -534,7 +529,7 @@ async function loadMarkers() {
     if(data) { markersData = data; drawMarkers(); }
 }
 
-// --- ПВО АНИМАЦИЯ (Если Взрыв рядом с БПЛА) ---
+// --- ПВО АНИМАЦИЯ ---
 function triggerAirDefense(explosionMarker) {
     let targetDrone = null;
     let minDist = Infinity;
@@ -571,14 +566,14 @@ function triggerAirDefense(explosionMarker) {
         setTimeout(() => { exp.style.width = '200px'; exp.style.height = '200px'; exp.style.opacity = '0'; }, 50);
         setTimeout(() => { if(exp.parentNode) exp.parentNode.removeChild(exp); }, 600);
 
-        // Удаляем дрон с карты и из базы
         supabaseClient.from('vinera_markers').delete().eq('id', targetDrone.id);
         markersData = markersData.filter(m => m.id !== targetDrone.id);
         drawMarkers();
         showToast('💥 БПЛА уничтожен!', false);
     }, 800);
 }
-    // --- ОТРИСОВКА ПРОФИЛЯ ---
+
+// --- ПРОФИЛЬ ---
 async function renderProfile() {
     $('profile-name').textContent = currentUser;
     $('profile-avatar-letter').textContent = currentUser.charAt(0).toUpperCase();
@@ -590,45 +585,37 @@ async function renderProfile() {
         $('profile-stat-markers').textContent = data.total_markers || 0; 
         $('profile-stat-balance').textContent = data.balance || 0;
         
-        // Применяем светящийся ник
         const nameEl = $('profile-name');
-        nameEl.className = 'profile-name'; // Сброс
+        nameEl.className = 'profile-name'; 
         if (data.active_nick === 'nick_rare') nameEl.classList.add('nick-neon-lime');
         if (data.active_nick === 'nick_gold') nameEl.classList.add('nick-neon-gold');
     }
     if(currentRole === 'admin' || currentRole === 'moderator') $('admin-toggle-btn').style.display = 'flex';
 }
 
-// --- МАГАЗИН (ПОКУПКА И АВТОНАДЕВАНИЕ) ---
+// --- МАГАЗИН ---
 async function buyItem(itemId, price, itemName) {
     if (!currentUser) return;
-    
     const { data: prof } = await supabaseClient.from('profiles').select('balance, inventory').eq('username', currentUser).single();
     if(prof.balance < price) return showToast('Мало монет!', true);
     
     let inv = prof.inventory || []; 
     if(inv.includes(itemId)) return showToast('Уже куплено!', true);
-    
     if (!confirm(`Купить ${itemName} за ${price} монет?`)) return;
     
     inv.push(itemId);
     const updateData = { balance: prof.balance - price, inventory: inv };
-    
-    // АВТОНАДЕВАНИЕ
     if (itemId.startsWith('nick_')) updateData.active_nick = itemId;
-    if (itemId.startsWith('role_')) updateData.role = itemId.replace('role_', ''); // operator, legend, sponsor
+    if (itemId.startsWith('role_')) updateData.role = itemId.replace('role_', '');
 
     const { error } = await supabaseClient.from('profiles').update(updateData).eq('username', currentUser);
     if (error) return showToast('Ошибка: ' + error.message, true);
     
-    showToast(`Куплено: ${itemName} (Надено)`); 
-    
-    // Если купили роль, обновляем текущую роль
+    showToast(`Куплено: ${itemName}`);
     if (updateData.role) {
         currentRole = updateData.role;
-        if (currentUser === ADMIN_USERNAME) currentRole = 'admin'; // админка выше
+        if (currentUser === ADMIN_USERNAME) currentRole = 'admin';
     }
-    
     renderProfile();
     if($('shop-balance')) $('shop-balance').textContent = prof.balance - price;
 }
@@ -652,7 +639,6 @@ window.applyItem = async function(itemId) {
     const updateData = {};
     if (itemId.startsWith('nick_')) updateData.active_nick = itemId;
     if (itemId.startsWith('role_')) updateData.role = itemId.replace('role_', '');
-    
     await supabaseClient.from('profiles').update(updateData).eq('username', currentUser);
     if (updateData.role) currentRole = updateData.role;
     showToast('Предмет надет!');
@@ -661,43 +647,33 @@ window.applyItem = async function(itemId) {
 };
 
 // --- ЗАДАНИЯ ---
-window.claimTask = function(taskId, reward) {
-    showToast(`Награда получена: +${reward} 🪙`);
-    supabaseClient.from('profiles').select('balance').eq('username', currentUser).single().then(res => {
-        supabaseClient.from('profiles').update({ balance: (res.data.balance||0) + reward }).eq('username', currentUser).then(() => renderProfile());
-    });
+window.claimTask = async function(taskId, reward) {
+    if (!currentUser) return showToast('Войдите в аккаунт', true);
+    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).single();
+    const newBalance = (prof.balance || 0) + reward;
+    await supabaseClient.from('profiles').update({ balance: newBalance }).eq('username', currentUser);
+    showToast(`Задание выполнено! +${reward} 🪙`);
+    renderProfile();
+    if($('shop-balance')) $('shop-balance').textContent = newBalance;
 };
-    // --- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
+
+// --- ВКЛАДКИ ---
 window.switchTab = function(tab) {
-    // 1. Прячем ВСЕ экраны
-    const screens = ['feed-screen','profile-screen','shop-screen','tasks-screen','inventory-screen','admin-panel-content'];
-    screens.forEach(id => { 
+    ['feed-screen','profile-screen','shop-screen','tasks-screen','inventory-screen','admin-panel-content'].forEach(id => { 
         const el = document.getElementById(id); 
         if(el) el.style.display = 'none'; 
     });
-    
-    // 2. Показываем карту
     document.getElementById('map-container').style.display = 'block';
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     
-    // 3. Если это карта
     if(tab === 'map') { 
-        const btn = document.querySelector('.nav-btn[data-tab="map"]');
-        if(btn) btn.classList.add('active');
-        setTimeout(()=> { if(map) map.invalidateSize(); }, 100); 
-    } 
-    // 4. Если это другой экран
-    else {
+        document.querySelector('.nav-btn[data-tab="map"]').classList.add('active'); 
+        setTimeout(()=>map && map.invalidateSize(), 100); 
+    } else {
         document.getElementById('map-container').style.display = 'none';
         const screenId = tab === 'admin' ? 'admin-panel-content' : `${tab}-screen`;
         const el = document.getElementById(screenId); 
-        
-        if(el) {
-            el.style.display = 'flex'; // Принудительно включаем
-            // Подсвечиваем кнопку в меню (если она есть)
-            const btn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
-            if(btn) btn.classList.add('active');
-        }
+        if(el) el.style.display = 'flex';
         
         if(tab === 'shop') document.getElementById('shop-balance').textContent = document.getElementById('profile-stat-balance').textContent;
         if(tab === 'profile') renderProfile();
@@ -707,33 +683,28 @@ window.switchTab = function(tab) {
     }
 };
 
-// --- ОТРИСОВКА ЛЕНТЫ СОБЫТИЙ ---
+// --- ЛЕНТА ---
 function renderFeed() {
     const list = $('feed-list');
     if(!list) return;
     list.innerHTML = '';
-    if(markersData.length === 0) {
-        list.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Событий нет</div>';
-        return;
-    }
+    if(markersData.length === 0) return list.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;">Событий нет</div>';
+    
     markersData.forEach(m => {
         const meta = METADATA[m.type] || METADATA['Тихо'];
         const time = new Date(m.created_at).toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
         list.innerHTML += `
             <div style="background:rgba(10,22,20,.4); border:1px solid var(--border); border-radius:20px; padding:16px; display:flex; align-items:center; gap:16px; margin-bottom:10px;">
-                <div style="width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:${meta.color}15; border:1px solid ${meta.color}40;">
-                    ${meta.svg}
-                </div>
+                <div style="width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:${meta.color}15; border:1px solid ${meta.color}40;">${meta.svg}</div>
                 <div>
                     <div style="font-weight:600; font-size:15px; color:var(--text);">${m.type} — ${m.city || 'Неизвестно'}</div>
                     <div style="font-size:12px; color:var(--muted); margin-top:4px;">${time} · ${m.author || 'Аноним'}</div>
                 </div>
-            </div>
-        `;
+            </div>`;
     });
 }
 
-// --- АДМИНКА (ПОЛЬЗОВАТЕЛИ И МЕТКИ) ---
+// --- АДМИНКА ---
 window.switchAdminTab = function(tab) {
     document.querySelectorAll('.admin-menu-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
     renderAdmin(tab);
@@ -775,9 +746,36 @@ window.adminWarn = async (id, warns) => {
     renderAdmin();
 };
 window.adminDelMarker = (id) => supabaseClient.from('vinera_markers').delete().eq('id', id).then(() => { showToast('Метка удалена'); loadMarkers(); renderAdmin('markers'); });
-    // --- ОБРАБОТЧИКИ СОБЫТИЙ ---
+
+// --- ЗВУК ---
+window.playSiren = function() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(300, now);
+    osc.frequency.linearRampToValueAtTime(900, now + 0.8);
+    osc.frequency.linearRampToValueAtTime(300, now + 1.6);
+    osc.frequency.linearRampToValueAtTime(900, now + 2.4);
+    osc.frequency.linearRampToValueAtTime(300, now + 3.2);
+    
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.3, now + 0.3);
+    gain.gain.setValueAtTime(0.3, now + 2.9);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
+    
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 3.3);
+};
+
+// --- ОБРАБОТЧИКИ ---
 function bindEvents() {
-    // Вход/Регистрация
     $('auth-btn').onclick = handleAuth;
     $('auth-toggle').onclick = () => { 
         isRegisterMode = !isRegisterMode; 
@@ -785,14 +783,11 @@ function bindEvents() {
         $('auth-toggle').textContent = isRegisterMode ? 'У меня уже есть аккаунт' : 'Создать аккаунт';
     };
 
-    // Онбординг (Гео)
     $('onboarding-geo-btn').onclick = window.requestGeo;
-
-    // Кнопки на карте
-    $('geo-btn').onclick = () => { if(myGeo) map.setView([myGeo.lat, myGeo.lon], 13); };
+    $('geo-btn').onclick = window.requestGeo;
+    
     $('show-markers-btn').onclick = () => { $('markers-sheet').classList.toggle('active'); };
     
-    // Выбор метки в шторке
     document.querySelectorAll('.marker-btn').forEach(b => b.onclick = () => {
         isPlacingMarker = true; 
         currentMarkerType = b.getAttribute('data-type');
@@ -802,49 +797,28 @@ function bindEvents() {
         showToast('Тапните по карте');
     });
 
-    // Нижнее меню
     document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.getAttribute('data-tab')));
 
-    // Профиль
     $('logout-btn').onclick = () => { supabaseClient.auth.signOut(); location.reload(); };
     $('admin-toggle-btn').onclick = () => switchTab('admin');
     
-    // Модалка заявки
     $('profile-request-btn').onclick = () => $('request-modal').classList.add('active');
     $('req-cancel-btn').onclick = () => $('request-modal').classList.remove('active');
     $('req-submit-btn').onclick = () => { showToast('Заявка отправлена!'); $('request-modal').classList.remove('active'); };
     
-    // Звук сирены
     $('profile-sound-btn').onclick = function() {
         soundEnabled = !soundEnabled;
         this.querySelector('span').textContent = soundEnabled ? 'Выключить звук' : 'Включить звук';
         if (soundEnabled) {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-            o.type = 'sawtooth'; 
-            o.frequency.setValueAtTime(400, audioCtx.currentTime);
-            o.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 1);
-            g.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 2);
-            o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 2);
+            window.playSiren();
+            showToast('Звук сирены включен');
         }
     };
 
-    // Поделиться гео
-$('profile-share-geo-btn').onclick = async () => {
-    if (!myGeo) {
-        window.requestGeo(); // Если гео нет — сначала запрашиваем
-        return;
-    }
-    
-       $('profile-share-geo-btn').onclick = async () => {
-        if (!myGeo) {
-            window.requestGeo();
-            return;
-        }
+    $('profile-share-geo-btn').onclick = async () => {
+        if (!myGeo) { window.requestGeo(); return; }
         const url = `https://yandex.ru/maps/?pt=${myGeo.lon},${myGeo.lat}&z=16&l=map`;
         const text = `Мой радар здесь: ${url}`;
-        
         if (navigator.share) {
             navigator.share({ title: 'Vinera Radar', text: text }).catch(()=>{});
         } else {
@@ -853,7 +827,6 @@ $('profile-share-geo-btn').onclick = async () => {
         }
     };
 
-    // Выбор города (модалка)
     $('profile-search-city-btn').onclick = () => $('search-modal-overlay').classList.add('active');
     $('modal-cancel-btn').onclick = () => $('search-modal-overlay').classList.remove('active');
     $('modal-search-btn').onclick = async () => {
@@ -870,7 +843,7 @@ $('profile-share-geo-btn').onclick = async () => {
             $('search-modal-overlay').classList.remove('active');
         } catch(e) {}
     };
-} // <--- ВОТ ЭТА СКОБКА ЗАКРЫВАЕТ bindEvents
+}
 
 // --- СНЕГ ---
 function initSnow() {
@@ -889,86 +862,25 @@ function initSnow() {
     }
 }
 
-// --- ЗАПУСК ПРИЛОЖЕНИЯ ---
+// --- ЗАПУСК ---
 async function bootstrap() {
-    initSnow(); // Запускаем снег
+    initSnow();
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     initTurnstile();
     bindEvents();
     await checkSession();
-    
-    // Автообновление меток каждые 45 сек
     setInterval(() => { 
         if($('app').style.display === 'block') loadMarkers(); 
     }, 45000);
 }
 
-// Запуск
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrap);
 } else {
     bootstrap();
 }
-    // --- ФУНКЦИЯ ЗВУКА СИРЕНЫ (МЧС) ---
-window.playSiren = function() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    
-    osc.type = 'sawtooth';
-    // Плавное нарастание и спад
-    osc.frequency.setValueAtTime(300, now);
-    osc.frequency.linearRampToValueAtTime(900, now + 0.8);
-    osc.frequency.linearRampToValueAtTime(300, now + 1.6);
-    osc.frequency.linearRampToValueAtTime(900, now + 2.4);
-    osc.frequency.linearRampToValueAtTime(300, now + 3.2);
-    
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.3, now + 0.3);
-    gain.gain.setValueAtTime(0.3, now + 2.9);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
-    
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 3.3);
-};
 
-// --- ЛОГИКА ЗАДАНИЙ (Начисление монет) ---
-window.claimTask = async function(taskId, reward) {
-    if (!currentUser) return showToast('Войдите в аккаунт', true);
-    const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).single();
-    const newBalance = (prof.balance || 0) + reward;
-    // Начисляем монеты
-    await supabaseClient.from('profiles').update({ balance: newBalance }).eq('username', currentUser);
-    showToast(`Задание выполнено! +${reward} 🪙`);
-    
-    // Обновляем профиль и баланс в магазине
-    renderProfile();
-    if($('shop-balance')) $('shop-balance').textContent = newBalance;
-};
-
-// --- ОБНОВЛЕНИЕ КНОПКИ ЗВУКА ---
-// Находим кнопку звука и перепривязываем её на новую функцию
-setTimeout(() => {
-    const soundBtn = $('profile-sound-btn');
-    if (soundBtn) {
-        soundBtn.onclick = function() {
-            soundEnabled = !soundEnabled;
-            this.querySelector('span').textContent = soundEnabled ? 'Выключить звук' : 'Включить звук';
-            if (soundEnabled) {
-                window.playSiren();
-                showToast('Звук сирены включен');
-            }
-        };
-    }
-}, 1000);
-    // --- ЗАПУСК ---
-bootstrap();
-    })(); 
+})();
 </script>
 </body>
 </html>
