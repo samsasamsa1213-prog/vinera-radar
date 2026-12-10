@@ -938,12 +938,10 @@ window.playSiren = function() {
 };
 
 // --- ЛОГИКА ЗАДАНИЙ (Начисление монет) ---
-window.claimTask = function(taskId, reward) {
+window.claimTask = async function(taskId, reward) {
     if (!currentUser) return showToast('Войдите в аккаунт', true);
-    
     const { data: prof } = await supabaseClient.from('profiles').select('balance').eq('username', currentUser).single();
     const newBalance = (prof.balance || 0) + reward;
-    
     // Начисляем монеты
     await supabaseClient.from('profiles').update({ balance: newBalance }).eq('username', currentUser);
     showToast(`Задание выполнено! +${reward} 🪙`);
