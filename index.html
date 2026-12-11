@@ -66,7 +66,7 @@ button:disabled{animation:none}
 #map{width:100%;height:100%;background:#020304}
 .leaflet-tile-container img{filter:brightness(1.1) contrast(1.1)!important}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
-/* ===== ВЕРХНЯЯ КАПСУЛА: по центру, как раньше ===== */
+/* ===== ВЕРХНЯЯ КАПСУЛА: по центру ===== */
 #top-panel{position:absolute;top:calc(12px + env(safe-area-inset-top));left:10px;right:10px;z-index:1100;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .tp-bar{display:flex;align-items:center;gap:8px;padding:5px 7px;background:linear-gradient(120deg,rgba(6,14,16,.92),rgba(10,26,26,.88));backdrop-filter:blur(20px);border:1px solid rgba(0,255,213,.28);border-radius:30px;box-shadow:0 6px 28px rgba(0,0,0,.55),inset 0 0 18px rgba(0,255,213,.05);pointer-events:auto;max-width:100%;overflow:hidden;animation:barIn .5s cubic-bezier(.34,1.4,.64,1)}
 @keyframes barIn{from{transform:translateY(-18px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -196,6 +196,9 @@ button:disabled{animation:none}
 .menu-item:active{transform:scale(.96);border-color:var(--accent)}
 .menu-item.danger{background:rgba(255,42,95,.05);border-color:rgba(255,42,95,.2);color:var(--danger)}
 .menu-item svg{flex-shrink:0;width:20px;height:20px}
+/* Плашка «заявка на рассмотрении» вместо кнопки заявки */
+.req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;color:#ffe9c2;font-weight:600;font-size:13px}
+.req-pending-note svg{flex-shrink:0;width:20px;height:20px}
 .badge-admin{background:rgba(0,255,213,.12)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 14px rgba(0,255,213,.35)}
 .badge-moderator{background:rgba(14,165,233,.12)!important;border-color:#0ea5e9!important;color:#0ea5e9!important;box-shadow:0 0 12px rgba(14,165,233,.35)}
 .badge-operator{background:rgba(59,130,246,.12)!important;border-color:#3b82f6!important;color:#3b82f6!important;box-shadow:0 0 12px rgba(59,130,246,.35)}
@@ -209,7 +212,7 @@ button:disabled{animation:none}
 .shop-section-title{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;color:var(--accent);margin:10px 0 16px}
 .shop-section-title svg{width:20px;height:20px}
 .shop-section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-/* ===== МАГАЗИН: прежний дизайн, но компактный — ничего не растягивается и не обрезается ===== */
+/* ===== МАГАЗИН: компактный, ничего не растягивается и не обрезается ===== */
 .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
 .shop-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(14,30,28,.9),rgba(2,6,6,.95));border:1px solid rgba(0,255,213,.3);border-radius:24px;padding:18px 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.4);min-width:0}
 .shop-card.gold{border-color:rgba(255,215,0,.45);box-shadow:0 4px 20px rgba(255,215,0,.12)}
@@ -430,7 +433,6 @@ button:disabled{animation:none}
         <div class="changelog-title">Обновление Vinera Radar</div>
         <div class="changelog-sub">КАРТА УГРОЗ · ДЕКАБРЬ</div>
         <div class="changelog-garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      
         <div class="chg-section">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Что добавлено</h3>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Карта угроз по областям</b><span>Области с БПЛА и ракетами желтеют, от 5+ угроз — краснеют. Тап по области — детали</span></div></div>
@@ -441,11 +443,12 @@ button:disabled{animation:none}
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg></div><div><b>Магазин и инвентарь</b><span>Роли и светящиеся ники, покупка с анимацией</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Задания</b><span>Лестница до 100 меток с наградами</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><b>События по городу</b><span>Введите свой город — события показываются только по нему, за 1ч / 6ч / 24ч. Город складывается в чип</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="9" r="3"/><path d="M12 2v3M12 13v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M2 12h3M19 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div><div><b>Проверка города</b><span>В заявке и в событиях города проверяются: города, села и посёлки. Несуществующий не примется</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="9" r="3"/><path d="M12 2v3M12 13v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M2 12h3M19 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div><div><b>Проверка города</b><span>Города, сёла и посёлки проверяются везде. Несуществующий — «Такого города или населённого пункта не существует»</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3v18M5 8c4-2 10-2 14 0M5 16c4 2 10 2 14 0"/></svg></div><div><b>Лютые анимации</b><span>Рябь и вспышка при нажатии на все кнопки приложения</span></div></div>
         </div>
         <div class="chg-section">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Что улучшено</h3>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div><b>Защита от спам-заявок</b><span>Одна заявка на метку: после отправки кнопка пропадает, повторно не отправится. Одобрили — плашка ушла, отклонили — можно подать снова</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><b>Защита от читеров</b><span>Баланс, роли и ники меняются только через сервер</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/></svg></div><div><b>События живут 24 часа</b><span>С карты метка уходит через 15 минут, а в событиях остаётся сутки</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div><div><b>Чистое удаление</b><span>Если админ удалил метку — она исчезает и с карты, и из событий</span></div></div>
@@ -532,7 +535,10 @@ button:disabled{animation:none}
         </div>
     </div>
     <div class="profile-menu">
+        <!-- Кнопка заявки: после отправки пропадает, вместо неё плашка «на рассмотрении».
+             Одобрили — исчезают обе. Отклонили — кнопка возвращается -->
         <div class="menu-item" id="profile-request-btn"><span>Оставить заявку на метку</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="req-pending-note" id="profile-request-pending" style="display:none;"><span>Вы отправили заявку на метку — подождите, пока её подтвердят</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div class="menu-item" id="profile-sound-btn"><span>Включить звук</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
         <div class="menu-item" id="profile-share-geo-btn"><span>Поделиться гео</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div class="menu-item" id="profile-search-city-btn"><span>Выбрать город</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
@@ -695,6 +701,8 @@ const FEED_WINDOW_MS=24*60*60*1000;
 const RATE_LIMIT_MS=30*1000,RATE_LIMIT_MAX=2;
 const MIN_ZOOM_MARKERS=12;
 const RED_THRESHOLD=5;
+// Единый текст для несуществующих населённых пунктов
+const CITY_NOT_FOUND='Такого города или населённого пункта не существует';
 
 const COIN_SVG=`<svg class="coin-ico" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="35%" cy="30%"><stop offset="0%" stop-color="#f4f8ff"/><stop offset="55%" stop-color="#aab6c8"/><stop offset="100%" stop-color="#5d6a7e"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#cg)"/><circle cx="12" cy="12" r="10" fill="none" stroke="#e8eef8" stroke-width="1" opacity=".7"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#4a5568" stroke-width="1.2"/><path d="M12 7.5v9M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.5-2.5 1.9-2.5 1-2.5 2 1 1.9 2.5 1.9 2.5-.8 2.5-1.8" fill="none" stroke="#39424f" stroke-width="1.3" stroke-linecap="round"/><path d="M5 9A8 8 0 0 1 12 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>`;
 const DRONE_SVG=(c)=>`<svg viewBox="0 0 44 44" fill="none"><g style="transform-origin:9px 9px" class="rotor"><line x1="2" y1="9" x2="16" y2="9" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:35px 9px" class="rotor"><line x1="28" y1="9" x2="42" y2="9" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:9px 35px" class="rotor"><line x1="2" y1="35" x2="16" y2="35" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:35px 35px" class="rotor"><line x1="28" y1="35" x2="42" y2="35" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><path d="M13 13l5 5M31 13l-5 5M13 31l5-5M31 31l-5-5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><rect x="17" y="17" width="10" height="10" rx="3" fill="rgba(0,0,0,.7)" stroke="${c}" stroke-width="2"/><circle cx="22" cy="22" r="2.2" fill="${c}"/></svg>`;
@@ -708,6 +716,8 @@ let soundEnabled=false,audioCtx=null,pendingBuy=null;
 let myPlacedTimes=[],countdownTimer=null,invFilter='all';
 let lastSirenSound=0;
 let regionsGeo=null,regionsLayer=null,geoLoading=false;
+// Состояние заявки: pending — заявка отправлена и ждёт одобрения
+let hasPendingRequest=false;
 // Фильтр событий: город и окно времени (1/6/24 часа)
 let feedCity=localStorage.getItem('vinera_feed_city')||'';
 let feedHours=parseInt(localStorage.getItem('vinera_feed_hours'))||24;
@@ -837,7 +847,7 @@ async function validateCityExists(rawCity){
             return t.city||t.town||t.village||t.hamlet||t.municipality||d?.class==='place';
         });
         if(!place){
-            const res={ok:false,msg:'Такого города не существует. Проверьте название'};
+            const res={ok:false,msg:CITY_NOT_FOUND};
             cityCheckCache[key]=res;
             return res;
         }
@@ -881,6 +891,56 @@ async function handleAuth(){
     finally{btn.disabled=false;btn.textContent=isRegisterMode?'Зарегистрироваться':'Войти';}
 }
 
+// --- ЗАЩИТА ОТ СПАМ-ЗАЯВОК + СТАТУСЫ ---
+// Смотрим последнюю заявку пользователя: pending — на рассмотрении, approved — приняли, denied/rejected — отклонили
+async function loadPendingRequest(){
+    hasPendingRequest=false;
+    if(!supabaseClient||!currentUserId){updateRequestUi();return;}
+    let pending=false;
+    let dbAnswered=false;
+    try{
+        const{data:rows,error}=await supabaseClient
+            .from('vinera_requests')
+            .select('id, status')
+            .eq('username',currentUser)
+            .order('created_at',{ascending:false})
+            .limit(1);
+        if(!error){
+            dbAnswered=true;
+            const last=rows&&rows.length?rows[0]:null;
+            const st=last?String(last.status||'').toLowerCase():'';
+            if(st==='pending')pending=true;
+            // Одобрена — плашку не показываем, доступ уже есть (isApproved из профиля)
+            // Отклонена или заявки нет — hasPendingRequest=false, кнопка вернётся
+        }
+    }catch(e){}
+    if(!dbAnswered){
+        // База недоступна — используем локальный флаг как запасной
+        try{if(localStorage.getItem('vinera_req_sent_'+currentUser))pending=true;}catch(e){}
+    }else if(!pending){
+        // База отвечает и заявки в ожидании нет — локальный флаг больше не нужен
+        try{localStorage.removeItem('vinera_req_sent_'+currentUser);}catch(e){}
+    }
+    hasPendingRequest=pending;
+    updateRequestUi();
+}
+// В профиле три состояния: доступ есть — скрыть обе; заявка на рассмотрении — плашка; иначе — кнопка
+function updateRequestUi(){
+    const btn=$('profile-request-btn'),note=$('profile-request-pending');
+    if(!btn||!note)return;
+    if(isApproved){
+        // Доступ уже выдан: ни кнопки, ни плашки
+        btn.style.display='none';
+        note.style.display='none';
+    }else if(hasPendingRequest){
+        btn.style.display='none';
+        note.style.display='flex';
+    }else{
+        btn.style.display='flex';
+        note.style.display='none';
+    }
+}
+
 async function checkSession(){
     const{data:{session}}=await supabaseClient.auth.getSession();
     if(!session){$('auth-screen').style.display='flex';return;}
@@ -893,6 +953,7 @@ async function checkSession(){
     $('app').style.display='block';
     initMap();await loadMarkers();renderProfile();renderTasks();
     subscribeRealtime();
+    await loadPendingRequest();
     if(!localStorage.getItem('vinera_city')){$('onboarding-screen').style.display='flex';}
     else{
         currentCity=localStorage.getItem('vinera_city');
@@ -1010,6 +1071,8 @@ let placingMarker=false;
 window.placeMarkerNearGeo=function(type){
     if(placingMarker)return;
     if(!myGeo){updateGeoBanner();return showToast('Поделитесь геолокацией, чтобы ставить метки',true);}
+    // Заявка на рассмотрении — метки ставить нельзя
+    if(hasPendingRequest)return showToast('Вы отправили заявку на метку — подождите, пока её подтвердят',true);
     if(!isApproved)return showToast('Заявка на доступ не одобрена',true);
     const left=rateLimitLeft();
     if(left>0){
@@ -1428,6 +1491,7 @@ async function renderProfile(){
         if(data.active_nick==='nick_gold')nameEl.classList.add('nick-neon-gold');
     }
     if(currentRole==='admin'||currentRole==='moderator')$('admin-toggle-btn').style.display='flex';
+    updateRequestUi();
 }
 
 // --- МАГАЗИН ---
@@ -1885,10 +1949,21 @@ function bindEvents(){
     on('logout-btn',()=>{supabaseClient.auth.signOut();location.reload();});
     on('admin-toggle-btn',()=>switchTab('admin'));
 
-    on('profile-request-btn',()=>{$('req-username').value=currentUser||'';$('req-city').value=currentCity||'';$('request-modal').classList.add('active');});
+    on('profile-request-btn',()=>{
+        // Повторная заявка заблокирована — защита от спама
+        if(hasPendingRequest)return showToast('Вы отправили заявку на метку — подождите, пока её подтвердят',true);
+        if(isApproved)return showToast('У вас уже есть доступ к меткам',true);
+        $('req-username').value=currentUser||'';
+        $('req-city').value=currentCity||'';
+        $('request-modal').classList.add('active');
+    });
     on('req-cancel-btn',()=>$('request-modal').classList.remove('active'));
     on('req-submit-btn',async function(){
         if(!$('req-rules').checked)return showToast('Согласитесь с правилами',true);
+        if(hasPendingRequest){
+            $('request-modal').classList.remove('active');
+            return showToast('Вы отправили заявку на метку — подождите, пока её подтвердят',true);
+        }
         const cityInp=$('req-city').value.trim();
         if(!cityInp)return showToast('Укажите ваш город',true);
         // Обычная функция: this здесь — сама кнопка, всё работает
@@ -1900,7 +1975,11 @@ function bindEvents(){
         const finalCity=check.found?check.found+(check.region&&normCity(check.found)!==normCity(check.region)?`, ${check.region}`:''):cityInp;
         const{error}=await supabaseClient.from('vinera_requests').insert([{username:$('req-username').value.trim(),city:finalCity,status:'pending'}]);
         if(error)return showToast('Ошибка: '+error.message,true);
-        showToast(check.found?`Заявка отправлена! Город: ${check.found}`:'Заявка отправлена!');
+        // Заявка принята: блокируем повторные отправки и показываем плашку
+        hasPendingRequest=true;
+        try{localStorage.setItem('vinera_req_sent_'+currentUser,'1');}catch(e){}
+        updateRequestUi();
+        showToast('Заявка отправлена! Подождите, пока её подтвердят');
         $('request-modal').classList.remove('active');
     });
 
@@ -1940,7 +2019,7 @@ function bindEvents(){
                 refreshAlerts();
                 renderFeed();
             }else{
-                showToast('Такого города не существует',true);
+                showToast(CITY_NOT_FOUND,true);
             }
             $('search-modal-overlay').classList.remove('active');
         }catch(e){}
