@@ -80,17 +80,14 @@ button:disabled{animation:none}
 #tp-geo svg{width:17px;height:17px}
 #tp-geo.needed{border-color:var(--warn);color:var(--warn);animation:geoNeed 1.2s infinite alternate}
 @keyframes geoNeed{0%{box-shadow:0 0 4px rgba(245,158,11,.3)}100%{box-shadow:0 0 16px rgba(245,158,11,.8)}}
-
-/* ЧАСЫ МСК — левый нижний угол */
-#msk-clock{position:fixed;left:12px;bottom:calc(var(--nav) + 12px);z-index:1300;background:rgba(8,14,20,.85);backdrop-filter:blur(20px);border:1px solid var(--borderS);border-radius:18px;padding:8px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-#msk-clock svg{width:16px;height:16px;flex-shrink:0}
-#msk-time{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.5px;text-shadow:0 0 10px rgba(0,255,213,.5)}
-#msk-label{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px}
-
+/* ЧАСЫ МСК — в верхней панели рядом с Live */
+#msk-clock{display:flex;align-items:center;gap:6px;padding:7px 12px;flex-shrink:0}
+#msk-clock svg{width:15px;height:15px;flex-shrink:0}
+#msk-time{font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.5px;text-shadow:0 0 8px rgba(0,255,213,.5);white-space:nowrap}
+#msk-label{font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+@media (max-width:390px){#chip-live span:not(.live-dot){display:none}}
 .geo-banner{position:absolute;top:calc(64px + env(safe-area-inset-top));left:12px;right:12px;z-index:1150;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border-radius:20px;background:rgba(34,24,6,.92);border:1px solid var(--warn);color:#ffe9c2;font-size:12px;font-weight:700;backdrop-filter:blur(14px);animation:alertIn .4s cubic-bezier(.34,1.4,.64,1)}
 .geo-banner button{padding:8px 14px;border-radius:14px;background:var(--warn);color:#201400;font-weight:800;font-size:12px}
-
-/* До 3 уведомлений, компактно, сверху */
 #alerts-container{position:absolute;top:calc(104px + env(safe-area-inset-top));left:10px;right:10px;z-index:1200;display:flex;flex-direction:column;gap:6px;align-items:stretch;pointer-events:none}
 .alert-banner{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;font-size:11.5px;font-weight:700;animation:alertIn .4s cubic-bezier(.34,1.4,.64,1);backdrop-filter:blur(14px);pointer-events:auto}
 .alert-banner .a-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;animation:dotPulse 1.2s infinite}
@@ -230,8 +227,8 @@ button:disabled{animation:none}
 .am-meta{font-size:11px;color:var(--muted);margin-top:2px}
 .am-del{width:36px;height:36px;border-radius:12px;background:rgba(255,42,95,.1);border:1px solid rgba(255,42,95,.4);color:var(--danger);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .admin-danger-all{background:rgba(255,42,95,.12);color:#ffd3dc;border:1px solid rgba(255,42,95,.5);padding:13px;border-radius:14px;font-weight:800;font-size:13px;width:100%;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px}
-#search-modal-overlay,#request-modal,#buy-modal,#buy-anim-modal,#user-profile-modal,#changelog-modal,#gift-modal,#geo-modal,#alert-detail-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-#search-modal-overlay.active,#request-modal.active,#buy-modal.active,#buy-anim-modal.active,#user-profile-modal.active,#changelog-modal.active,#gift-modal.active,#geo-modal.active,#alert-detail-modal.active{display:flex}
+#search-modal-overlay,#request-modal,#buy-modal,#buy-anim-modal,#user-profile-modal,#changelog-modal,#gift-modal,#geo-modal,#alert-detail-modal,#region-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+#search-modal-overlay.active,#request-modal.active,#buy-modal.active,#buy-anim-modal.active,#user-profile-modal.active,#changelog-modal.active,#gift-modal.active,#geo-modal.active,#alert-detail-modal.active,#region-modal.active{display:flex}
 .search-modal{background:rgba(10,22,20,.6);backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:24px;padding:24px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px;animation:modalPop .35s cubic-bezier(.34,1.5,.64,1)}
 @keyframes modalPop{from{transform:scale(.75) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 .search-modal h3{margin:0;text-align:center;font-size:20px;font-family:'Unbounded',sans-serif;color:var(--accent)}
@@ -247,12 +244,10 @@ button:disabled{animation:none}
 .buy-check{width:84px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(16,185,129,.15);border:2px solid #10b981;animation:checkPop .4s cubic-bezier(.34,1.6,.64,1)}
 @keyframes checkPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .buy-status-text{font-weight:800;font-size:15px;color:var(--accent)}
-/* Окно геолокации */
 #geo-modal-info{display:flex;flex-direction:column;gap:10px;font-size:13px}
 .geo-row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,255,213,.05);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
 .geo-row span:first-child{color:var(--muted);font-size:12px}
 .geo-row b{color:var(--accent);font-size:13px;word-break:break-all}
-/* Окно подробностей угрозы */
 #ad-icon{width:64px;height:64px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid currentColor;box-shadow:0 0 24px currentColor;background:rgba(0,0,0,.5);animation:adPulse 1.2s infinite alternate}
 #ad-icon svg{width:34px;height:34px}
 @keyframes adPulse{0%{transform:scale(1)}100%{transform:scale(1.12)}}
@@ -260,6 +255,12 @@ button:disabled{animation:none}
 #ad-actions{display:flex;flex-direction:column;gap:8px}
 .ad-action{background:rgba(0,255,213,.06);border:1px solid var(--border);border-radius:14px;padding:11px 14px;font-size:12.5px;color:#d8fff8;display:flex;align-items:flex-start;gap:10px;text-align:left}
 .ad-action b{color:var(--accent);flex-shrink:0}
+/* Окно региона с угрозами */
+.region-modal-list{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.region-item{display:flex;align-items:center;gap:10px;background:rgba(0,255,213,.05);border:1px solid var(--border);border-radius:14px;padding:10px 12px;font-size:12.5px}
+.region-item b{color:var(--accent)}
+@keyframes regionPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.region-pulse{animation:regionPulse 2s infinite}
 #changelog-modal{z-index:99996;align-items:stretch;padding:0}
 .changelog-box{background:radial-gradient(circle at top,#0a2a26 0%,#020304 70%);width:100%;height:100%;overflow-y:auto;padding:calc(40px + env(safe-area-inset-top)) 26px 40px;position:relative}
 .changelog-close{position:fixed;top:calc(20px + env(safe-area-inset-top));right:20px;z-index:99999;width:44px;height:44px;border-radius:50%;background:rgba(255,42,95,.15);border:1px solid var(--danger);color:var(--danger);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(255,42,95,.35)}
@@ -336,6 +337,13 @@ button:disabled{animation:none}
                 </div>
                 <button id="chip-live"><span class="live-dot"></span>Live</button>
             </div>
+            <div class="tp-box" id="msk-clock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00ffd5" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <div style="display:flex;flex-direction:column;gap:0;">
+                    <span id="msk-time">--:--:--</span>
+                    <span id="msk-label">МСК</span>
+                </div>
+            </div>
             <button id="tp-geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
         </div>
         <div id="geo-banner" style="display:none;"></div>
@@ -358,12 +366,6 @@ button:disabled{animation:none}
             </div>
             <button class="sheet-close-btn" id="sheet-close-btn">Закрыть</button>
         </div>
-        <!-- Часы МСК в левом нижнем углу -->
-        <div id="msk-clock">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#00ffd5" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span id="msk-time">--:--:--</span>
-            <span id="msk-label">МСК</span>
-        </div>
     </div>
 </div>
 
@@ -371,13 +373,14 @@ button:disabled{animation:none}
     <button class="changelog-close" id="changelog-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <div class="changelog-box">
         <div class="changelog-title">Обновление Vinera Radar</div>
-        <div class="changelog-sub">ЗИМНИЙ СЕЗОН · ДЕКАБРЬ</div>
+        <div class="changelog-sub">КАРТА УГРОЗ · ДЕКАБРЬ</div>
         <div class="changelog-garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="chg-section">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Что добавлено</h3>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Карта угроз по областям</b><span>Области с БПЛА и ракетами желтеют, от 5+ угроз — краснеют. Тап по области — детали</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>До 3 уведомлений разом</b><span>Все угрозы города видны сверху, у каждой кнопка «Подробнее» с инструкцией</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2"/></svg></div><div><b>Голосовое оповещение</b><span>При метке «Сирена» звучит тревога и голос МЧС: «Просим пройти в укрытия»</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Часы МСК</b><span>Московское время всегда в углу карты</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Часы МСК</b><span>Московское время в верхней панели рядом с Live</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Твоя геолокация</b><span>Тап по своему кружку на карте — координаты и город в красивом окне</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg></div><div><b>Магазин и инвентарь</b><span>Роли и светящиеся ники, покупка с анимацией</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Задания</b><span>Лестница до 100 меток с наградами</span></div></div>
@@ -419,6 +422,15 @@ button:disabled{animation:none}
         <div id="ad-text"></div>
         <div id="ad-actions"></div>
         <button class="modal-close-full danger" id="ad-close-btn">Закрыть</button>
+    </div>
+</div>
+
+<div id="region-modal">
+    <div class="search-modal">
+        <h3 id="rg-title">Область</h3>
+        <div style="font-size:12px;color:var(--muted);text-align:center;" id="rg-status"></div>
+        <div class="region-modal-list" id="rg-list"></div>
+        <button class="modal-close-full" id="rg-close-btn">Закрыть</button>
     </div>
 </div>
 
@@ -601,9 +613,11 @@ const SUPABASE_KEY='sb_publishable_H5gZUb84H06cxMb1OfH5Mg_eIWaikbz';
 const ADMIN_USERNAME='Vineraq';
 const TURNSTILE_SITEKEY='0x4AAAAAAFzf1X8HqQLWzdve';
 const CARTO_KEY='cb1_526d_2_dce42f9eb139bc1d6ce6aa0b';
+const GEOJSON_URL='https://raw.githubusercontent.com/Traveltechexpert/miraclion-bi-geo-assets/main/russia_regions_adm1.geojson';
 const LIVE_WINDOW_MS=15*60*1000;
 const RATE_LIMIT_MS=30*1000,RATE_LIMIT_MAX=2;
 const MIN_ZOOM_MARKERS=12;
+const RED_THRESHOLD=5;
 
 const COIN_SVG=`<svg class="coin-ico" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="35%" cy="30%"><stop offset="0%" stop-color="#f4f8ff"/><stop offset="55%" stop-color="#aab6c8"/><stop offset="100%" stop-color="#5d6a7e"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#cg)"/><circle cx="12" cy="12" r="10" fill="none" stroke="#e8eef8" stroke-width="1" opacity=".7"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#4a5568" stroke-width="1.2"/><path d="M12 7.5v9M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.5-2.5 1.9-2.5 1-2.5 2 1 1.9 2.5 1.9 2.5-.8 2.5-1.8" fill="none" stroke="#39424f" stroke-width="1.3" stroke-linecap="round"/><path d="M5 9A8 8 0 0 1 12 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>`;
 const DRONE_SVG=(c)=>`<svg viewBox="0 0 44 44" fill="none"><g style="transform-origin:9px 9px" class="rotor"><line x1="2" y1="9" x2="16" y2="9" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:35px 9px" class="rotor"><line x1="28" y1="9" x2="42" y2="9" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:9px 35px" class="rotor"><line x1="2" y1="35" x2="16" y2="35" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:35px 35px" class="rotor"><line x1="28" y1="35" x2="42" y2="35" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><path d="M13 13l5 5M31 13l-5 5M13 31l5-5M31 31l-5-5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><rect x="17" y="17" width="10" height="10" rx="3" fill="rgba(0,0,0,.7)" stroke="${c}" stroke-width="2"/><circle cx="22" cy="22" r="2.2" fill="${c}"/></svg>`;
@@ -616,6 +630,7 @@ let isRegisterMode=false,turnstileWidgetId=null;
 let soundEnabled=false,audioCtx=null,pendingBuy=null;
 let myPlacedTimes=[],countdownTimer=null,invFilter='all';
 let lastSirenSound=0;
+let regionsGeo=null,regionsLayer=null,geoLoading=false;
 
 const TYPE_COLOR={'БПЛА':'#f59e0b','Ракета':'#ff2a5f','Взрыв':'#ff2a5f','Работа ПВО':'#f59e0b','Сирена':'#a855f7','Истребитель':'#3b82f6','Тихо':'#10b981'};
 const TYPE_SPEED={'БПЛА':'155 км/ч','Ракета':'420 км/ч'};
@@ -651,7 +666,6 @@ const REAL_ROLE_NAMES={admin:'Админ',moderator:'Модератор',user:'�
 const COSMETIC_NAMES={operator:'Оператор',legend:'Легенда',sponsor:'Спонсор'};
 const BADGE_CLASS={operator:'badge-operator',legend:'badge-legend',sponsor:'badge-sponsor'};
 
-// Подробности для каждой угрозы: что происходит и что делать
 const ALERT_DETAIL={
  critical:{color:'#ff2a5f',icon:'Взрыв',title:'Критическая опасность',
   text:'В вашем городе зафиксировано несколько БПЛА и взрывов. Обстановка крайне опасная.',
@@ -797,7 +811,7 @@ window.requestGeo=function(){
     },()=>{updateGeoBanner();showToast('Не удалось получить гео',true);});
 };
 
-// Окно «Твоя геолокация» — по тапу на свой кружок и по кнопке гео
+// Окно «Твоя геолокация»
 window.openGeoModal=function(){
     const info=$('geo-modal-info');
     if(!myGeo){
@@ -807,7 +821,7 @@ window.openGeoModal=function(){
             <div class="geo-row"><span>Широта</span><b>${myGeo.lat.toFixed(5)}</b></div>
             <div class="geo-row"><span>Долгота</span><b>${myGeo.lon.toFixed(5)}</b></div>
             <div class="geo-row"><span>Город</span><b>${esc(currentCity||'не определён')}</b></div>
-            <div class="geo-row"><span>Метки рядом с этим местом</span><b>${esc(currentUser||'—')}</b></div>`;
+            <div class="geo-row"><span>Аккаунт</span><b>${esc(currentUser||'—')}</b></div>`;
     }
     $('geo-modal').classList.add('active');
 };
@@ -819,12 +833,12 @@ function initMap(){
     L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`,{maxZoom:19}).addTo(map);
     layerGroup=L.layerGroup().addTo(map);
     map.on('zoomend',drawMarkers);
+    loadRegionsGeo();
 }
 function showUserLocation(lat,lon){
     if(!map)return;
     if(userLocationLayer)map.removeLayer(userLocationLayer);
     userLocationLayer=L.layerGroup().addTo(map);
-    // Свой кружок теперь кликабельный: тап — окно «Твоя геолокация»
     L.circleMarker([lat,lon],{radius:8,fillColor:'#00ffd5',color:'#fff',weight:2,opacity:1,fillOpacity:1})
         .on('click',()=>window.openGeoModal())
         .addTo(userLocationLayer);
@@ -837,7 +851,7 @@ function rateLimitLeft(){
     return 0;
 }
 
-// ФИКС ДВОЙНОЙ МЕТКИ: локальный флаг, realtime и ответ вставки не дублируют
+// Защита от двойной метки
 let placingMarker=false;
 window.placeMarkerNearGeo=function(type){
     if(placingMarker)return;
@@ -904,7 +918,7 @@ function drawMarkers(){
     updateStatusPill();
 }
 
-// ФИКС ПОТЕРИ МЕТОК ПОСЛЕ ПЕРЕЗАГРУЗКИ: грузим все свежие метки без строкового фильтра по городу
+// ФИКС: грузим все свежие метки без строкового фильтра по городу — после перезагрузки ничего не теряется
 async function loadMarkers(){
     if(!supabaseClient)return;
     const cutoff=new Date(Date.now()-LIVE_WINDOW_MS).toISOString();
@@ -944,7 +958,6 @@ function refreshAlerts(){
     const cnt=t=>live.filter(m=>m.type===t).length;
     const drones=cnt('БПЛА'),booms=cnt('Взрыв'),sirens=cnt('Сирена'),ad=cnt('Работа ПВО'),quiet=cnt('Тихо');
     const alerts=[];
-    // Каждое уведомление получает свой key — по нему открывается окно «Подробнее»
     if(drones>=5&&booms>=3)alerts.push({key:'critical',color:'#ff2a5f',cls:'city',text:'Критическая опасность. В укрытия!'});
     if(drones>=2&&booms>=1)alerts.push({key:'alarm_drones',color:'#ff2a5f',cls:'city',text:'Тревога по БПЛА в вашем городе'});
     if(booms>=2)alerts.push({key:'booms',color:'#ff2a5f',cls:'city',text:'Взрывы в вашем городе. В укрытия'});
@@ -957,9 +970,10 @@ function refreshAlerts(){
     if(live.length===0||quiet>=5)alerts.length=0;
     currentAlerts=alerts;
     renderAlerts();
+    updateRegionOverlay();
 }
 
-// До 3 уведомлений разом, компактно, у каждого — «Подробнее»
+// До 3 уведомлений разом, у каждого — «Подробнее»
 function renderAlerts(){
     const cont=$('alerts-container');
     if(!cont)return;
@@ -980,7 +994,7 @@ function renderAlerts(){
     });
 }
 
-// Окно «Подробнее»: что происходит и что делать
+// Окно «Подробнее»
 window.openAlertDetail=function(i){
     const a=currentAlerts[i];if(!a)return;
     const d=ALERT_DETAIL[a.key];
@@ -996,10 +1010,10 @@ window.openAlertDetail=function(i){
 };
 $('ad-close-btn').onclick=()=>$('alert-detail-modal').classList.remove('active');
 
-// Голосовое оповещение МЧС: сирена 6 секунд, затем голос «просим пройти в укрытия»
+// Голосовое оповещение МЧС
 window.playMchsAlert=function(){
     const now=Date.now();
-    if(now-lastSirenSound<60000)return; // не спамим чаще раза в минуту
+    if(now-lastSirenSound<60000)return;
     lastSirenSound=now;
     try{
         if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
@@ -1030,7 +1044,6 @@ window.playMchsAlert=function(){
     },6100);
 };
 
-// Обычная сирена из профиля
 window.playSiren=function(){
     if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==='suspended')audioCtx.resume();
@@ -1087,6 +1100,105 @@ function subscribeRealtime(){
             }).subscribe();
     }catch(e){}
 }
+
+// --- ОБЛАСТИ: границы, закраска, окно ---
+const REGION_PROP_KEYS=['region','name','NAME_RU','name_ru','region_ru','subject','NAME_1','fullName','NAME','shapeName','shapeName_1','Название','регион','name:ru'];
+function regionNameOf(props){
+    if(!props)return null;
+    for(const k of REGION_PROP_KEYS){if(props[k])return String(props[k]);}
+    for(const k in props){const v=props[k];if(typeof v==='string'&&v.length>3&&/[а-яё]/i.test(v))return v;}
+    return null;
+}
+function pointInRing(lat,lon,ring){
+    let inside=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const yi=ring[i][1],xi=ring[i][0],yj=ring[j][1],xj=ring[j][0];
+        if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;
+    }
+    return inside;
+}
+function pointInPolys(lat,lon,geom){
+    if(!geom)return false;
+    const polys=geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
+    for(const poly of polys){
+        if(pointInRing(lat,lon,poly[0])){
+            let hole=false;
+            for(let h=1;h<poly.length;h++)if(pointInRing(lat,lon,poly[h])){hole=true;break;}
+            if(!hole)return true;
+        }
+    }
+    return false;
+}
+function findRegionOf(lat,lon){
+    if(!regionsGeo||!regionsGeo.features)return null;
+    for(const f of regionsGeo.features){
+        if(f.geometry&&pointInPolys(lat,lon,f.geometry))return f;
+    }
+    return null;
+}
+
+// Загрузка границ (лёгкий файл ~650 КБ, кэшируется браузером)
+async function loadRegionsGeo(){
+    if(regionsGeo||geoLoading||!GEOJSON_URL)return;
+    geoLoading=true;
+    try{
+        const r=await fetch(GEOJSON_URL);
+        regionsGeo=await r.json();
+        if(map&&regionsGeo&&regionsGeo.features){
+            regionsLayer=L.geoJSON(regionsGeo,{style:()=>({fillOpacity:0,color:'transparent',weight:0})}).addTo(map);
+            regionsLayer.bringToBack();
+            regionsLayer.eachLayer(l=>{l.on('click',()=>openRegionModal(l.feature));});
+            updateRegionOverlay();
+        }
+    }catch(e){}
+    geoLoading=false;
+}
+
+// Закраска: желтый при БПЛА/Ракете, красный от 5+ угроз (БПЛА/Ракета/Взрыв)
+function updateRegionOverlay(){
+    if(!regionsLayer)return;
+    const live=markersData.filter(withinLive);
+    const threats=live.filter(m=>['БПЛА','Ракета','Взрыв'].includes(m.type)&&m.lat&&m.lng);
+    regionsLayer.eachLayer(l=>{
+        const el=l.getElement();
+        if(el)el.classList.remove('region-pulse');
+        if(!threats.length){l.setStyle({fillOpacity:0,color:'transparent',weight:0});return;}
+        const inRegion=threats.filter(m=>pointInPolys(m.lat,m.lng,l.feature.geometry));
+        if(!inRegion.length){l.setStyle({fillOpacity:0,color:'transparent',weight:0});return;}
+        const red=inRegion.length>=RED_THRESHOLD;
+        l.setStyle({fillColor:red?'#ff2a5f':'#ffd700',fillOpacity:red?.4:.22,color:red?'#ff2a5f':'#ffd700',weight:1.5,opacity:.8});
+        if(el)el.classList.add('region-pulse');
+    });
+}
+
+// Окно области: города, км до тебя, время подлёта
+window.openRegionModal=function(feature){
+    const name=regionNameOf(feature.properties)||'Регион';
+    const live=markersData.filter(withinLive);
+    const list=[];
+    live.forEach(m=>{
+        if(!['БПЛА','Ракета','Взрыв'].includes(m.type))return;
+        if(m.lat&&m.lng&&pointInPolys(m.lat,m.lng,feature.geometry))list.push(m);
+    });
+    const red=list.length>=RED_THRESHOLD;
+    $('rg-title').textContent=name;
+    $('rg-title').style.color=red?'#ff2a5f':'#ffd700';
+    $('rg-status').textContent=list.length
+        ?(red?'УГРОЗА: критическая активность в области':'Есть угроза в области — меток: '+list.length)
+        :'Меток угрозы сейчас нет';
+    $('rg-status').style.color=red?'#ff8fa8':'#ffd700';
+    const box=$('rg-list');
+    if(!list.length)box.innerHTML='<div style="text-align:center;color:var(--muted);padding:10px;">Тишина</div>';
+    else box.innerHTML=list.map(m=>{
+        const km=distToMeKm(m);
+        const speed=parseInt((TYPE_SPEED[m.type]||'').match(/\d+/))||0;
+        let eta='—';
+        if(km!==null&&speed)eta=Math.floor(km/speed)+' ч '+Math.round((km/speed%1)*60)+' мин';
+        return `<div class="region-item"><b>${esc(m.type)}</b><span style="flex:1;">${esc(m.city||'—')}</span><span>${km!==null?km+' км':'—'} · ${eta}</span></div>`;
+    }).join('');
+    $('region-modal').classList.add('active');
+};
+$('rg-close-btn').onclick=()=>$('region-modal').classList.remove('active');
 
 // --- КАРТОЧКА ПОЛЬЗОВАТЕЛЯ ---
 window.openUserProfile=async function(username){
@@ -1444,7 +1556,6 @@ window.adminDeny=async(id)=>{
 window.adminDeleteAllMarkers=async function(){
     if(currentRole!=='admin')return showToast('Доступно только администратору',true);
     if(!confirm('Удалить ВСЕ метки с карты? Действие необратимо.'))return;
-    // Анимация: все карточки улетают с экрана
     document.querySelectorAll('.am-card').forEach(c=>c.classList.add('removing'));
     await new Promise(r=>setTimeout(r,400));
     const{error}=await supabaseClient.from('vinera_markers').delete().gte('created_at','1970-01-01T00:00:00Z');
@@ -1459,7 +1570,7 @@ window.adminWarn=async(id)=>{
     showToast(w>=3?'Забанен (3 выговора)':`Выговор (${w}/3)`);
     renderAdmin();
 };
-// Анимация удаления: карточка красиво улетает, потом удаляется из базы
+// Анимация удаления: карточка улетает, потом удаляется из базы
 window.adminDelMarker=async function(id){
     const card=$('am-card-'+id);
     if(card)card.classList.add('removing');
