@@ -1220,14 +1220,17 @@ function pDroneIcon(m,scale){
  const s=scale||1;
  return L.divIcon({className:'',html:`<div class="pdrone-wrap" style="transform:scale(${s})"><svg class="pdrone-svg" style="--rot:${deg}deg" viewBox="0 0 48 48">${PDRONE_BODY}</svg></div>`,iconSize:[34,34],iconAnchor:[17,17]});
 }
+// Ракета: отдельный масштаб — крупнее и шире самолётика
+const MISSILE_SIZE=1.45;   // общий размер ракеты (у БПЛА — 1)
+const MISSILE_WIDTH=1.3;   // растяжение по ширине корпуса
 function pMissileIcon(m,scale){
  let b=Number(m.bearing);
  if(!isFinite(b)){
   const op=originPoint(m);
   b=op?bearingBetween(op.lat,op.lng,m.lat,m.lng):(bearingBetween(m.lat,m.lng,55.75,37.62));
  }
- const s=scale||1;
- return L.divIcon({className:'',html:`<div class="pmissile-wrap" style="transform:scale(${s})"><span class="pmissile-trail"></span><svg class="pmissile-svg" style="transform:rotate(${Math.round(b)}deg)" viewBox="0 0 48 48">${PMISSILE_BODY}</svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
+ const s=(scale||1)*MISSILE_SIZE;
+ return L.divIcon({className:'',html:`<div class="pmissile-wrap" style="transform:scale(${s}) scaleX(${MISSILE_WIDTH})"><span class="pmissile-trail"></span><svg class="pmissile-svg" style="transform:rotate(${Math.round(b)}deg)" viewBox="0 0 48 48">${PMISSILE_BODY}</svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
 }
 
 // Пришёл ОТБОЙ: убираем ВСЕ метки угрозы по области, галочка остаётся
