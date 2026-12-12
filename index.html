@@ -693,10 +693,10 @@ const GEOJSON_URL='https://raw.githubusercontent.com/Traveltechexpert/miraclion-
 const LIVE_WINDOW_MS=15*60*1000;
 const FEED_WINDOW_MS=24*60*60*1000;
 const RATE_LIMIT_MS=30*1000,RATE_LIMIT_MAX=2;
-const MIN_ZOOM_MARKERS=13;
-const PARSER_MIN_ZOOM=11;
-const ALLCLEAR_MIN_ZOOM=5;
-const FLIGHT_MIN_ZOOM=11;
+const MIN_ZOOM_MARKERS=13;   // человеческие метки: ближе зума 13
+const PARSER_MIN_ZOOM=4;     // метки парсера: видны почти всегда, пропадают только при самом дальнем зуме
+const ALLCLEAR_MIN_ZOOM=4;   // галочка отбоя: с зума 4
+const FLIGHT_MIN_ZOOM=4;     // трассеры: вместе с метками парсера
 const GEO_MIN_ZOOM=11;
 const RED_THRESHOLD=5;
 const CITY_NOT_FOUND='Такого города или населённого пункта не существует';
@@ -873,6 +873,13 @@ function droneHeadingDeg(m){
  const t=flightTargetFor(m);
  if(t)return Math.round(bearingBetween(m.lat,m.lng,t[0],t[1]));
  return 0;
+}
+// Масштаб меток парсера по зуму: далекий зум — мелкие, близкий — обычные
+function parserScaleFor(z){
+ if(z>=11)return 1;
+ if(z>=8)return 0.72;
+ if(z>=6)return 0.55;
+ return 0.42;
 }
 
 function distMeters(lat1,lon1,lat2,lon2){const R=6371000,rad=Math.PI/180;const dLat=(lat2-lat1)*rad,dLon=(lon2-lon1)*rad;const a=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
@@ -1207,18 +1214,20 @@ function parserPopup(m){
 }
 
 function pCheckIcon(){return L.divIcon({className:'',html:`<div class="pcheck-wrap"><span class="pcheck-halo"></span><svg class="pcheck-svg" viewBox="0 0 48 48"><path class="pcheck-path" d="M13 25l8 9 15-19"/></svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});}
-// БПЛА с разворотом носом по курсу полёта
-function pDroneIcon(m){
+// БПЛА с разворотом носом по курсу полёта + масштаб по зуму
+function pDroneIcon(m,scale){
  const deg=droneHeadingDeg(m);
- return L.divIcon({className:'',html:`<div class="pdrone-wrap"><svg class="pdrone-svg" style="--rot:${deg}deg" viewBox="0 0 48 48">${PDRONE_BODY}</svg></div>`,iconSize:[34,34],iconAnchor:[17,17]});
+ const s=scale||1;
+ return L.divIcon({className:'',html:`<div class="pdrone-wrap" style="transform:scale(${s})"><svg class="pdrone-svg" style="--rot:${deg}deg" viewBox="0 0 48 48">${PDRONE_BODY}</svg></div>`,iconSize:[34,34],iconAnchor:[17,17]});
 }
-function pMissileIcon(m){
+function pMissileIcon(m,scale){
  let b=Number(m.bearing);
  if(!isFinite(b)){
   const op=originPoint(m);
   b=op?bearingBetween(op.lat,op.lng,m.lat,m.lng):(bearingBetween(m.lat,m.lng,55.75,37.62));
  }
- return L.divIcon({className:'',html:`<div class="pmissile-wrap"><span class="pmissile-trail"></span><svg class="pmissile-svg" style="transform:rotate(${Math.round(b)}deg)" viewBox="0 0 48 48">${PMISSILE_BODY}</svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
+ const s=scale||1;
+ return L.divIcon({className:'',html:`<div class="pmissile-wrap" style="transform:scale(${s})"><span class="pmissile-trail"></span><svg class="pmissile-svg" style="transform:rotate(${Math.round(b)}deg)" viewBox="0 0 48 48">${PMISSILE_BODY}</svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
 }
 
 // Пришёл ОТБОЙ: убираем ВСЕ метки угрозы по области, галочка остаётся
@@ -1271,7 +1280,7 @@ function allclearCovers(m){
  return false;
 }
 
-// Отрисовка меток с ярусами видимости: отбой с z4, парсер с z8, люди с z12
+// Отрисовка меток: парсер виден с зума 4 (масштаб уменьшается при отдалении), люди с 13
 function drawMarkers(){
  if(!markerLayer||!map)return;
  markerLayer.clearLayers();
@@ -1280,13 +1289,14 @@ function drawMarkers(){
   const parser=isParser(m.author);
   if(parser&&!PARSER_TYPES.includes(m.type))return;
   if(parser&&m.type==='Отбой'){if(z<ALLCLEAR_MIN_ZOOM)return;}
-  else if(parser){if(z<PARSER_MIN_ZOOM)return;}
-  else if(z<MIN_ZOOM_MARKERS)return;
+  else if(parser&&z<PARSER_MIN_ZOOM)return;
+  else if(!parser&&z<MIN_ZOOM_MARKERS)return;
   if(THREAT_TYPES.includes(m.type)&&allclearCovers(m))return;
+  const pscale=parserScaleFor(z);
   let icon;
   if(parser&&m.type==='Отбой')icon=pCheckIcon();
-  else if(parser&&m.type==='Ракета')icon=pMissileIcon(m);
-  else if(parser)icon=pDroneIcon(m);
+  else if(parser&&m.type==='Ракета')icon=pMissileIcon(m,pscale);
+  else if(parser)icon=pDroneIcon(m,pscale);
   else if(m.type==='БПЛА')icon=L.divIcon({className:'',html:`<div class="drone-marker">${DRONE_SVG('#00ffd5')}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
   else{const c=TYPE_COLOR[m.type]||'#10b981';icon=L.divIcon({className:'',html:`<div class="pulse-marker" style="width:26px;height:26px;color:${c};">${TYPE_SVG[m.type]||TYPE_SVG['Тихо']}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
   const noClick=parser&&m.type==='Отбой';
@@ -1297,10 +1307,13 @@ function drawMarkers(){
   }
  });
 }
+// Трассеры: видны вместе с метками парсера, на отдалении тоньше
 function drawFlightLines(){
  if(!flightLayer||!map)return;
  flightLayer.clearLayers();
- if(map.getZoom()<FLIGHT_MIN_ZOOM)return;
+ const z=map.getZoom();
+ if(z<FLIGHT_MIN_ZOOM)return;
+ const fw=z>=11?2:(z>=8?1.4:1);
  markersData.filter(withinLive).forEach(m=>{
   if(!isParser(m.author)||m.type==='Отбой')return;
   if(THREAT_TYPES.includes(m.type)&&allclearCovers(m))return;
@@ -1308,7 +1321,7 @@ function drawFlightLines(){
   if(!path)return;
   const t=flightTargetFor(m);
   const label=t?t[2]:'';
-  L.polyline(path,{color:'#ff2a5f',weight:2,dashArray:'6 8',opacity:.8,interactive:false}).addTo(flightLayer);
+  L.polyline(path,{color:'#ff2a5f',weight:fw,dashArray:'6 8',opacity:.8,interactive:false}).addTo(flightLayer);
   const lastPt=path[path.length-1];
   L.marker(lastPt,{icon:L.divIcon({className:'',html:'<div class="flight-target"><i></i></div>',iconSize:[12,12],iconAnchor:[6,6]}),interactive:false}).addTo(flightLayer);
   if(label)L.marker(lastPt,{icon:L.divIcon({className:'',html:`<div class="flight-label">${esc(label)}</div>`,iconSize:[90,16],iconAnchor:[45,-10]}),interactive:false}).addTo(flightLayer);
