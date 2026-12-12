@@ -19,7 +19,6 @@ button,.menu-item,.marker-btn,.nav-btn{transition:transform .25s,background .35s
 button:active{transform:scale(.88)}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
-/* Лютые анимации нажатия: рябь + вспышка на всех кнопках */
 button{animation:btnBreath 2.8s ease-in-out infinite;overflow:hidden}
 button:not(:disabled):active{animation:btnHit .35s cubic-bezier(.34,1.56,.64,1)}
 #tp-radar{overflow:visible!important}
@@ -66,11 +65,9 @@ button:disabled{animation:none}
 #map{width:100%;height:100%;background:#020304}
 .leaflet-tile-container img{filter:brightness(1.1) contrast(1.1)!important}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
-/* ===== ВЕРХНЯЯ КАПСУЛА: по центру ===== */
 #top-panel{position:absolute;top:calc(12px + env(safe-area-inset-top));left:10px;right:10px;z-index:1100;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .tp-bar{display:flex;align-items:center;gap:8px;padding:5px 7px;background:linear-gradient(120deg,rgba(6,14,16,.92),rgba(10,26,26,.88));backdrop-filter:blur(20px);border:1px solid rgba(0,255,213,.28);border-radius:30px;box-shadow:0 6px 28px rgba(0,0,0,.55),inset 0 0 18px rgba(0,255,213,.05);pointer-events:auto;max-width:100%;overflow:hidden;animation:barIn .5s cubic-bezier(.34,1.4,.64,1)}
 @keyframes barIn{from{transform:translateY(-18px);opacity:0}to{transform:translateY(0);opacity:1}}
-/* Иконка радара с твоим фоном fon.jpg и расходящимися кольцами */
 #tp-radar{width:37px;height:37px;border-radius:50%;background:rgba(0,255,213,.08) url('fon.jpg') center/cover;border:1.5px solid rgba(0,255,213,.55);flex-shrink:0;position:relative;box-shadow:0 0 14px rgba(0,255,213,.35);padding:0}
 #tp-radar::before,#tp-radar::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(0,255,213,.55);animation:radarRings 2.6s linear infinite;pointer-events:none}
 #tp-radar::after{animation-delay:1.3s}
@@ -82,22 +79,18 @@ button:disabled{animation:none}
 #status-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:dotPulse 1.6s infinite;flex-shrink:0}
 @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
 .tp-sep{width:1px;height:26px;background:linear-gradient(180deg,transparent,rgba(0,255,213,.4),transparent);flex-shrink:0}
-/* Живая пилюля Live: слово Live всегда видно */
 #chip-live{display:flex;align-items:center;gap:6px;padding:7px 11px;background:rgba(255,42,95,.14);border:1px solid rgba(255,42,95,.4);border-radius:18px;color:#ff8fa8;font-weight:800;font-size:11px;flex-shrink:0;animation:liveBlink 2.2s infinite alternate}
 @keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.8}}
 .live-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#ff2a5f;box-shadow:0 0 6px #ff2a5f;flex-shrink:0}
 .live-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid #ff2a5f;animation:liveRing 1.4s infinite linear}
 @keyframes liveRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-/* Компактные часы */
 #msk-clock{display:flex;align-items:center;gap:5px;flex-shrink:0}
 #msk-clock svg{width:14px;height:14px;flex-shrink:0}
 #msk-time{font-size:12px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.4px;text-shadow:0 0 8px rgba(0,255,213,.5);white-space:nowrap}
-/* Круглая кнопка геолокации: тап — перелёт к своему гео */
 #tp-geo{width:34px;height:34px;border-radius:50%;background:rgba(0,255,213,.1);border:1px solid rgba(0,255,213,.45);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(0,255,213,.25);padding:0}
 #tp-geo svg{width:17px;height:17px}
 #tp-geo.needed{border-color:var(--warn);color:var(--warn);animation:geoNeed 1.2s infinite}
 @keyframes geoNeed{0%,100%{box-shadow:0 0 6px rgba(245,158,11,.3)}50%{box-shadow:0 0 20px rgba(245,158,11,.75)}}
-/* На узких экранах: Live не прячем, экономим место на иконке часов и отступах */
 @media (max-width:390px){
   #msk-clock svg{display:none}
   .tp-bar{gap:6px}
@@ -106,7 +99,6 @@ button:disabled{animation:none}
   #msk-time{font-size:11px}
   #tp-city-name{font-size:8px;letter-spacing:.8px}
 }
-/* Твой маркер на карте: пульсирующее гео, тап — меню */
 .user-geo-wrap{position:relative;width:30px;height:30px;cursor:pointer}
 .user-geo-dot{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#aefee9,#00ffd5 45%,#008b8b);border:2px solid #fff;box-shadow:0 0 14px #00ffd5}
 .user-geo-wrap::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(0,255,213,.55);animation:geoRing 2.2s infinite}
@@ -130,6 +122,30 @@ button:disabled{animation:none}
 @keyframes droneHover{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 .rotor{animation:rotSpin .45s linear infinite}
 @keyframes rotSpin{to{transform:rotate(360deg)}}
+
+/* ===== МЕТКИ ПАРСЕРА ===== */
+/* Отбой: самонарисованная светящаяся галочка, не нажимается */
+.pcheck-wrap{position:relative;width:48px;height:48px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pcheck-halo{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(0,255,213,.25);animation:pcHalo 2.8s ease-out infinite}
+@keyframes pcHalo{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.pcheck-svg{width:48px;height:48px;filter:drop-shadow(0 0 8px rgba(0,255,213,.9))}
+.pcheck-path{fill:none;stroke:#00ffd5;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:pcDraw 1.1s ease-out forwards,pcGlow 2.4s ease-in-out infinite 1.1s}
+@keyframes pcDraw{to{stroke-dashoffset:0}}
+@keyframes pcGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(0,255,213,.55))}50%{filter:drop-shadow(0 0 14px rgba(0,255,213,1))}}
+/* Реалистичный БПЛА от парсера */
+.pdrone-wrap{width:48px;height:48px;filter:drop-shadow(0 0 6px rgba(190,205,220,.45))}
+.pdrone-svg{width:48px;height:48px;animation:pdHover 2.8s ease-in-out infinite}
+@keyframes pdHover{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+.pdrone-rotor{animation:rotSpin .5s linear infinite;transform-origin:12px 13px}
+.pdrone-rotor.r2{transform-origin:34px 13px}
+.pdrone-rotor.r3{transform-origin:12px 33px}
+.pdrone-rotor.r4{transform-origin:34px 33px}
+/* Реалистичная крылатая ракета от парсера */
+.pmissile-wrap{position:relative;width:48px;height:48px;filter:drop-shadow(0 0 4px rgba(255,255,255,.3))}
+.pmissile-svg{width:48px;height:48px}
+.pmissile-trail{position:absolute;top:50%;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.22);animation:pmTrail 3s ease-out infinite;pointer-events:none}
+@keyframes pmTrail{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+
 .leaflet-popup-content-wrapper{background:rgba(8,16,16,.95);color:#fff;border:1px solid var(--accent);border-radius:16px;box-shadow:0 0 24px rgba(0,255,213,.25)}
 .leaflet-popup-tip{background:rgba(8,16,16,.95);border:1px solid var(--accent)}
 .pop-title{font-weight:800;font-size:14px;margin-bottom:4px}
@@ -147,7 +163,6 @@ button:disabled{animation:none}
 .feed-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .feed-header h2{font-family:'Unbounded',sans-serif;font-size:24px;color:var(--accent);margin:0}
 .feed-filter-badge{padding:8px 14px;border-radius:14px;background:rgba(0,255,213,.1);border:1px solid var(--border);color:var(--accent);font-size:12px;font-weight:800;cursor:pointer}
-/* Единое меню событий: город + время 1ч/6ч/24ч в одном блоке */
 .feed-panel{background:rgba(8,14,20,.5);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;animation:panelIn .45s cubic-bezier(.34,1.3,.64,1)}
 @keyframes panelIn{from{transform:translateY(-16px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .feed-city-row{display:flex;gap:8px;animation:rowSwap .35s cubic-bezier(.34,1.3,.64,1)}
@@ -155,7 +170,6 @@ button:disabled{animation:none}
 .feed-city-row input{flex:1;min-width:0;padding:11px 16px;border-radius:13px;border:1px solid rgba(0,255,213,.18);background:rgba(0,0,0,.5);color:var(--text);outline:none;font-size:14px}
 .feed-city-row input:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,255,213,.15)}
 .feed-city-btn{padding:11px 18px;border-radius:13px;background:linear-gradient(135deg,#00ffd5,#008b8b);color:#000;font-weight:800;font-size:14px;flex-shrink:0}
-/* Город выбран: строка ввода складывается в компактный чип */
 .feed-city-set{display:flex;align-items:center;gap:8px;animation:rowSwap .35s cubic-bezier(.34,1.3,.64,1)}
 .feed-city-chip{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:13px;background:rgba(0,255,213,.08);border:1px solid var(--border);color:var(--accent);font-weight:800;font-size:13px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
 .feed-city-chip svg{width:15px;height:15px;flex-shrink:0}
@@ -164,7 +178,6 @@ button:disabled{animation:none}
 .time-chip{flex:1;padding:9px 4px;border-radius:11px;background:transparent;border:none;color:var(--muted);font-weight:700;font-size:12.5px;transition:color .25s,background .35s,box-shadow .35s,transform .25s}
 .time-chip.active{background:linear-gradient(135deg,rgba(0,255,213,.22),rgba(0,200,168,.12));color:var(--accent);box-shadow:0 0 16px rgba(0,255,213,.3),inset 0 0 10px rgba(0,255,213,.1);font-weight:800}
 #feed-hint{font-size:12px;color:var(--muted);background:rgba(0,255,213,.05);border:1px solid var(--border);border-radius:14px;padding:12px 14px;text-align:center;display:none}
-/* Карточки событий: компактные, с светящимся кольцом */
 .feed-card{background:linear-gradient(120deg,rgba(10,26,24,.55),rgba(2,8,8,.6));border:1px solid rgba(0,255,213,.16);border-radius:20px;padding:13px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;backdrop-filter:blur(8px);animation:cardIn .45s cubic-bezier(.34,1.3,.64,1) both}
 @keyframes cardIn{from{transform:translateX(-28px) scale(.96);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
 .feed-dot{width:30px;height:30px;border-radius:50%;border:2.5px solid currentColor;box-shadow:0 0 12px currentColor,inset 0 0 8px rgba(0,0,0,.55);flex-shrink:0;position:relative}
@@ -181,7 +194,6 @@ button:disabled{animation:none}
 .marker-btn svg{width:20px!important;height:20px!important}
 .marker-btn.selected{background:rgba(0,255,213,.15);border-color:var(--accent);color:#fff}
 .sheet-close-btn{margin-top:14px;width:100%;padding:13px;border-radius:16px;background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:800;font-size:14px}
-/* Профиль с фоном fon.jpg */
 .profile-card{position:relative;background:linear-gradient(rgba(6,14,14,.72),rgba(2,6,8,.9)),url('fon.jpg') center/cover;backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:40px 20px 20px;text-align:center;margin-bottom:24px;display:flex;flex-direction:column;align-items:center}
 .profile-card::after{content:'❄';position:absolute;top:12px;right:16px;color:rgba(216,255,248,.4);font-size:15px}
 .profile-card::before{content:'❅';position:absolute;top:16px;left:18px;color:rgba(216,255,248,.3);font-size:11px}
@@ -196,7 +208,6 @@ button:disabled{animation:none}
 .menu-item:active{transform:scale(.96);border-color:var(--accent)}
 .menu-item.danger{background:rgba(255,42,95,.05);border-color:rgba(255,42,95,.2);color:var(--danger)}
 .menu-item svg{flex-shrink:0;width:20px;height:20px}
-/* Плашка «заявка на рассмотрении» вместо кнопки заявки */
 .req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;color:#ffe9c2;font-weight:600;font-size:13px}
 .req-pending-note svg{flex-shrink:0;width:20px;height:20px}
 .badge-admin{background:rgba(0,255,213,.12)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 14px rgba(0,255,213,.35)}
@@ -212,7 +223,6 @@ button:disabled{animation:none}
 .shop-section-title{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;color:var(--accent);margin:10px 0 16px}
 .shop-section-title svg{width:20px;height:20px}
 .shop-section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-/* ===== МАГАЗИН: компактный, ничего не растягивается и не обрезается ===== */
 .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
 .shop-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(14,30,28,.9),rgba(2,6,6,.95));border:1px solid rgba(0,255,213,.3);border-radius:24px;padding:18px 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.4);min-width:0}
 .shop-card.gold{border-color:rgba(255,215,0,.45);box-shadow:0 4px 20px rgba(255,215,0,.12)}
@@ -226,7 +236,6 @@ button:disabled{animation:none}
 .shop-buy-btn.blue{background:linear-gradient(135deg,#60a5fa,#2563eb);color:#fff}
 .shop-buy-btn.violet{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff}
 .shop-buy-btn.red{background:linear-gradient(135deg,#ff5a7f,#c81e4e);color:#fff}
-/* Роли: горизонтальная строка, название сжимается с многоточием, кнопка целая */
 .shop-list-item{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(10,22,20,.9),rgba(0,0,0,.85));border-radius:20px;padding:14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:64px}
 .shop-list-item.blue{border:1px solid rgba(59,130,246,.4)}
 .shop-list-item.violet{border:1px solid rgba(168,85,247,.4)}
@@ -316,7 +325,6 @@ button:disabled{animation:none}
 #ad-actions{display:flex;flex-direction:column;gap:8px}
 .ad-action{background:rgba(0,255,213,.06);border:1px solid var(--border);border-radius:14px;padding:11px 14px;font-size:12.5px;color:#d8fff8;display:flex;align-items:flex-start;gap:10px;text-align:left}
 .ad-action b{color:var(--accent);flex-shrink:0}
-/* Окно региона с угрозами */
 .region-modal-list{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .region-item{display:flex;align-items:center;gap:10px;background:rgba(0,255,213,.05);border:1px solid var(--border);border-radius:14px;padding:10px 12px;font-size:12.5px}
 .region-item b{color:var(--accent)}
@@ -387,7 +395,6 @@ button:disabled{animation:none}
 <div id="app" style="display:none;">
     <div id="map-container">
         <div id="map"></div>
-        <!-- Капсула по центру: радар (fon.jpg) | город + статус | Live | время | гео -->
         <div id="top-panel">
             <div class="tp-bar">
                 <button id="tp-radar" title="Vinera Radar"></button>
@@ -435,7 +442,7 @@ button:disabled{animation:none}
         <div class="changelog-garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="chg-section">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Что добавлено</h3>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Карта угроз по областям</b><span>Области с БПЛА и ракетами желтеют, от 5+ угроз — краснеют. Тап по области — детали</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Карта угроз по областям</b><span>Области с БПЛА и ракетами желтеют, от 5+ угроз — краснеют. Тап по области — детали со стороной (юг/север)</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>До 3 уведомлений разом</b><span>Все угрозы города видны сверху, у каждой кнопка «Подробнее» с инструкцией</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2"/></svg></div><div><b>Голосовое оповещение</b><span>При метке «Сирена» звучит тревога и голос МЧС: «Просим пройти в укрытия»</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Часы МСК</b><span>Московское время в верхней капсуле рядом с Live</span></div></div>
@@ -445,12 +452,14 @@ button:disabled{animation:none}
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><b>События по городу</b><span>Введите свой город — события показываются только по нему, за 1ч / 6ч / 24ч. Город складывается в чип</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="9" r="3"/><path d="M12 2v3M12 13v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M2 12h3M19 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div><div><b>Проверка города</b><span>Города, сёла и посёлки проверяются везде. Несуществующий — «Такого города или населённого пункта не существует»</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3v18M5 8c4-2 10-2 14 0M5 16c4 2 10 2 14 0"/></svg></div><div><b>Лютые анимации</b><span>Рябь и вспышка при нажатии на все кнопки приложения</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg></div><div><b>Отбой воздушной опасности</b><span>Светящаяся галочка по области. Висит, пока по этой области не объявят новую опасность</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 2c2 3 3 6 3 9v6l-3 3-3-3v-6c0-3 1-6 3-9z"/></svg></div><div><b>Детали от парсера</b><span>Тап по метке БПЛА/ракеты: скорость, откуда и куда летит, направление. На обычных метках этого нет</span></div></div>
         </div>
         <div class="chg-section">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Что улучшено</h3>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div><b>Защита от спам-заявок</b><span>Одна заявка на метку: после отправки кнопка пропадает, повторно не отправится. Одобрили — плашка ушла, отклонили — можно подать снова</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div><b>Защита от читеров</b><span>Баланс, роли и ники меняются только через сервер</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/></svg></div><div><b>События живут 24 часа</b><span>С карты метка уходит через 15 минут, а в событиях остаётся сутки</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/></svg></div><div><b>События живут 24 часа</b><span>С карты метка уходит через 15 минут, а в событиях остаётся сутки. Отбой живёт до новой опасности</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div><div><b>Чистое удаление</b><span>Если админ удалил метку — она исчезает и с карты, и из событий</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg></div><div><b>Уведомления только по тебе</b><span>Тревоги и статус города срабатывают только по меткам вашего города</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 3v18M5 8c4-2 10-2 14 0M5 16c4 2 10 2 14 0"/></svg></div><div><b>Новогоднее оформление</b><span>Гирлянды и снег по всему приложению</span></div></div>
@@ -501,7 +510,6 @@ button:disabled{animation:none}
 <div id="feed-screen" class="winter-bg">
     <div class="feed-header"><h2>События</h2><div class="feed-filter-badge" onclick="switchTab('map')">На карту</div></div>
     <div class="feed-panel">
-        <!-- Строка ввода города: после OK складывается в чип -->
         <div class="feed-city-row" id="feed-city-row">
             <input type="text" id="feed-city-input" placeholder="Введите свой город">
             <button class="feed-city-btn" id="feed-city-btn">OK</button>
@@ -535,8 +543,6 @@ button:disabled{animation:none}
         </div>
     </div>
     <div class="profile-menu">
-        <!-- Кнопка заявки: после отправки пропадает, вместо неё плашка «на рассмотрении».
-             Одобрили — исчезают обе. Отклонили — кнопка возвращается -->
         <div class="menu-item" id="profile-request-btn"><span>Оставить заявку на метку</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M12 5v14M5 12h14"/></svg></div>
         <div class="req-pending-note" id="profile-request-pending" style="display:none;"><span>Вы отправили заявку на метку — подождите, пока её подтвердят</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div class="menu-item" id="profile-sound-btn"><span>Включить звук</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
@@ -699,13 +705,39 @@ const GEOJSON_URL='https://raw.githubusercontent.com/Traveltechexpert/miraclion-
 const LIVE_WINDOW_MS=15*60*1000;
 const FEED_WINDOW_MS=24*60*60*1000;
 const RATE_LIMIT_MS=30*1000,RATE_LIMIT_MAX=2;
-const MIN_ZOOM_MARKERS=12;
+const MIN_ZOOM_MARKERS=12;      // обычные метки: видны при приближении, как раньше
+const PARSER_MIN_ZOOM=3;        // метки парсера: видны почти на любом отдалении
 const RED_THRESHOLD=5;
-// Единый текст для несуществующих населённых пунктов
 const CITY_NOT_FOUND='Такого города или населённого пункта не существует';
+
+// Каналы парсера: их посты превращаются в метки. Лимитов для них нет — метки ставит сервер
+const PARSER_AUTHORS=['nebo_rostova','radarb31','dozorneba','lpr1_treugolnik','radar_mordoviya','radarrussiia','radar_tambov'];
+const isParser=a=>!!a&&PARSER_AUTHORS.includes(a);
 
 const COIN_SVG=`<svg class="coin-ico" viewBox="0 0 24 24"><defs><radialGradient id="cg" cx="35%" cy="30%"><stop offset="0%" stop-color="#f4f8ff"/><stop offset="55%" stop-color="#aab6c8"/><stop offset="100%" stop-color="#5d6a7e"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#cg)"/><circle cx="12" cy="12" r="10" fill="none" stroke="#e8eef8" stroke-width="1" opacity=".7"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#4a5568" stroke-width="1.2"/><path d="M12 7.5v9M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.5-2.5 1.9-2.5 1-2.5 2 1 1.9 2.5 1.9 2.5-.8 2.5-1.8" fill="none" stroke="#39424f" stroke-width="1.3" stroke-linecap="round"/><path d="M5 9A8 8 0 0 1 12 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>`;
 const DRONE_SVG=(c)=>`<svg viewBox="0 0 44 44" fill="none"><g style="transform-origin:9px 9px" class="rotor"><line x1="2" y1="9" x2="16" y2="9" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:35px 9px" class="rotor"><line x1="28" y1="9" x2="42" y2="9" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:9px 35px" class="rotor"><line x1="2" y1="35" x2="16" y2="35" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><g style="transform-origin:35px 35px" class="rotor"><line x1="28" y1="35" x2="42" y2="35" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></g><path d="M13 13l5 5M31 13l-5 5M13 31l5-5M31 31l-5-5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><rect x="17" y="17" width="10" height="10" rx="3" fill="rgba(0,0,0,.7)" stroke="${c}" stroke-width="2"/><circle cx="22" cy="22" r="2.2" fill="${c}"/></svg>`;
+
+// Реалистичный БПЛА от парсера: тёмно-серый корпус, рама, светящаяся камера
+const PDRONE_SVG=`<svg viewBox="0 0 48 48" fill="none">
+<g stroke="#aeb8c2" stroke-width="1.6" opacity=".95"><line x1="13" y1="13" x2="35" y2="35"/><line x1="35" y1="13" x2="13" y2="35"/></g>
+<g class="rotor" style="transform-origin:13px 13px"><ellipse cx="13" cy="13" rx="8" ry="2.4" fill="none" stroke="#cfd7df" stroke-width="1.4" transform="rotate(45 13 13)"/></g>
+<g class="rotor" style="transform-origin:35px 13px"><ellipse cx="35" cy="13" rx="8" ry="2.4" fill="none" stroke="#cfd7df" stroke-width="1.4" transform="rotate(-45 35 13)"/></g>
+<g class="rotor" style="transform-origin:13px 35px"><ellipse cx="13" cy="35" rx="8" ry="2.4" fill="none" stroke="#cfd7df" stroke-width="1.4" transform="rotate(-45 13 35)"/></g>
+<g class="rotor" style="transform-origin:35px 35px"><ellipse cx="35" cy="35" rx="8" ry="2.4" fill="none" stroke="#cfd7df" stroke-width="1.4" transform="rotate(45 35 35)"/></g>
+<rect x="19" y="19" width="10" height="10" rx="3.5" fill="#2b323a" stroke="#8f99a4" stroke-width="1.4"/>
+<circle cx="24" cy="25.5" r="1.9" fill="#6ee7ff" opacity=".9"/>
+<path d="M21 20.5h6" stroke="#8f99a4" stroke-width="1" stroke-linecap="round"/></svg>`;
+
+// Реалистичная крылатая ракета от парсера: серый силуэт, носом по курсу полёта
+const PMISSILE_BODY=`<g stroke="#4a525b" stroke-width="0.7">
+<path d="M7 22.6 L37 22.6 Q44 23.4 45.5 24 Q44 24.6 37 25.4 L7 25.4 Q5.5 24 7 22.6 Z" fill="#a9b2bc"/>
+<path d="M37 22.6 Q44 23.4 45.5 24 Q44 24.6 37 25.4 Z" fill="#d3d9df"/>
+<path d="M7 22.6 L2.5 18.6 L9 21.9 Z" fill="#6d747c"/>
+<path d="M7 25.4 L2.5 29.4 L9 26.1 Z" fill="#6d747c"/>
+<path d="M20 22.6 L15 19.4 L21.5 22 Z" fill="#828b95"/>
+<path d="M20 25.4 L15 28.6 L21.5 26 Z" fill="#828b95"/>
+<path d="M11 22.4 h4 M11 25.6 h4" stroke="#5d646c" stroke-width="1"/>
+</g>`;
 
 let supabaseClient=null,map=null,layerGroup=null,userLocationLayer=null;
 let currentCity=null,myGeo=null,currentUserId=null;
@@ -716,14 +748,12 @@ let soundEnabled=false,audioCtx=null,pendingBuy=null;
 let myPlacedTimes=[],countdownTimer=null,invFilter='all';
 let lastSirenSound=0;
 let regionsGeo=null,regionsLayer=null,geoLoading=false;
-// Состояние заявки: pending — заявка отправлена и ждёт одобрения
 let hasPendingRequest=false;
-// Фильтр событий: город и окно времени (1/6/24 часа)
 let feedCity=localStorage.getItem('vinera_feed_city')||'';
 let feedHours=parseInt(localStorage.getItem('vinera_feed_hours'))||24;
 
-const TYPE_COLOR={'БПЛА':'#f59e0b','Ракета':'#ff2a5f','Взрыв':'#ff2a5f','Работа ПВО':'#f59e0b','Сирена':'#a855f7','Истребитель':'#3b82f6','Тихо':'#10b981'};
-const TYPE_SPEED={'БПЛА':'155 км/ч','Ракета':'420 км/ч'};
+const TYPE_COLOR={'БПЛА':'#f59e0b','Ракета':'#ff2a5f','Взрыв':'#ff2a5f','Работа ПВО':'#f59e0b','Сирена':'#a855f7','Истребитель':'#3b82f6','Тихо':'#10b981','Отбой':'#00ffd5'};
+const TYPE_SPEED={'БПЛА':'170 км/ч','Ракета':'420 км/ч'};
 const TYPE_SVG={
 'БПЛА':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.4"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>',
 'Ракета':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2c2 3 3 6 3 9v6l-3 3-3-3v-6c0-3 1-6 3-9z"/><path d="M9 14l-3 4M15 14l3 4M12 20v2"/></svg>',
@@ -731,6 +761,7 @@ const TYPE_SVG={
 'Сирена':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 14a8 8 0 0 1 16 0v4H4v-4z"/><path d="M12 2v2M3 8l2 2M21 8l-2 2M2 14h2M20 14h2M8 18v2M16 18v2"/></svg>',
 'Взрыв':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg>',
 'Тихо':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></svg>',
+'Отбой':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12.5l5 5 9-10"/></svg>',
 'Работа ПВО':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>'};
 
 const ITEMS={
@@ -790,13 +821,29 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const withinLive=m=>m.created_at&&(Date.now()-new Date(m.created_at).getTime())<LIVE_WINDOW_MS;
 const withinFeed=m=>m.created_at&&(Date.now()-new Date(m.created_at).getTime())<FEED_WINDOW_MS;
-// Нормализация города: сравнение без регистра и лишних пробелов
 const normCity=s=>String(s||'').trim().toLowerCase();
 const myCity=()=>feedCity||currentCity||'';
-const inMyCity=m=>{const c=myCity();return !!c&&normCity(m.city)===normCity(c);};
+// Совпадение города: точное, или область содержит город, или пост парсера по вашей области
+const inMyCity=m=>{const c=normCity(myCity());if(!c)return false;const mc=normCity(m.city);return !!mc&&(mc===c||mc.includes(c)||c.includes(mc));};
+const sameRegion=(a,b)=>{const x=normCity(a),y=normCity(b);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x));};
 const cosRole=()=>{try{return localStorage.getItem('vinera_cos_role_'+currentUser)||null;}catch(e){return null;}};
 const getLocalInventory=()=>{try{return JSON.parse(localStorage.getItem('vinera_inv_'+currentUser)||'[]');}catch(e){return[];}};
 const saveLocalInventory=inv=>{try{localStorage.setItem('vinera_inv_'+currentUser,JSON.stringify(inv));}catch(e){}};
+
+// Стороны света из направления
+const COMPASS=[['север',337,23],['северо-восток',23,68],['восток',68,113],['юго-восток',113,158],['юг',158,203],['юго-запад',203,248],['запад',248,293],['северо-запад',293,337]];
+function sideFromBearing(b){b=Number(b);if(!isFinite(b))return null;b=((b%360)+360)%360;for(const[n,a,z]of COMPASS){if(b>=a&&b<z)return n;}return null;}
+function sideFromText(t){
+ const s=String(t||'').toLowerCase();
+ if(!s)return null;
+ for(const w of ['юго-запад','юго-восток','северо-запад','северо-восток'])if(s.includes(w))return w;
+ for(const w of ['юг','север','запад','восток'])if(s.includes(w))return w;
+ return null;
+}
+// Крупные города: куда примерно летит цель
+const BIG_CITIES=[['Москва',55.75,37.62],['Санкт-Петербург',59.94,30.31],['Ростов-на-Дону',47.23,39.72],['Краснодар',45.04,38.98],['Воронеж',51.67,39.19],['Волгоград',48.71,44.51],['Ставрополь',45.04,41.97],['Сочи',43.60,39.73],['Тамбов',52.72,41.45],['Саратов',51.53,46.03],['Белгород',50.60,36.59],['Курск',51.73,36.19],['Брянск',53.25,34.37],['Саранск',54.18,45.18],['Таганрог',47.21,38.93],['Миллерово',48.92,40.40],['Волгодонск',47.51,42.15],['Новошахтинск',47.76,39.94]];
+function nearestBigCity(lat,lng){let best=null,bd=1e18;for(const[n,la,lo]of BIG_CITIES){const d=(la-lat)**2+((lo-lng)*0.6)**2;if(d<bd){bd=d;best=n;}}return best;}
+function bearingToCity(lat,lng,cityName){const c=BIG_CITIES.find(x=>x[0]===cityName);if(!c)return null;const dy=c[1]-lat,dx=(c[2]-lng)*Math.cos(lat*Math.PI/180);return(Math.atan2(dx,dy)*180/Math.PI+360)%360;}
 
 function distMeters(lat1,lon1,lat2,lon2){const R=6371000,rad=Math.PI/180;const dLat=(lat2-lat1)*rad,dLon=(lon2-lon1)*rad;const a=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
 function distToMeKm(m){if(!myGeo)return null;return Math.round(distMeters(myGeo.lat,myGeo.lon,m.lat,m.lng)/100)/10;}
@@ -831,7 +878,6 @@ document.addEventListener('pointerdown',e=>{
 },true);
 
 // --- ПРОВЕРКА СУЩЕСТВОВАНИЯ ГОРОДА ---
-// Спрашиваем Nominatim: ищем города, села, посёлки, деревни в России
 let cityCheckCache={};
 async function validateCityExists(rawCity){
     const q=String(rawCity||'').trim();
@@ -841,7 +887,6 @@ async function validateCityExists(rawCity){
     try{
         const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q+', Россия')}&limit=5&accept-language=ru&addressdetails=1`);
         const data=await r.json();
-        // Ищем именно населённые пункты: city, town, village, hamlet, municipality
         const place=(data||[]).find(d=>{
             const t=d?.address||{};
             return t.city||t.town||t.village||t.hamlet||t.municipality||d?.class==='place';
@@ -851,7 +896,6 @@ async function validateCityExists(rawCity){
             cityCheckCache[key]=res;
             return res;
         }
-        // Берём чистое название: если пользователь ввёл «ростов», показываем «Ростов»
         const a=place.address||{};
         const found=a.city||a.town||a.village||a.hamlet||a.municipality||a.suburb||a.county||null;
         const region=a.state||'';
@@ -859,7 +903,6 @@ async function validateCityExists(rawCity){
         cityCheckCache[key]=res;
         return res;
     }catch(e){
-        // Сервис недоступен — не блокируем пользователя, разрешаем ввод
         return{ok:true,found:null,region:''};
     }
 }
@@ -892,7 +935,6 @@ async function handleAuth(){
 }
 
 // --- ЗАЩИТА ОТ СПАМ-ЗАЯВОК + СТАТУСЫ ---
-// Смотрим последнюю заявку пользователя: pending — на рассмотрении, approved — приняли, denied/rejected — отклонили
 async function loadPendingRequest(){
     hasPendingRequest=false;
     if(!supabaseClient||!currentUserId){updateRequestUi();return;}
@@ -910,26 +952,20 @@ async function loadPendingRequest(){
             const last=rows&&rows.length?rows[0]:null;
             const st=last?String(last.status||'').toLowerCase():'';
             if(st==='pending')pending=true;
-            // Одобрена — плашку не показываем, доступ уже есть (isApproved из профиля)
-            // Отклонена или заявки нет — hasPendingRequest=false, кнопка вернётся
         }
     }catch(e){}
     if(!dbAnswered){
-        // База недоступна — используем локальный флаг как запасной
         try{if(localStorage.getItem('vinera_req_sent_'+currentUser))pending=true;}catch(e){}
     }else if(!pending){
-        // База отвечает и заявки в ожидании нет — локальный флаг больше не нужен
         try{localStorage.removeItem('vinera_req_sent_'+currentUser);}catch(e){}
     }
     hasPendingRequest=pending;
     updateRequestUi();
 }
-// В профиле три состояния: доступ есть — скрыть обе; заявка на рассмотрении — плашка; иначе — кнопка
 function updateRequestUi(){
     const btn=$('profile-request-btn'),note=$('profile-request-pending');
     if(!btn||!note)return;
     if(isApproved){
-        // Доступ уже выдан: ни кнопки, ни плашки
         btn.style.display='none';
         note.style.display='none';
     }else if(hasPendingRequest){
@@ -1013,7 +1049,7 @@ window.requestGeo=function(){
     },()=>{updateGeoBanner();showToast('Не удалось получить гео',true);});
 };
 
-// Окно «Твоя геолокация» (меню по тапу на кружок)
+// Окно «Твоя геолокация»
 window.openGeoModal=function(){
     const info=$('geo-modal-info');
     if(!myGeo){
@@ -1028,7 +1064,6 @@ window.openGeoModal=function(){
     $('geo-modal').classList.add('active');
 };
 $('geo-close-btn').onclick=()=>$('geo-modal').classList.remove('active');
-// Кнопка «Показать на карте» внутри меню гео
 $('geo-fly-btn').onclick=()=>{
     if(myGeo&&map)map.flyTo([myGeo.lat,myGeo.lon],15,{duration:1.2});
     $('geo-modal').classList.remove('active');
@@ -1042,7 +1077,6 @@ function initMap(){
     map.on('zoomend',drawMarkers);
     loadRegionsGeo();
 }
-// Твой пульсирующий маркер: тап — меню гео
 function showUserLocation(lat,lon){
     if(!map)return;
     if(userLocationLayer)map.removeLayer(userLocationLayer);
@@ -1052,7 +1086,6 @@ function showUserLocation(lat,lon){
     mk.on('click',()=>window.openGeoModal());
 }
 
-// Кнопка гео в капсуле: перелетаем к своей геолокации
 window.flyToMyGeo=function(){
     if(!myGeo){window.requestGeo();return;}
     if(map)map.flyTo([myGeo.lat,myGeo.lon],15,{duration:1.2});
@@ -1066,12 +1099,10 @@ function rateLimitLeft(){
     return 0;
 }
 
-// Защита от двойной метки
 let placingMarker=false;
 window.placeMarkerNearGeo=function(type){
     if(placingMarker)return;
     if(!myGeo){updateGeoBanner();return showToast('Поделитесь геолокацией, чтобы ставить метки',true);}
-    // Заявка на рассмотрении — метки ставить нельзя
     if(hasPendingRequest)return showToast('Вы отправили заявку на метку — подождите, пока её подтвердят',true);
     if(!isApproved)return showToast('Заявка на доступ не одобрена',true);
     const left=rateLimitLeft();
@@ -1104,6 +1135,7 @@ window.placeMarkerNearGeo=function(type){
     }).catch(()=>{placingMarker=false;});
 };
 
+// Попап обычной (человеческой) метки: без деталей полёта
 function buildPopup(m){
     const color=TYPE_COLOR[m.type]||'#10b981';
     const time=m.created_at?new Date(m.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'';
@@ -1120,34 +1152,101 @@ async function fillDistrict(m){
     try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${m.lat}&lon=${m.lng}&zoom=12&accept-language=ru`);const g=await r.json();el.textContent=g?.address?.suburb||g?.address?.city_district||g?.address?.city||currentCity||'неизвестен';}catch(e){el.textContent=currentCity||'неизвестен';}
 }
 
-// На карте — только живые метки (15 минут). Старые остаются в данных для событий.
+// Карточка деталей ТОЛЬКО для меток парсера
+function parserPopup(m){
+    const time=m.created_at?new Date(m.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'';
+    const km=distToMeKm(m);
+    if(m.type==='Отбой'){
+        return `<div class="pop-title" style="color:#00ffd5">Отбой воздушной опасности</div>
+        <div class="pop-row">Область: <b>${esc(m.city||'—')}</b></div>
+        <div class="pop-row">Время: <b>${time}</b></div>
+        <div class="pop-row">Источник: <b>${esc(m.author||'')}</b></div>
+        <div class="pop-row" style="color:#8b9eb0;">Галочка висит, пока по этой области снова не объявят опасность</div>`;
+    }
+    let dir=sideFromText(m.bearing)||sideFromBearing(m.bearing);
+    if(!dir){const bc=bearingToCity(m.lat,m.lng,nearestBigCity(m.lat,m.lng));dir=sideFromBearing(bc);}
+    let lines='';
+    if(m.origin)lines+=`<div class="pop-row">Откуда: <b>${esc(m.origin)}</b></div>`;
+    if(m.dest)lines+=`<div class="pop-row">Куда летит: <b>${esc(m.dest)}</b></div>`;
+    if(dir)lines+=`<div class="pop-row">Направление: <b>${esc(dir)}</b></div>`;
+    if(!m.origin&&!m.dest&&!dir)lines+=`<div class="pop-row">Примерно курс: <b>${esc(nearestBigCity(m.lat,m.lng)||'—')}</b></div>`;
+    return `<div class="pop-title" style="color:${TYPE_COLOR[m.type]||'#fff'}">${esc(m.type)} <span style="color:#8b9eb0;font-weight:600;">· от радара</span></div>
+        <div class="pop-row">Область/город: <b>${esc(m.city||'—')}</b></div>
+        <div class="pop-row">Скорость: <b>${TYPE_SPEED[m.type]||'—'}</b></div>
+        ${lines}
+        ${km!==null?`<div class="pop-row">До вас: <b>${km} км</b></div>`:''}
+        <div class="pop-row">Источник: <b>${esc(m.author||'')}</b> · ${time}</div>`;
+}
+
+// Иконки парсера
+function pCheckIcon(){
+    return L.divIcon({className:'',html:`<div class="pcheck-wrap"><span class="pcheck-halo"></span><svg class="pcheck-svg" viewBox="0 0 48 48"><path class="pcheck-path" d="M13 25l8 9 15-19"/></svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
+}
+function pDroneIcon(){
+    return L.divIcon({className:'',html:`<div class="pdrone-wrap">${PDRONE_SVG}</div>`,iconSize:[48,48],iconAnchor:[24,24]});
+}
+function pMissileIcon(m){
+    let b=Number(m.bearing);
+    if(!isFinite(b))b=bearingToCity(m.lat,m.lng,nearestBigCity(m.lat,m.lng))||0;
+    return L.divIcon({className:'',html:`<div class="pmissile-wrap"><span class="pmissile-trail"></span><svg class="pmissile-svg" style="transform:rotate(${Math.round(b)}deg)" viewBox="0 0 48 48">${PMISSILE_BODY}</svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
+}
+
+// Галочка «Отбой» удаляется, когда по той же области объявляют новую опасность
+async function clearAllclearForRegion(cityText){
+    if(!cityText)return;
+    try{
+        const{data:acs}=await supabaseClient.from('vinera_markers').select('id,city').eq('type','Отбой').limit(50);
+        for(const a of (acs||[])){
+            if(sameRegion(a.city,cityText)){
+                await supabaseClient.from('vinera_markers').delete().eq('id',a.id);
+                removeMarkerEverywhere(a.id);
+            }
+        }
+    }catch(e){}
+}
+
+// Отрисовка меток. Парсерные — видны почти всегда, обычные — только при приближении
 function drawMarkers(){
     if(!layerGroup||!map)return;
     layerGroup.clearLayers();
-    if(map.getZoom()<MIN_ZOOM_MARKERS){updateStatusPill();return;}
+    const z=map.getZoom();
     markersData.filter(withinLive).forEach(m=>{
+        const parser=isParser(m.author);
+        if(!parser&&z<MIN_ZOOM_MARKERS)return;
+        if(parser&&z<PARSER_MIN_ZOOM)return;
         let icon;
-        if(m.type==='БПЛА'){icon=L.divIcon({className:'',html:`<div class="drone-marker">${DRONE_SVG('#00ffd5')}</div>`,iconSize:[44,44],iconAnchor:[22,22]});}
+        if(parser&&m.type==='Отбой')icon=pCheckIcon();
+        else if(parser&&m.type==='Ракета')icon=pMissileIcon(m);
+        else if(parser)icon=pDroneIcon();
+        else if(m.type==='БПЛА')icon=L.divIcon({className:'',html:`<div class="drone-marker">${DRONE_SVG('#00ffd5')}</div>`,iconSize:[44,44],iconAnchor:[22,22]});
         else{const c=TYPE_COLOR[m.type]||'#10b981';icon=L.divIcon({className:'',html:`<div class="pulse-marker" style="width:26px;height:26px;color:${c};">${TYPE_SVG[m.type]||TYPE_SVG['Тихо']}</div>`,iconSize:[26,26],iconAnchor:[13,13]});}
-        const mk=L.marker([m.lat,m.lng],{icon}).addTo(layerGroup);
-        mk.bindPopup(buildPopup(m));
-        mk.on('popupopen',()=>fillDistrict(m));
+        const noClick=parser&&m.type==='Отбой';
+        const mk=L.marker([m.lat,m.lng],{icon,interactive:!noClick}).addTo(layerGroup);
+        if(!noClick){
+            mk.bindPopup(parser?parserPopup(m):buildPopup(m));
+            if(!parser)mk.on('popupopen',()=>fillDistrict(m));
+        }
     });
     updateStatusPill();
 }
 
-// ГРУЗИМ ЗА 24 ЧАСА: карта показывает 15 минут, лента — сутки
+// ГРУЗИМ ЗА 24 ЧАСА + отбоя без ограничения по времени (висит до новой опасности)
 async function loadMarkers(){
     if(!supabaseClient)return;
     const cutoff=new Date(Date.now()-FEED_WINDOW_MS).toISOString();
-    const{data}=await supabaseClient.from('vinera_markers')
-        .select('*')
-        .gte('created_at',cutoff)
-        .order('created_at',{ascending:false})
-        .limit(500);
-    if(data){
-        data.forEach(m=>knownMarkerIds.add(m.id));
-        markersData=data;
+    const [r1,r2]=await Promise.all([
+        supabaseClient.from('vinera_markers').select('*').gte('created_at',cutoff).order('created_at',{ascending:false}).limit(500),
+        supabaseClient.from('vinera_markers').select('*').eq('type','Отбой').order('created_at',{ascending:false}).limit(50)
+    ]);
+    const rows=[];
+    const seen=new Set();
+    for(const m of (r1.data||[]).concat(r2.data||[])){
+        if(seen.has(m.id))continue;
+        seen.add(m.id);rows.push(m);
+    }
+    if(rows.length){
+        rows.forEach(m=>knownMarkerIds.add(m.id));
+        markersData=rows;
         drawMarkers();
         refreshAlerts();
         renderFeed();
@@ -1156,7 +1255,7 @@ async function loadMarkers(){
 
 // Статус города: только метки ВАШЕГО города за 15 минут
 function updateStatusPill(){
-    const live=markersData.filter(m=>withinLive(m)&&inMyCity(m));
+    const live=markersData.filter(m=>withinLive(m)&&inMyCity(m)&&m.type!=='Отбой');
     const cnt=t=>live.filter(m=>m.type===t).length;
     let type='Тихо',color='#10b981';
     if(cnt('БПЛА')>=3){type='БПЛА';color='#ff2a5f';}
@@ -1172,7 +1271,6 @@ function updateStatusPill(){
 }
 
 let currentAlerts=[];
-// Уведомления ТОЛЬКО по вашему городу
 function refreshAlerts(){
     if(!supabaseClient)return;
     const live=markersData.filter(m=>withinLive(m)&&inMyCity(m));
@@ -1194,7 +1292,6 @@ function refreshAlerts(){
     updateRegionOverlay();
 }
 
-// До 3 уведомлений разом, у каждого — «Подробнее»
 function renderAlerts(){
     const cont=$('alerts-container');
     if(!cont)return;
@@ -1215,7 +1312,6 @@ function renderAlerts(){
     });
 }
 
-// Окно «Подробнее»
 window.openAlertDetail=function(i){
     const a=currentAlerts[i];if(!a)return;
     const d=ALERT_DETAIL[a.key];
@@ -1301,13 +1397,11 @@ function triggerAirDefense(explosionMarker){
         $('map-container').appendChild(exp);
         setTimeout(()=>{exp.style.width='200px';exp.style.height='200px';exp.style.opacity='0';},50);
         setTimeout(()=>{if(exp.parentNode)exp.parentNode.removeChild(exp);},600);
-        // ПВО-перехват удаляет БПЛА полностью: и с карты, и из событий
         removeMarkerEverywhere(targetDrone.id);
         showToast('БПЛА уничтожен!',false);
     },800);
 }
 
-// Полное удаление метки: из базы, из данных, с карты и из событий
 function removeMarkerEverywhere(id){
     markersData=markersData.filter(m=>m.id!==id);
     knownMarkerIds.delete(id);
@@ -1321,23 +1415,25 @@ function subscribeRealtime(){
     try{
         supabaseClient._radarSub=supabaseClient.channel('vinera-markers')
             .on('postgres_changes',{event:'INSERT',schema:'public',table:'vinera_markers'},payload=>{
-                if(!payload.new)return;
-                if(knownMarkerIds.has(payload.new.id))return;
-                knownMarkerIds.add(payload.new.id);
-                markersData.unshift(payload.new);
+                const m=payload.new;
+                if(!m)return;
+                if(knownMarkerIds.has(m.id))return;
+                knownMarkerIds.add(m.id);
+                markersData.unshift(m);
+                // Новая опасность от парсера убирает галочку «Отбой» по той же области
+                if(isParser(m.author)&&m.type!=='Отбой')clearAllclearForRegion(m.city);
                 drawMarkers();refreshAlerts();
                 renderFeed();
-                // Сирена и голос МЧС — только если метка в вашем городе
-                if(payload.new.type==='Сирена'&&inMyCity(payload.new))playMchsAlert();
+                if(m.type==='Сирена'&&inMyCity(m))playMchsAlert();
+                if(isParser(m.author))showToast(m.type==='Отбой'?`Отбой: ${m.city||'—'}`:`Радар: ${m.type}${m.city?' · '+m.city:''}`);
             })
             .on('postgres_changes',{event:'DELETE',schema:'public',table:'vinera_markers'},payload=>{
-                // Чужое удаление (например, админ с другого устройства) — тоже убираем из событий
                 if(payload.old&&payload.old.id)removeMarkerEverywhere(payload.old.id);
             }).subscribe();
     }catch(e){}
 }
 
-// --- ОБЛАСТИ: границы, закраска, окно ---
+// --- ОБЛАСТИ ---
 const REGION_PROP_KEYS=['region','name','NAME_RU','name_ru','region_ru','subject','NAME_1','fullName','NAME','shapeName','shapeName_1','Название','регион','name:ru'];
 function regionNameOf(props){
     if(!props)return null;
@@ -1365,8 +1461,19 @@ function pointInPolys(lat,lon,geom){
     }
     return false;
 }
+// Центр области (по границам): от него считаем сторону «юг/север/...»
+function regionCentroid(geom){
+    let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+    const walk=r=>r.forEach(pt=>{
+        if(typeof pt[0]==='number'){
+            if(pt[0]<minx)minx=pt[0];if(pt[0]>maxx)maxx=pt[0];
+            if(pt[1]<miny)miny=pt[1];if(pt[1]>maxy)maxy=pt[1];
+        }else walk(pt);
+    });
+    try{walk(geom.coordinates);}catch(e){return null;}
+    return[(miny+maxy)/2,(minx+maxx)/2];
+}
 
-// Загрузка границ (лёгкий файл, кэшируется браузером)
 async function loadRegionsGeo(){
     if(regionsGeo||geoLoading||!GEOJSON_URL)return;
     geoLoading=true;
@@ -1383,7 +1490,6 @@ async function loadRegionsGeo(){
     geoLoading=false;
 }
 
-// Закраска: желтый при БПЛА/Ракете, красный от 5+ угроз (БПЛА/Ракета/Взрыв)
 function updateRegionOverlay(){
     if(!regionsLayer)return;
     const live=markersData.filter(withinLive);
@@ -1400,31 +1506,47 @@ function updateRegionOverlay(){
     });
 }
 
-// Окно области: города, км до тебя, время подлёта
+// Окно области: тип угрозы, сторона света (юг/север/...), км, время подлёта. Отбой — зелёная строка
 window.openRegionModal=function(feature){
     const name=regionNameOf(feature.properties)||'Регион';
     const live=markersData.filter(withinLive);
+    const allclear=markersData.filter(m=>m.type==='Отбой'&&sameRegion(m.city,name));
     const list=[];
+    const c=regionCentroid(feature.geometry);
     live.forEach(m=>{
         if(!['БПЛА','Ракета','Взрыв'].includes(m.type))return;
-        if(m.lat&&m.lng&&pointInPolys(m.lat,m.lng,feature.geometry))list.push(m);
+        if(m.lat&&m.lng&&pointInPolys(m.lat,m.lng,feature.geometry)){
+            let side=sideFromText(m.bearing);
+            if(!side&&c){
+                const dy=m.lat-c[0],dx=(m.lng-c[1])*Math.cos(c[0]*Math.PI/180);
+                side=sideFromBearing((Math.atan2(dx,dy)*180/Math.PI+360)%360);
+            }
+            if(!side&&m.dest)side=sideFromText(m.dest);
+            list.push({m,side});
+        }
     });
     const red=list.length>=RED_THRESHOLD;
     $('rg-title').textContent=name;
     $('rg-title').style.color=red?'#ff2a5f':'#ffd700';
-    $('rg-status').textContent=list.length
-        ?(red?'УГРОЗА: критическая активность в области':'Есть угроза в области — меток: '+list.length)
-        :'Меток угрозы сейчас нет';
-    $('rg-status').style.color=red?'#ff8fa8':'#ffd700';
-    const box=$('rg-list');
-    if(!list.length)box.innerHTML='<div style="text-align:center;color:var(--muted);padding:10px;">Тишина</div>';
-    else box.innerHTML=list.map(m=>{
-        const km=distToMeKm(m);
-        const speed=parseInt((TYPE_SPEED[m.type]||'').match(/\d+/))||0;
-        let eta='—';
-        if(km!==null&&speed)eta=Math.floor(km/speed)+' ч '+Math.round((km/speed%1)*60)+' мин';
-        return `<div class="region-item"><b>${esc(m.type)}</b><span style="flex:1;">${esc(m.city||'—')}</span><span>${km!==null?km+' км':'—'} · ${eta}</span></div>`;
-    }).join('');
+    if(!list.length&&allclear.length){
+        $('rg-status').textContent='Отбой воздушной опасности по области';
+        $('rg-status').style.color='#00ffd7';
+        $('rg-list').innerHTML=`<div class="region-item" style="border-color:rgba(0,255,213,.5);"><b style="color:#00ffd7;">✔ Отбой</b><span style="flex:1;">${esc(allclear[0].city||name)}</span><span>${allclear[0].created_at?new Date(allclear[0].created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''}</span></div>`;
+    }else{
+        $('rg-status').textContent=list.length
+            ?(red?'УГРОЗА: критическая активность в области':'Есть угроза в области — меток: '+list.length)
+            :'Меток угрозы сейчас нет';
+        $('rg-status').style.color=red?'#ff8fa8':'#ffd700';
+        const box=$('rg-list');
+        if(!list.length)box.innerHTML='<div style="text-align:center;color:var(--muted);padding:10px;">Тишина</div>';
+        else box.innerHTML=list.map(({m,side})=>{
+            const km=distToMeKm(m);
+            const speed=parseInt((TYPE_SPEED[m.type]||'').match(/\d+/))||0;
+            let eta='—';
+            if(km!==null&&speed)eta=Math.floor(km/speed)+' ч '+Math.round((km/speed%1)*60)+' мин';
+            return `<div class="region-item"><b>${esc(m.type)}</b><span style="flex:1;">${esc(m.city||'—')}${side?` · сторона: <b>${esc(side)}</b>`:''}</span><span>${km!==null?km+' км':'—'} · ${eta}</span></div>`;
+        }).join('');
+    }
     $('region-modal').classList.add('active');
 };
 $('rg-close-btn').onclick=()=>$('region-modal').classList.remove('active');
@@ -1686,7 +1808,7 @@ window.switchTab=function(tab){
     }
 };
 
-// --- ЛЕНТА СОБЫТИЙ: город в чипе + единое меню 1ч/6ч/24ч ---
+// --- ЛЕНТА СОБЫТИЙ ---
 function syncFeedControls(){
     const row=$('feed-city-row'),set=$('feed-city-set');
     if(row&&set){
@@ -1704,7 +1826,6 @@ function syncFeedControls(){
     });
 }
 
-// Развернуть чип обратно в поле ввода, чтобы сменить город
 window.openFeedCityEdit=function(){
     const row=$('feed-city-row'),set=$('feed-city-set');
     if(row&&set){
@@ -1723,7 +1844,6 @@ window.setFeedHours=function(h){
     renderFeed();
 };
 
-// События: старые метки (старше 15 мин) видны в ленте, но их нет на карте
 function renderFeed(){
     const list=$('feed-list');
     if(!list)return;
@@ -1743,11 +1863,14 @@ function renderFeed(){
     list.innerHTML=label+sorted.map(m=>{
         const color=TYPE_COLOR[m.type]||'#10b981';
         const time=new Date(m.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+        const parser=isParser(m.author);
+        const who=parser?`<span style="color:var(--muted);">радар · ${esc(m.author)}</span>`:`<span class="pop-author" data-user="${esc(m.author||'')}">${esc(m.author||'Аноним')}</span>`;
+        const sub=parser&&m.dest?` · курс: ${esc(m.dest)}`:'';
         return `<div class="feed-card">
             <div class="feed-dot" style="color:${color};"></div>
             <div style="min-width:0;">
                 <div class="feed-card-title">${esc(m.type)} — ${esc(m.city||'Неизвестно')}</div>
-                <div class="feed-card-sub">${time} · <span class="pop-author" data-user="${esc(m.author||'')}">${esc(m.author||'Аноним')}</span></div>
+                <div class="feed-card-sub">${time} · ${who}${sub}</div>
             </div>
         </div>`;
     }).join('');
@@ -1788,7 +1911,6 @@ window.renderAdmin=async function(tab='users'){
                 </div></div>`;
         });
     }else if(tab==='markers'){
-        // В админке видно всё за 24 часа: удалять можно и уже «потухшие» метки
         const all=markersData.filter(withinFeed);
         let html='';
         if(currentRole==='admin')html+=`<button class="admin-danger-all" onclick="adminDeleteAllMarkers()">Удалить все метки</button>`;
@@ -1796,11 +1918,12 @@ window.renderAdmin=async function(tab='users'){
         all.forEach(m=>{
             const c=TYPE_COLOR[m.type]||'#10b981';
             const time=new Date(m.created_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+            const who=isParser(m.author)?`радар · ${esc(m.author)}`:esc(m.author||'Аноним');
             html+=`<div class="am-card" id="am-card-${m.id}">
                 <span class="am-dot" style="color:${c};"></span>
                 <div class="am-info">
                     <div class="am-type" style="color:${c};">${esc(m.type)}</div>
-                    <div class="am-meta">${esc(m.city||'?')} · ${time} · ${esc(m.author||'Аноним')}</div>
+                    <div class="am-meta">${esc(m.city||'?')} · ${time} · ${who}</div>
                 </div>
                 <button class="am-del" onclick="adminDelMarker('${m.id}')">✕</button>
             </div>`;
@@ -1848,7 +1971,6 @@ window.adminWarn=async(id)=>{
     showToast(w>=3?'Забанен (3 выговора)':`Выговор (${w}/3)`);
     renderAdmin();
 };
-// Анимация удаления: карточка улетает, потом метка уходит и из событий
 window.adminDelMarker=async function(id){
     const card=$('am-card-'+id);
     if(card)card.classList.add('removing');
@@ -1905,9 +2027,7 @@ function bindEvents(){
     });
 
     on('onboarding-geo-btn',window.requestGeo);
-    // Кнопка гео в капсуле: перелёт к своей геолокации
     on('tp-geo',window.flyToMyGeo);
-    // Иконка радара в капсуле: тоже перелёт к гео
     on('tp-radar',window.flyToMyGeo);
 
     document.querySelectorAll('.marker-btn').forEach(b=>b.onclick=()=>{
@@ -1922,7 +2042,6 @@ function bindEvents(){
 
     document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchTab(b.getAttribute('data-tab')));
 
-    // Фильтры событий: ввод города с проверкой существования
     on('feed-city-btn',async function(){
         const inp=$('feed-city-input');
         const city=(inp?inp.value:'').trim();
@@ -1931,7 +2050,6 @@ function bindEvents(){
         const check=await validateCityExists(city);
         btn.disabled=false;btn.textContent='OK';
         if(!check.ok)return showToast(check.msg,true);
-        // Приводим название к каноничному: «ростов» → «Ростов»
         feedCity=check.found||city;
         localStorage.setItem('vinera_feed_city',feedCity);
         if(!currentCity){currentCity=feedCity;localStorage.setItem('vinera_city',currentCity);$('tp-city-name').textContent=currentCity.toUpperCase();}
@@ -1950,7 +2068,6 @@ function bindEvents(){
     on('admin-toggle-btn',()=>switchTab('admin'));
 
     on('profile-request-btn',()=>{
-        // Повторная заявка заблокирована — защита от спама
         if(hasPendingRequest)return showToast('Вы отправили заявку на метку — подождите, пока её подтвердят',true);
         if(isApproved)return showToast('У вас уже есть доступ к меткам',true);
         $('req-username').value=currentUser||'';
@@ -1966,16 +2083,13 @@ function bindEvents(){
         }
         const cityInp=$('req-city').value.trim();
         if(!cityInp)return showToast('Укажите ваш город',true);
-        // Обычная функция: this здесь — сама кнопка, всё работает
         const btn=this;btn.disabled=true;btn.textContent='Проверяем город...';
         const check=await validateCityExists(cityInp);
         btn.disabled=false;btn.textContent='Отправить';
         if(!check.ok)return showToast(check.msg,true);
-        // Сохраняем в заявку каноничное название с регионом, если он определён
         const finalCity=check.found?check.found+(check.region&&normCity(check.found)!==normCity(check.region)?`, ${check.region}`:''):cityInp;
         const{error}=await supabaseClient.from('vinera_requests').insert([{username:$('req-username').value.trim(),city:finalCity,status:'pending'}]);
         if(error)return showToast('Ошибка: '+error.message,true);
-        // Заявка принята: блокируем повторные отправки и показываем плашку
         hasPendingRequest=true;
         try{localStorage.setItem('vinera_req_sent_'+currentUser,'1');}catch(e){}
         updateRequestUi();
@@ -2011,7 +2125,6 @@ function bindEvents(){
                 currentCity=String(data[0].display_name).split(',')[0];
                 localStorage.setItem('vinera_city',currentCity);
                 $('tp-city-name').textContent=currentCity.toUpperCase();
-                // Синхронизируем события и уведомления с выбранным городом
                 feedCity=currentCity;
                 localStorage.setItem('vinera_feed_city',feedCity);
                 syncFeedControls();
@@ -2071,3 +2184,4 @@ if(document.readyState==='loading'){
 </script>
 </body>
 </html>
+
