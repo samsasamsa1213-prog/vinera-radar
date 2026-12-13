@@ -62,7 +62,6 @@ button:disabled{animation:none}
 #map{width:100%;height:100%;background:#020304}
 .leaflet-tile-container img{filter:brightness(1.1) contrast(1.1)!important}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
-/* ТЁМНЫЙ ПОПАП МЕТОК */
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:rgba(5,12,14,.95)!important;color:#fff!important;border:1px solid rgba(0,255,213,.45)!important;box-shadow:0 6px 28px rgba(0,0,0,.6),0 0 20px rgba(0,255,213,.15)!important;border-radius:16px!important}
 .leaflet-popup-content{margin:12px 16px!important;font-size:12px;line-height:1.45}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)!important}
@@ -111,7 +110,7 @@ button:disabled{animation:none}
 .user-geo-wrap::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(0,255,213,.55);animation:geoRing 2.2s infinite}
 @keyframes geoRing{0%{transform:scale(.65);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 .geo-banner,.region-alert-banner{position:absolute;left:12px;right:12px;z-index:1150;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border-radius:20px;font-size:12px;font-weight:700;backdrop-filter:blur(14px);animation:alertIn .4s cubic-bezier(.34,1.4,.64,1)}
-.geo-banner{top:calc(150px + env(safe-area-inset-top));background:rgba(34,24,6,.92);border:1px solid var(--warn);color:#ffe9c2}
+.geo-banner{top:calc(236px + env(safe-area-inset-top));background:rgba(34,24,6,.92);border:1px solid var(--warn);color:#ffe9c2}
 .geo-banner button{padding:8px 14px;border-radius:14px;background:var(--warn);color:#201400;font-weight:800;font-size:12px}
 .region-alert-banner{top:calc(64px + env(safe-area-inset-top));flex-direction:column;gap:4px;text-align:center}
 .region-alert-banner .rab-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
@@ -120,13 +119,13 @@ button:disabled{animation:none}
 .region-alert-banner.drone{background:rgba(40,14,4,.94);border:1px solid var(--warn);color:#ffd9a0;box-shadow:0 0 24px rgba(245,158,11,.35)}
 .region-alert-banner.rocket{background:rgba(46,8,16,.94);border:1px solid var(--danger);color:#ffb3c4;box-shadow:0 0 24px rgba(255,42,95,.4)}
 .region-alert-banner.ok{background:rgba(6,26,14,.94);border:1px solid #22c55e;color:#a7f3c9;box-shadow:0 0 24px rgba(34,197,94,.3)}
-#alerts-container{position:absolute;top:calc(108px + env(safe-area-inset-top));left:10px;right:10px;z-index:1200;display:flex;flex-direction:column;gap:5px;align-items:stretch;pointer-events:none}
+#alerts-container{position:absolute;top:calc(146px + env(safe-area-inset-top));left:10px;right:10px;z-index:1200;display:flex;flex-direction:column;gap:5px;align-items:stretch;pointer-events:none}
 .alert-banner{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:14px;font-size:10.5px;font-weight:700;animation:alertIn .4s cubic-bezier(.34,1.4,.64,1);backdrop-filter:blur(14px);pointer-events:auto}
 .alert-banner .a-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;animation:dotPulse 1.2s infinite}
 .alert-banner .a-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .alert-more-btn{flex-shrink:0;padding:5px 10px;border-radius:11px;font-weight:800;font-size:9.5px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.35);white-space:nowrap}
 @keyframes alertIn{from{transform:translateY(-24px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-#status-toast{position:absolute;top:calc(150px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-10px);z-index:3000;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:8px 15px;font-size:11px;font-weight:600;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:86vw;text-align:center}
+#status-toast{position:absolute;top:calc(236px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-10px);z-index:3000;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:8px 15px;font-size:11px;font-weight:600;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;max-width:86vw;text-align:center}
 #status-toast.counting{border-color:var(--warn);color:#ffe9c2}
 .pulse-marker{border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;box-shadow:0 0 20px currentColor,inset 0 0 10px currentColor;position:relative;background:rgba(0,0,0,.6)}
 .pulse-marker::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid currentColor;opacity:.6;animation:radarScan 1.5s infinite linear}
@@ -137,8 +136,6 @@ button:disabled{animation:none}
 @keyframes droneHover{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 .rotor{animation:rotSpin .45s linear infinite}
 @keyframes rotSpin{to{transform:rotate(360deg)}}
-/* ПОДСВЕТКА ОБЛАСТЕЙ: жёлтая — опасность, красная — тревога/ракеты/5+ БПЛА, зелёная — отбой.
-   Близко к карте (зум 10+) область НЕ красится — цвет появляется при отдалении */
 svg path.region-warn{fill:#ffd700!important;stroke:#ffd700!important;stroke-width:2!important;fill-opacity:.35;stroke-opacity:.9;animation:regionGlow 2.4s ease-in-out infinite}
 svg path.region-danger{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:2.5!important;fill-opacity:.45;stroke-opacity:.95;animation:regionGlowRed 1.8s ease-in-out infinite}
 svg path.region-ok{fill:#22c55e!important;stroke:#22c55e!important;stroke-width:2!important;fill-opacity:.3;stroke-opacity:.9;animation:regionGlow 2.4s ease-in-out infinite}
@@ -192,20 +189,29 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .marker-btn svg{width:20px!important;height:20px!important}
 .marker-btn.selected{background:rgba(0,255,213,.15);border-color:var(--accent);color:#fff}
 .sheet-close-btn{margin-top:14px;width:100%;padding:13px;border-radius:16px;background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:800;font-size:14px}
-.profile-card{position:relative;background:linear-gradient(rgba(6,14,14,.72),rgba(2,6,8,.9)),url('fon.jpg') center/cover;backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:40px 20px 20px;text-align:center;margin-bottom:24px;display:flex;flex-direction:column;align-items:center}
-.profile-avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#00ffd5,#008b8b);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:34px;color:#000;font-weight:800;box-shadow:0 0 25px rgba(0,255,213,.4)}
-.profile-name{font-size:22px;font-family:'Unbounded',sans-serif;color:var(--accent);text-shadow:0 0 15px rgba(0,255,213,.4);display:inline-block;margin-bottom:10px}
-.profile-badge{display:block;margin:10px auto 0;width:max-content;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(0,255,213,.1);border:1px solid var(--accent);text-transform:uppercase;color:var(--accent)}
-.profile-stats{display:flex;justify-content:space-around;width:100%;margin-top:16px;padding:16px 0;border-top:1px solid var(--border)}
-.profile-stat-value{font-size:20px;font-weight:800;color:#fff}
-.profile-stat-label{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase}
-.profile-menu{display:flex;flex-direction:column;gap:12px;width:100%}
-.menu-item{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
-.menu-item:active{transform:scale(.96);border-color:var(--accent)}
-.menu-item.danger{background:rgba(255,42,95,.05);border-color:rgba(255,42,95,.2);color:var(--danger)}
-.menu-item svg{flex-shrink:0;width:20px;height:20px}
-.req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;color:#ffe9c2;font-weight:600;font-size:13px}
-.req-pending-note svg{flex-shrink:0;width:20px;height:20px}
+
+/* ===== ПРОФИЛЬ: КАРТОЧКИ-СТОЛБИКИ ===== */
+.profile-hero{position:relative;background:linear-gradient(rgba(6,14,14,.72),rgba(2,6,8,.9)),url('fon.jpg') center/cover;backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:30px 20px 18px;text-align:center;margin-bottom:16px;display:flex;flex-direction:column;align-items:center}
+.profile-avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#00ffd5,#008b8b);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#000;font-weight:800;box-shadow:0 0 25px rgba(0,255,213,.4)}
+.profile-name{font-size:21px;font-family:'Unbounded',sans-serif;color:var(--accent);text-shadow:0 0 15px rgba(0,255,213,.4);display:inline-block;margin-bottom:8px}
+.profile-badge{display:block;margin:0 auto;width:max-content;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(0,255,213,.1);border:1px solid var(--accent);text-transform:uppercase;color:var(--accent)}
+.profile-chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.pf-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:16px;background:rgba(0,255,213,.06);border:1px solid rgba(0,255,213,.18);min-width:74px}
+.pf-chip b{font-size:16px;font-weight:800;color:#fff}
+.pf-chip.gold b{color:#ffd700;text-shadow:0 0 8px rgba(255,215,0,.4)}
+.pf-chip span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.pf-group{background:rgba(8,16,16,.55);backdrop-filter:blur(12px);border:1px solid rgba(0,255,213,.16);border-radius:22px;overflow:hidden;margin-bottom:14px;animation:panelIn .45s cubic-bezier(.34,1.3,.64,1)}
+.pf-group-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;padding:14px 18px 4px}
+.pf-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;border-bottom:1px solid rgba(0,255,213,.08);font-size:14px;font-weight:600;color:var(--text);background:transparent;transition:background .25s}
+.pf-row:last-child{border-bottom:none}
+.pf-row:active{background:rgba(0,255,213,.07)}
+.pf-row .pf-ico{width:20px;height:20px;flex-shrink:0}
+.pf-row .pf-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row .pf-val{color:var(--muted);font-size:12.5px;font-weight:700;flex-shrink:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row .pf-val.accent{color:var(--accent)}
+.pf-row .pf-val.danger{color:var(--danger)}
+.pf-row.danger .pf-title,.pf-row.danger .pf-ico{color:var(--danger)}
+.pf-note{font-size:11px;color:var(--muted);padding:0 18px 14px;line-height:1.45}
 .badge-admin{background:rgba(0,255,213,.12)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 14px rgba(0,255,213,.35)}
 .badge-moderator{background:rgba(14,165,233,.12)!important;border-color:#0ea5e9!important;color:#0ea5e9!important;box-shadow:0 0 12px rgba(14,165,233,.35)}
 .badge-operator{background:rgba(59,130,246,.12)!important;border-color:#3b82f6!important;color:#3b82f6!important;box-shadow:0 0 12px rgba(59,130,246,.35)}
@@ -215,95 +221,72 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .nick-neon-lime{color:#a3e635!important;text-shadow:0 0 10px #a3e635,0 0 20px #84cc16!important;font-weight:900;letter-spacing:1px}
 .nick-neon-gold{color:#ffd700!important;text-shadow:0 0 10px #ffd700,0 0 20px #f59e0b!important;font-weight:900;letter-spacing:1px}
 .coin-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.18em;filter:drop-shadow(0 0 6px rgba(220,230,255,.6))}
-#shop-balance-box{background:linear-gradient(120deg,rgba(8,30,28,.85),rgba(4,10,10,.9));backdrop-filter:blur(20px);border:1px solid rgba(0,255,213,.35);border-radius:26px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;box-shadow:0 0 24px rgba(0,255,213,.08)}
-.shop-section-title{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;color:var(--accent);margin:10px 0 16px}
-.shop-section-title svg{width:20px;height:20px}
-.shop-section-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
-.shop-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(14,30,28,.9),rgba(2,6,6,.95));border:1px solid rgba(0,255,213,.3);border-radius:24px;padding:18px 14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.4);min-width:0}
-.shop-card.gold{border-color:rgba(255,215,0,.45);box-shadow:0 4px 20px rgba(255,215,0,.12)}
-.shop-card-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-card-sub{font-size:11.5px;color:var(--muted);z-index:1}
-.shop-card .sil{position:absolute;right:-8px;bottom:-6px;width:64px;height:64px;opacity:.22;pointer-events:none;z-index:0}
-.shop-buy-row{display:flex;gap:8px;align-items:stretch;z-index:1;min-width:0}
-.price-chip{display:flex;align-items:center;gap:5px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:13px;white-space:nowrap;flex-shrink:0}
-.shop-buy-btn{flex:1;min-width:0;text-align:center;background:var(--accent);color:#000;border:none;padding:10px 6px;border-radius:12px;font-weight:800;font-size:12.5px;white-space:nowrap}
-.shop-buy-btn.gold{background:linear-gradient(135deg,#ffd700,#b8860b);color:#1a1000}
-.shop-buy-btn.blue{background:linear-gradient(135deg,#60a5fa,#2563eb);color:#fff}
-.shop-buy-btn.violet{background:linear-gradient(135deg,#c084fc,#7c3aed);color:#fff}
-.shop-buy-btn.red{background:linear-gradient(135deg,#ff5a7f,#c81e4e);color:#fff}
-.shop-list-item{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(10,22,20,.9),rgba(0,0,0,.85));border-radius:20px;padding:14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:64px}
-.shop-list-item.blue{border:1px solid rgba(59,130,246,.4)}
-.shop-list-item.violet{border:1px solid rgba(168,85,247,.4)}
-.shop-list-item.red{border:1px solid rgba(255,42,95,.5)}
-.shop-list-item .sil{width:44px;height:44px;flex-shrink:0;opacity:.9}
-.sli-info{flex:1;min-width:0}
-.sli-info .shop-card-title{font-size:15px}
-.sli-info .shop-card-sub{font-size:10.5px}
-.shop-list-item .shop-buy-btn{flex-shrink:0;padding:10px 14px;font-size:12.5px}
-.shop-list-item .price-chip{flex-shrink:0}
-.shop-gift{background:rgba(0,255,213,.06);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;font-weight:600}
-.inv-tabs{display:flex;background:rgba(8,14,20,.7);border:1px solid var(--border);border-radius:22px;padding:4px;gap:4px;margin-bottom:18px}
-.inv-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 4px;border-radius:18px;background:transparent;color:var(--muted);font-weight:700;font-size:13px}
-.inv-tab svg{width:15px;height:15px}
-.inv-tab.active{background:linear-gradient(135deg,#00ffd5,#00c8a8);color:#00201a;box-shadow:0 0 18px rgba(0,255,213,.4);font-weight:800}
-.inv-tab-sep{width:1px;background:var(--border);margin:8px 0}
-.inv-card{position:relative;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:12px;background:linear-gradient(135deg,rgba(10,20,18,.85),rgba(2,6,6,.9));border:1px solid rgba(0,255,213,.18)}
-.inv-card.active{border-color:#22c55e;box-shadow:0 0 18px rgba(34,197,94,.25)}
-.inv-icon{width:58px;height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.inv-icon svg{width:48px;height:48px}
-.inv-body{flex:1;min-width:0}
-.inv-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:4px}
-.inv-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
-.inv-status .dot{width:8px;height:8px;border-radius:50%;background:#6b7a8d;flex-shrink:0}
-.inv-card.active .inv-status .dot{background:#22c55e;box-shadow:0 0 8px #22c55e}
-.inv-desc{font-size:12px;color:var(--muted);line-height:1.35}
-.inv-btn{flex-shrink:0;padding:11px 18px;border-radius:16px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:7px}
-.inv-btn.wear{background:linear-gradient(135deg,#60a5fa,#2563eb);color:#fff;box-shadow:0 0 14px rgba(59,130,246,.4)}
-.inv-btn.active{background:rgba(34,197,94,.12);border:1px solid #22c55e;color:#22c55e}
-.task-card{background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:14px}
-.task-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.task-name{font-weight:800;font-size:15px}
-.task-reward{display:flex;align-items:center;gap:5px;font-weight:900;font-size:15px;color:#ffd700}
-.task-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:8px}
-.task-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#00ffd5,#00b894);box-shadow:0 0 10px rgba(0,255,213,.5);transition:width .6s}
-.task-bottom{display:flex;justify-content:space-between;align-items:center}
-.task-percent{font-size:12px;color:var(--muted);font-weight:700}
-.task-btn{padding:9px 18px;border-radius:12px;font-weight:800;font-size:12.5px}
-.task-btn.pending{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--muted)}
-.task-btn.ready{background:linear-gradient(135deg,#ffd700,#b8860b);color:#1a1000;box-shadow:0 0 16px rgba(255,215,0,.45)}
-.task-btn.claimed{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4);color:#22c55e}
+
+/* ===== АДМИНКА: РОВНЫЕ СПИСКИ И КАРТОЧКИ ===== */
 #admin-panel-content{padding-top:20px}
 .admin-menu{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;padding-bottom:5px}
 .admin-menu-btn{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;color:var(--text);font-weight:600;font-size:13px;white-space:nowrap}
 .admin-menu-btn.active{background:rgba(0,255,213,.15);border-color:var(--accent);color:var(--accent)}
 .admin-tabs-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
 .admin-tabs-list .admin-menu-btn{padding:16px;text-align:left;font-size:15px;border-radius:16px;display:flex;align-items:center;gap:12px}
-.admin-item{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
-.admin-username{color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:800}
-.btn-ban{background:rgba(255,42,95,.1);color:var(--danger);border:1px solid var(--danger);padding:9px;border-radius:10px;font-weight:700;font-size:12px;flex:1}
-.btn-ok{background:rgba(16,185,129,.1);color:#10b981;border:1px solid #10b981;padding:9px;border-radius:10px;font-weight:700;font-size:12px;flex:1}
-.btn-coin{background:linear-gradient(135deg,#ffd700,#b8860b);color:#1a1000;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:12px;flex-shrink:0}
-.coin-input{width:76px;background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:10px;color:#fff;padding:9px 10px;font-size:13px;font-weight:700;outline:none;text-align:center}
-.am-card{display:flex;align-items:center;gap:12px;background:rgba(10,22,20,.55);border:1px solid rgba(120,160,200,.18);border-radius:16px;padding:12px 14px;margin-bottom:10px;transition:transform .35s ease,opacity .35s ease}
+.au-card{background:rgba(8,16,16,.6);border:1px solid rgba(0,255,213,.16);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px;cursor:pointer;transition:border-color .25s,background .25s}
+.au-card:active{border-color:var(--accent);background:rgba(0,255,213,.06)}
+.au-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#00ffd5,#008b8b);display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;font-size:17px;flex-shrink:0}
+.au-info{flex:1;min-width:0}
+.au-name{font-weight:800;font-size:14px;color:#fff;display:flex;align-items:center;gap:6px}
+.au-name .au-tag{font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;text-transform:uppercase;letter-spacing:.6px}
+.au-tag.admin{background:rgba(0,255,213,.14);color:var(--accent);border:1px solid rgba(0,255,213,.4)}
+.au-tag.moderator{background:rgba(14,165,233,.14);color:#0ea5e9;border:1px solid rgba(14,165,233,.4)}
+.au-tag.banned{background:rgba(255,42,95,.14);color:var(--danger);border:1px solid rgba(255,42,95,.4)}
+.au-meta{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+.am-card{display:flex;align-items:center;gap:12px;background:rgba(8,16,16,.6);border:1px solid rgba(0,255,213,.14);border-radius:16px;padding:12px 14px;margin-bottom:10px;transition:transform .35s ease,opacity .35s ease}
 .am-card.removing{transform:translateX(70px) scale(.85);opacity:0;pointer-events:none}
-.am-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 12px currentColor;background:currentColor}
+.am-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:0 0 10px currentColor;background:currentColor}
 .am-info{flex:1;min-width:0}
-.am-type{font-weight:800;font-size:14px}
+.am-type{font-weight:800;font-size:13.5px}
 .am-meta{font-size:11px;color:var(--muted);margin-top:2px}
 .am-del{width:36px;height:36px;border-radius:12px;background:rgba(255,42,95,.1);border:1px solid rgba(255,42,95,.4);color:var(--danger);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .admin-danger-all{background:rgba(255,42,95,.12);color:#ffd3dc;border:1px solid rgba(255,42,95,.5);padding:13px;border-radius:14px;font-weight:800;font-size:13px;width:100%;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px}
-#search-modal-overlay,#request-modal,#buy-modal,#buy-anim-modal,#user-profile-modal,#changelog-modal,#gift-modal,#geo-modal,#alert-detail-modal,#region-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-#search-modal-overlay.active,#request-modal.active,#buy-modal.active,#buy-anim-modal.active,#user-profile-modal.active,#changelog-modal.active,#gift-modal.active,#geo-modal.active,#alert-detail-modal.active,#region-modal.active{display:flex}
-.search-modal{background:rgba(10,22,20,.6);backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:24px;padding:24px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:16px;animation:modalPop .35s cubic-bezier(.34,1.5,.64,1);max-height:80vh}
+#admin-user-modal .aum-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#admin-user-modal .aum-actions button{flex:1;min-width:45%;padding:12px 10px;border-radius:14px;font-weight:800;font-size:12.5px;border:1px solid}
+.aum-act-ban{background:rgba(255,42,95,.1);color:var(--danger);border-color:rgba(255,42,95,.5)!important}
+.aum-act-ok{background:rgba(16,185,129,.1);color:#10b981;border-color:rgba(16,185,129,.5)!important}
+.aum-act-warn{background:rgba(245,158,11,.1);color:#f59e0b;border-color:rgba(245,158,11,.5)!important}
+.aum-act-mod{background:rgba(14,165,233,.1);color:#0ea5e9;border-color:rgba(14,165,233,.5)!important}
+.aum-act-coin{background:rgba(255,215,0,.1);color:#ffd700;border-color:rgba(255,215,0,.5)!important}
+.aum-coin-row{display:flex;gap:8px;width:100%}
+.aum-coin-row input{flex:1;background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:14px;color:#fff;padding:12px;font-size:13px;font-weight:700;outline:none;text-align:center;min-width:0}
+.req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#ffe9c2;font-weight:600;font-size:12.5px;margin-bottom:14px}
+.req-pending-note svg{flex-shrink:0;width:20px;height:20px}
+.adm-req-card{background:rgba(8,16,16,.6);border:1px solid rgba(0,255,213,.16);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.adm-req-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.adm-req-name{font-weight:800;font-size:14px;color:var(--accent);text-decoration:underline;cursor:pointer}
+.adm-req-city{font-size:11.5px;color:var(--muted);margin-top:3px}
+.adm-req-actions{display:flex;gap:8px;margin-top:12px}
+.adm-req-actions button{flex:1;padding:11px;border-radius:12px;font-weight:800;font-size:12.5px;border:1px solid}
+.btn-ban{background:rgba(255,42,95,.1);color:var(--danger);border:1px solid var(--danger);font-weight:700;font-size:12px}
+.btn-ok{background:rgba(16,185,129,.1);color:#10b981;border:1px solid #10b981;font-weight:700;font-size:12px}
+
+#search-modal-overlay,#request-modal,#buy-modal,#buy-anim-modal,#user-profile-modal,#rules-modal,#share-modal,#gift-modal,#geo-modal,#alert-detail-modal,#region-modal,#admin-user-modal{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+#search-modal-overlay.active,#request-modal.active,#buy-modal.active,#buy-anim-modal.active,#user-profile-modal.active,#rules-modal.active,#share-modal.active,#gift-modal.active,#geo-modal.active,#alert-detail-modal.active,#region-modal.active,#admin-user-modal.active{display:flex}
+.search-modal{background:rgba(10,22,20,.6);backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:24px;padding:24px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:16px;animation:modalPop .35s cubic-bezier(.34,1.5,.64,1);max-height:80vh;overflow-y:auto}
 @keyframes modalPop{from{transform:scale(.75) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 .search-modal h3{margin:0;text-align:center;font-size:20px;font-family:'Unbounded',sans-serif;color:var(--accent)}
 .search-modal input{padding:16px;border-radius:14px;border:1px solid var(--border);background:rgba(0,0,0,.5);color:var(--text);outline:none;font-size:15px}
 .modal-buttons{display:flex;gap:12px}
 .modal-btn-cancel{flex:1;background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:600}
 .modal-btn-primary{flex:1;background:var(--accent);color:#000;padding:15px;border-radius:14px;font-weight:800}
+.modal-btn-gold{flex:1;background:linear-gradient(135deg,#ffd700,#b8860b);color:#1a1000;padding:15px;border-radius:14px;font-weight:800}
 .modal-close-full{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:800}
 .modal-close-full.danger{background:rgba(255,42,95,.12);border-color:var(--danger);color:#ffb3c4}
+.rules-list{display:flex;flex-direction:column;gap:10px}
+.rules-item{display:flex;gap:12px;background:rgba(0,255,213,.05);border:1px solid rgba(0,255,213,.14);border-radius:16px;padding:13px 14px;font-size:12.5px;line-height:1.5;color:#dff5f0}
+.rules-item .ri-num{width:26px;height:26px;border-radius:50%;background:rgba(0,255,213,.12);border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rules-warn{background:rgba(255,42,95,.08);border:1px solid rgba(255,42,95,.4);border-radius:14px;padding:12px 14px;font-size:11.5px;color:#ffb3c4;line-height:1.5}
+.share-actions{display:flex;flex-direction:column;gap:10px}
+.share-btn{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;border:1px solid rgba(0,255,213,.25);background:rgba(0,255,213,.06);color:var(--text);font-weight:700;font-size:13.5px;text-align:left}
+.share-btn svg{width:20px;height:20px;flex-shrink:0;color:var(--accent)}
+.share-link{font-size:12px;color:var(--muted);word-break:break-all;background:rgba(0,0,0,.4);border:1px solid rgba(0,255,213,.14);border-radius:12px;padding:11px 13px}
 #buy-anim-modal .search-modal{align-items:center;gap:22px;min-height:240px;justify-content:center}
 .buy-coin{width:84px;height:84px;animation:buySpin 1s linear infinite}
 @keyframes buySpin{from{transform:rotateY(0) scale(1)}50%{transform:rotateY(180deg) scale(1.15)}to{transform:rotateY(360deg) scale(1)}}
@@ -333,20 +316,6 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .rg-dest b{color:var(--accent)}
 .rg-time{font-size:11px;color:var(--muted);flex-shrink:0;font-variant-numeric:tabular-nums}
 .rg-empty{color:var(--muted);text-align:center;padding:14px;font-size:13px}
-#changelog-modal{z-index:99996;align-items:stretch;padding:0}
-.changelog-box{background:radial-gradient(circle at top,#0a2a26 0%,#020304 70%);width:100%;height:100%;overflow-y:auto;padding:calc(40px + env(safe-area-inset-top)) 26px 40px;position:relative}
-.changelog-close{position:fixed;top:calc(20px + env(safe-area-inset-top));right:20px;z-index:99999;width:44px;height:44px;border-radius:50%;background:rgba(255,42,95,.15);border:1px solid var(--danger);color:var(--danger);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(255,42,95,.35)}
-.changelog-title{font-family:'Unbounded',sans-serif;font-size:28px;font-weight:800;color:var(--accent);text-align:center;margin:10px 0 4px}
-.changelog-sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:28px;letter-spacing:1px}
-.chg-section{margin-bottom:28px}
-.chg-section h3{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--accent);margin:0 0 14px;font-family:'Unbounded',sans-serif}
-.chg-section h3 svg{width:20px;height:20px;flex-shrink:0}
-.chg-item{display:flex;gap:12px;background:rgba(0,255,213,.05);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px}
-.chg-item .chg-ico{width:34px;height:34px;border-radius:10px;background:rgba(0,255,213,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chg-item .chg-ico svg{width:18px;height:18px}
-.chg-item b{display:block;font-size:14px;margin-bottom:3px}
-.chg-item span{font-size:12px;color:var(--muted);line-height:1.4}
-.chg-done{margin-top:26px}
 #gift-modal{z-index:99995;align-items:stretch;padding:0}
 .gift-box{background:radial-gradient(circle at 50% 0%,#0b2a3a 0%,#071018 50%,#020304 100%);width:100%;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 26px;text-align:center;gap:18px}
 .gift-coin{width:110px;height:110px;animation:giftFloat 2.4s ease-in-out infinite}
@@ -429,23 +398,6 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
     </div>
 </div>
 
-<div id="changelog-modal">
-    <button class="changelog-close" id="changelog-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-    <div class="changelog-box">
-        <div class="changelog-title">Обновление Vinera Radar</div>
-        <div class="changelog-sub">КАРТА УГРОЗ · ДЕКАБРЬ</div>
-        <div class="garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="chg-section">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Что добавлено</h3>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Отбой — область сразу зелёная</b><span>«РО отбой», «Ростовская область отбой ракетной и беспилотной опасности» — цвет и все метки уходят мгновенно, даже если отбой написан с опечаткой</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Честные расстояния</b><span>Плашка «в вашей области опасность» показывает расстояние только до меток, которые реально на карте сейчас — без старых событий</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Отбой гасит города и область</b><span>Отбой по области снимает тревогу и во всех городах внутри неё — больше никаких «призрачных» красных плашек</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 17c3-6 6-9 9-9s6 3 9 9"/></svg></div><div><b>Метки в поле и в море</b><span>Опасность по области без города — метка встаёт в поле или акваторию, по городу — на город</span></div></div>
-        </div>
-        <button class="onboarding-btn chg-done" id="changelog-done">Отлично, поехали</button>
-    </div>
-</div>
-
 <div id="gift-modal">
     <div class="gift-box">
         <div class="garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -463,6 +415,42 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
         <div id="geo-modal-info"></div>
         <button class="modal-close-full" id="geo-fly-btn">Показать на карте</button>
         <button class="modal-close-full" id="geo-close-btn">Закрыть</button>
+    </div>
+</div>
+
+<div id="rules-modal">
+    <div class="search-modal">
+        <h3>Правила при БПЛА</h3>
+        <div class="rules-list">
+            <div class="rules-item"><span class="ri-num">1</span><span>Услышали сирену или увидели уведомление об опасности — немедленно спускайтесь в укрытие: подземный переход, метро, паркинг, подвал.</span></div>
+            <div class="rules-item"><span class="ri-num">2</span><span>Отойдите от окон и стеклянных поверхностей. В помещении — держитесь подальше от внешних стен.</span></div>
+            <div class="rules-item"><span class="ri-num">3</span><span>Не снимайте и не фотографируйте БПЛА — вспышка и свет экрана могут вас выдать.</span></div>
+            <div class="rules-item"><span class="ri-num">4</span><span>Не публикуйте местоположение БПЛА в открытых чатах и соцсетях.</span></div>
+            <div class="rules-item"><span class="ri-num">5</span><span>Возьмите с собой документы, воду, аптечку и пауэрбанк — заранее.</span></div>
+            <div class="rules-item"><span class="ri-num">6</span><span>Выходите из укрытия только после отбоя тревоги и официального подтверждения.</span></div>
+            <div class="rules-item"><span class="ri-num">7</span><span>Обнаружили обломки или подозрительный предмет — не трогайте, сообщите на 112.</span></div>
+        </div>
+        <div class="rules-warn"><b>Важно:</b> официальные источники всегда в приоритете. Наш радар — вспомогательный инструмент, решения принимайте по данным МЧС и местных властей.</div>
+        <button class="modal-close-full" id="rules-close-btn">Понятно</button>
+    </div>
+</div>
+
+<div id="share-modal">
+    <div class="search-modal">
+        <h3>Поделиться радаром</h3>
+        <p style="font-size:12.5px;text-align:center;color:var(--muted);margin:0;">Отправьте радар друзьям и близким — пусть тоже видят опасность рядом</p>
+        <div class="share-actions">
+            <button class="share-btn" id="share-tg-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                <span>Отправить другу в Telegram</span>
+            </button>
+            <button class="share-btn" id="share-copy-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Скопировать ссылку</span>
+            </button>
+        </div>
+        <div class="share-link" id="share-link-text">https://t.me/VineraRadarr</div>
+        <button class="modal-close-full" id="share-close-btn">Закрыть</button>
     </div>
 </div>
 
@@ -511,27 +499,77 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 </div>
 
 <div id="profile-screen" class="winter-bg">
-    <div class="profile-card">
+    <div class="profile-hero">
         <div class="profile-avatar" id="profile-avatar-letter">U</div>
         <div class="profile-name" id="profile-name">Загрузка...</div>
         <div class="profile-badge" id="profile-role-badge">ПОЛЬЗОВАТЕЛЬ</div>
-        <div class="profile-stats">
-            <div><div class="profile-stat-value" id="profile-stat-markers">0</div><div class="profile-stat-label">Меток</div></div>
-            <div><div class="profile-stat-value" id="profile-stat-role">Пользователь</div><div class="profile-stat-label">Статус</div></div>
-            <div><div class="profile-stat-value" id="profile-stat-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
+        <div class="profile-chips">
+            <div class="pf-chip"><b id="profile-stat-markers">0</b><span>Меток</span></div>
+            <div class="pf-chip"><b id="profile-stat-role">Пользователь</b><span>Статус</span></div>
+            <div class="pf-chip gold"><b id="profile-stat-balance" style="color:#ffd700;">0</b><span>Коинов</span></div>
         </div>
     </div>
-    <div class="profile-menu">
-        <div class="menu-item" id="profile-request-btn"><span>Оставить заявку на метку</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M12 5v14M5 12h14"/></svg></div>
-        <div class="req-pending-note" id="profile-request-pending" style="display:none;"><span>Вы отправили заявку на метку — подождите, пока её подтвердят</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div class="menu-item" id="profile-sound-btn"><span>Включить звук</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
-        <div class="menu-item" id="profile-share-geo-btn"><span>Поделиться гео</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div class="menu-item" id="profile-search-city-btn"><span>Выбрать город</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
-        <a href="https://t.me/VineraRadarr" target="_blank" class="menu-item"><span>Связь с владельцем</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-        <div class="menu-item" id="admin-toggle-btn" style="display:none;"><span>Админ-панель</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-        <div class="menu-item" onclick="switchTab('tasks')"><span>Задания</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="menu-item" onclick="switchTab('inventory')"><span>Мой Инвентарь</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
-        <div class="menu-item danger" id="logout-btn"><span>Выйти</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
+    <div class="req-pending-note" id="profile-request-pending" style="display:none;"><span>Вы отправили заявку на метку — подождите, пока её подтвердят</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div class="pf-group">
+        <div class="pf-group-label">Безопасность</div>
+        <div class="pf-row" id="profile-rules-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <span class="pf-title">Правила при беспилотной опасности</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+        <div class="pf-row" id="profile-share-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span class="pf-title">Поделиться радаром</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+        <div class="pf-row" id="profile-sound-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span class="pf-title">Звук оповещений</span>
+            <span class="pf-val accent" id="sound-state">Выкл</span>
+        </div>
+        <div class="pf-row" id="profile-share-geo-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="pf-title">Поделиться гео</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+    </div>
+    <div class="pf-group">
+        <div class="pf-group-label">Аккаунт</div>
+        <div class="pf-row" id="profile-request-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="pf-title">Оставить заявку на метку</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+        <div class="pf-row" id="profile-search-city-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span class="pf-title">Выбрать город</span>
+            <span class="pf-val" id="city-val">—</span>
+        </div>
+        <div class="pf-row" onclick="switchTab('tasks')">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span class="pf-title">Задания</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+        <div class="pf-row" onclick="switchTab('inventory')">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span class="pf-title">Мой инвентарь</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+        <div class="pf-row" id="admin-toggle-btn" style="display:none;">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="pf-title">Админ-панель</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </div>
+        <a href="https://t.me/VineraRadarr" target="_blank" class="pf-row">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span class="pf-title">Связь с владельцем</span>
+            <span class="pf-arrow" style="color:var(--muted);">›</span>
+        </a>
+        <div class="pf-row danger" id="logout-btn">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span class="pf-title">Выйти</span>
+            <span class="pf-arrow" style="color:var(--danger);">›</span>
+        </div>
     </div>
 </div>
 
@@ -663,19 +701,27 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
         <div class="profile-avatar" id="up-avatar" style="width:64px;height:64px;font-size:26px;margin:0;">U</div>
         <h3 id="up-name" style="font-size:18px;">—</h3>
         <div class="profile-badge" id="up-role">ПОЛЬЗОВАТЕЛЬ</div>
-        <div class="profile-stats" style="border-top:1px solid var(--border);">
-            <div><div class="profile-stat-value" id="up-markers">0</div><div class="profile-stat-label">Меток</div></div>
-            <div><div class="profile-stat-value" id="up-balance" style="color:#ffd700;">0</div><div class="profile-stat-label">Коинов</div></div>
+        <div class="profile-chips" style="margin-top:6px;">
+            <div class="pf-chip"><b id="up-markers">0</b><span>Меток</span></div>
+            <div class="pf-chip gold"><b id="up-balance" style="color:#ffd700;">0</b><span>Коинов</span></div>
         </div>
         <div id="up-admin-actions" style="display:none;flex-direction:column;gap:8px;width:100%;"></div>
         <div class="modal-buttons"><button class="modal-btn-cancel" id="up-close-btn" style="width:100%;">Закрыть</button></div>
     </div>
 </div>
-<style>
-/* УВЕДОМЛЕНИЯ ПАРСЕРА: выше и чуть меньше */
-#status-toast{top:calc(150px + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%) translateY(-10px);padding:8px 15px;font-size:11px;border-radius:16px}
-#status-toast.counting{color:#ffe9c2}
-</style>
+<div id="admin-user-modal">
+    <div class="search-modal">
+        <div style="display:flex;align-items:center;gap:14px;">
+            <div class="au-ava" id="au-avatar" style="width:52px;height:52px;font-size:20px;">U</div>
+            <div style="flex:1;min-width:0;">
+                <div class="au-name" id="au-name" style="font-size:17px;">—</div>
+                <div class="au-meta" id="au-meta"></div>
+            </div>
+        </div>
+        <div class="aum-actions" id="au-actions"></div>
+        <div class="modal-buttons"><button class="modal-btn-cancel" id="au-close-btn" style="width:100%;">Закрыть</button></div>
+    </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -762,6 +808,7 @@ let myRegionName=null,myRegionFeature=null;
 let feedCity=localStorage.getItem('vinera_feed_city')||'';
 let feedHours=parseInt(localStorage.getItem('vinera_feed_hours'))||24;
 let zoomDebounce=null;
+let adminViewingUser=null;
 
 const TYPE_COLOR={'БПЛА':'#f59e0b','Ракета':'#ff2a5f','Взрыв':'#ff2a5f','Работа ПВО':'#f59e0b','Сирена':'#a855f7','Истребитель':'#3b82f6','Тихо':'#10b981','Отбой':'#22c55e'};
 const TYPE_SPEED={'БПЛА':'170 км/ч','Ракета':'420 км/ч'};
@@ -942,7 +989,7 @@ function tickClock(){
 }
 
 document.addEventListener('pointerdown',e=>{
- const btn=e.target.closest('button,.menu-item,.marker-btn,.nav-btn,.time-chip,.feed-filter-badge,.admin-menu-btn,.feed-city-chip');
+ const btn=e.target.closest('button,.menu-item,.marker-btn,.nav-btn,.time-chip,.feed-filter-badge,.admin-menu-btn,.feed-city-chip,.pf-row,.au-card,.share-btn');
  if(!btn||btn.disabled)return;
  try{
   const r=btn.getBoundingClientRect();
@@ -1066,11 +1113,46 @@ async function checkSession(){
  if(!feedCity&&currentCity){feedCity=currentCity;localStorage.setItem('vinera_feed_city',feedCity);}
  syncFeedControls();
  updateGeoBanner();refreshAlerts();
- maybeShowChangelog();maybeShowGift();
+ maybeShowUpdate();
+ maybeShowGift();
 }
 
-function maybeShowChangelog(){if(localStorage.getItem('vinera_changelog_seen'))return;$('changelog-modal').classList.add('active');}
-function closeChangelog(){localStorage.setItem('vinera_changelog_seen','1');$('changelog-modal').classList.remove('active');}
+// ОБНОВЛЕНИЕ НА ВЕСЬ ЭКРАН: показывается ОДИН РАЗ каждому пользователю,
+// факт показа хранится локально — прочитал, закрыл, больше не появляется
+function maybeShowUpdate(){
+ if(localStorage.getItem('vinera_update_seen'))return;
+ const box=document.createElement('div');
+ box.id='update-modal';
+ box.innerHTML=`
+ <style>
+ #update-modal{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 0%,#0b2a26 0%,#07131c 55%,#020304 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+ #update-modal .upd-box{max-width:380px;width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(160deg,rgba(8,26,30,.8),rgba(2,6,8,.92));border:1px solid rgba(0,255,213,.4);border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 0 60px rgba(0,255,213,.15);animation:updIn .5s cubic-bezier(.34,1.4,.64,1)}
+ @keyframes updIn{from{transform:scale(.85) translateY(24px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+ #update-modal .upd-title{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:800;background:linear-gradient(135deg,#00ffd5,#5eead4,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+ #update-modal .upd-sub{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:20px}
+ #update-modal .upd-item{display:flex;gap:12px;text-align:left;background:rgba(0,255,213,.05);border:1px solid rgba(0,255,213,.16);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+ #update-modal .upd-item .ui-ico{width:34px;height:34px;border-radius:10px;background:rgba(0,255,213,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent)}
+ #update-modal .upd-item b{display:block;font-size:13.5px;margin-bottom:3px;color:#fff}
+ #update-modal .upd-item span{font-size:11.5px;color:var(--muted);line-height:1.45}
+ #update-modal .upd-btn{width:100%;padding:16px;border-radius:16px;background:linear-gradient(135deg,#00ffd5,#008b8b);color:#000;font-weight:800;font-size:15px;margin-top:8px}
+ </style>
+ <div class="upd-box">
+  <div class="upd-title">Глобальное обновление</div>
+  <div class="upd-sub">Vinera Radar · декабрь</div>
+  <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Точные места опасности</b><span>Парсер теперь распознаёт города и районы: метки встают там, где реально зафиксирована угроза — с направлением полёта и траекторией</span></div></div>
+  <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l5 5 9-10"/></svg></div><div><b>Мгновенный отбой</b><span>«РО отбой», «отбой ракетной и беспилотной опасности» — область сразу становится зелёной, метки и плашки исчезают</span></div></div>
+  <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><b>Честные расстояния</b><span>«Ближайшая метка — N км» показывает только то, что реально на карте сейчас, без устаревших событий</span></div></div>
+  <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Правила и шаринг</b><span>В профиле появились правила при беспилотной опасности и кнопка «Поделиться радаром»</span></div></div>
+  <button class="upd-btn" id="update-close-btn">Понятно, закрыть</button>
+ </div>`;
+ document.body.appendChild(box);
+ $('update-close-btn').onclick=()=>{
+  localStorage.setItem('vinera_update_seen','1');
+  const el=$('update-modal');
+  if(el)el.remove();
+ };
+}
+
 function maybeShowGift(){if(localStorage.getItem('vinera_gift_seen'))return;$('gift-modal').classList.add('active');}
 $('gift-claim-btn').onclick=async function(){
  this.disabled=true;this.textContent='Зачисляем...';
@@ -1081,8 +1163,6 @@ $('gift-claim-btn').onclick=async function(){
  showToast(`Подарок получен! +${amount} коинов`);
  renderProfile();
 };
-$('changelog-close').onclick=closeChangelog;
-$('changelog-done').onclick=closeChangelog;
 
 window.requestGeo=function(){
  if(!navigator.geolocation)return showToast('Геолокация не поддерживается',true);
@@ -1469,8 +1549,7 @@ function computeMyRegion(){
  }
 }
 
-// СТАТУС ГОРОДА: если область красится — в статусе пишется ТИП опасности
-// («Опасность по БПЛА» — жёлтая, «Ракетная опасность» / «Тревога по БПЛА» — красная)
+// СТАТУС ГОРОДА: тип оповещения области задаёт и статус, и баннер
 function updateStatusPill(){
  const alerts=activeRegionAlerts();
  const z=map?map.getZoom():6;
@@ -1510,8 +1589,7 @@ function updateStatusPill(){
  $('status-dot').style.background=color;
  $('status-dot').style.boxShadow=`0 0 8px ${color}`;
 
- // Ближайшая метка: ТОЛЬКО live-метки (15 минут) — цифра совпадает с картой,
- // никаких расстояний до старых «призраков», которые люди пугают
+ // Ближайшая метка: ТОЛЬКО live-метки (15 минут) — цифра совпадает с картой
  let nearThreat=null,nearKm=Infinity;
  for(const m of markersData){
   if(!withinLive(m)||!isParser(m.author)||!THREAT_TYPES.includes(m.type)||allclearCovers(m))continue;
@@ -1523,11 +1601,16 @@ function updateStatusPill(){
   if(d!==null&&d<nearKm){nearKm=d;nearThreat=m;}
  }
  const banner=$('region-alert-banner');
- if(nearThreat){
-  const kind=nearThreat.type;
+ // Тип баннера: сначала оповещение области, потом ближайшая live-метка —
+ // «Ракетная опасность» в статусе = ракетный баннер
+ let kind=null;
+ if(regAlert)kind=alerts[regAlert].type;
+ else if(nearThreat)kind=nearThreat.type;
+ if(kind){
   banner.style.display='flex';
-  banner.className='region-alert-banner '+(kind==='Ракета'?'rocket':'drone');
-  banner.innerHTML=`<div class="rab-title"><span class="rab-dot"></span>В вашей области ${kind==='Ракета'?'ракетная':'беспилотная'} опасность</div>
+  banner.className='region-alert-banner '+(kind==='Ракета'||kind==='Взрыв'?'rocket':'drone');
+  const word=kind==='Ракета'?'ракетная':(kind==='Взрыв'?'взрывы в области':'беспилотная');
+  banner.innerHTML=`<div class="rab-title"><span class="rab-dot"></span>В вашей области ${word} опасность</div>
    <div class="rab-sub">${nearKm<Infinity?`ближайшая метка — ${nearKm} км от вас`:'следите за укрытиями'}</div>`;
  }else{
   banner.style.display='none';
@@ -1745,7 +1828,7 @@ async function loadRegionsGeo(){
  geoLoading=false;
 }
 
-// ПОДСВЕТКА ОБЛАСТЕЙ: жёлтая — опасность, красная — 5+ БПЛА / 2+ ракеты / ракетная тревога,
+// ПОДСВЕТКА ОБЛАСТЕЙ: жёлтая — опасность, красная — тревога/ракеты/5+ БПЛА,
 // зелёная — есть свежий отбой и меток угроз не осталось. Отбой → сразу зелёная.
 function updateRegionOverlay(){
  if(!regionsLayer)return;
@@ -1827,9 +1910,25 @@ window.openRegionModal=function(feature){
 };
 $('rg-close-btn').onclick=()=>$('region-modal').classList.remove('active');
 
+// ПРАВИЛА И ПОДЕЛИТЬСЯ
+$('rules-close-btn').onclick=()=>$('rules-modal').classList.remove('active');
+$('share-close-btn').onclick=()=>$('share-modal').classList.remove('active');
+const SHARE_URL='https://t.me/VineraRadarr';
+const SHARE_TEXT='Смотри где сейчас БПЛА и ракеты — радар Vinera Radar: '+SHARE_URL;
+$('share-tg-btn').onclick=()=>{
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg&&tg.openTelegramLink)tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent('Радар БПЛА в реальном времени'));
+ else window.open('https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent('Радар БПЛА в реальном времени'),'_blank');
+ $('share-modal').classList.remove('active');
+};
+$('share-copy-btn').onclick=()=>{
+ navigator.clipboard.writeText(SHARE_TEXT).then(()=>showToast('Ссылка скопирована!')).catch(()=>showToast('Не удалось скопировать',true));
+ $('share-modal').classList.remove('active');
+};
+
 window.openUserProfile=async function(username){
  if(!username)return;
- const{data:u}=await supabaseClient.from('profiles').select('username, role, total_markers, balance, active_nick').eq('username',username).maybeSingle();
+ const{data:u}=await supabaseClient.from('profiles').select('username, role, total_markers, balance, active_nick, is_banned, warnings').eq('username',username).maybeSingle();
  if(!u)return showToast('Профиль не найден',true);
  $('up-avatar').textContent=(u.username||'U').charAt(0).toUpperCase();
  const nameEl=$('up-name');
@@ -1858,6 +1957,30 @@ window.openUserProfile=async function(username){
 };
 $('up-close-btn').onclick=()=>{$('user-profile-modal').classList.remove('active');};
 
+// АДМИНКА: карточка пользователя с действиями ровным рядом
+window.openAdminUser=async function(username){
+ adminViewingUser=username;
+ const{data:u}=await supabaseClient.from('profiles').select('username, role, is_banned, warnings, total_markers, balance').eq('username',username).maybeSingle();
+ if(!u)return showToast('Профиль не найден',true);
+ $('au-avatar').textContent=(u.username||'U').charAt(0).toUpperCase();
+ $('au-name').innerHTML=esc(u.username)+(u.is_banned?' <span class="au-tag banned">БАН</span>':(u.role==='admin'?' <span class="au-tag admin">АДМИН</span>':u.role==='moderator'?' <span class="au-tag moderator">МОД</span>':''));
+ $('au-meta').innerHTML=`<span>Роль: ${esc(REAL_ROLE_NAMES[u.role]||u.role)}</span><span>Меток: ${u.total_markers||0}</span><span>Коинов: ${u.balance||0}</span><span>Выговоры: ${u.warnings||0}/3</span>`;
+ const act=$('au-actions');
+ const isMod=u.role==='moderator';
+ const isAdminSelf=u.username===ADMIN_USERNAME;
+ act.innerHTML=isAdminSelf
+  ?'<div style="width:100%;text-align:center;color:var(--muted);font-size:12px;">Это владелец радара — действия недоступны</div>'
+  :`
+  <button class="aum-act-ban" onclick="adminBan('${u.id}',${!!u.is_banned})">${u.is_banned?'Разбанить':'Забанить'}</button>
+  <button class="aum-act-warn" onclick="adminWarn('${u.id}')">Выговор</button>
+  <button class="aum-act-mod" onclick="toggleModerator('${esc(username)}',${isMod})">${isMod?'Снять мод':'Сделать мод'}</button>
+  <button class="aum-act-coin" onclick="openAdminUser('${esc(username)}');document.getElementById('au-coin-input').focus();">Коины</button>
+  <div class="aum-coin-row"><input type="number" id="au-coin-input" placeholder="Сколько коинов выдать" min="1"><button class="aum-act-coin" style="flex-shrink:0;" onclick="adminGiveCoins('${esc(username)}')">Выдать</button></div>
+  <div style="width:100%;text-align:center;font-size:10.5px;color:var(--muted);">Нажмите на ник на карте или в списке, чтобы открыть этот профиль</div>`;
+ $('admin-user-modal').classList.add('active');
+};
+$('au-close-btn').onclick=()=>{$('admin-user-modal').classList.remove('active');};
+
 function displayRole(){
  if(currentRole==='admin')return 'Админ';
  if(currentRole==='moderator')return 'Модератор';
@@ -1877,6 +2000,9 @@ async function renderProfile(){
  badge.textContent=displayRole().toUpperCase();
  badge.className='profile-badge '+badgeForDisplay();
  $('profile-stat-role').textContent=displayRole();
+ $('sound-state').textContent=soundEnabled?'Вкл':'Выкл';
+ const cityEl=$('city-val');
+ if(cityEl)cityEl.textContent=currentCity||'—';
  const{data}=await supabaseClient.from('profiles').select('total_markers, balance, active_nick').eq('id',currentUserId).single();
  if(data){
   $('profile-stat-markers').textContent=data.total_markers||0;
@@ -2165,19 +2291,23 @@ window.renderAdmin=async function(tab='users'){
  const content=$('admin-content');
  content.innerHTML='<div style="text-align:center;">Загрузка...</div>';
  if(tab==='users'){
+  // РОВНЫЙ СПИСОК: сначала просто карточки, действия открываются по клику
   const{data:users}=await supabaseClient.from('profiles').select('id, username, role, is_banned, warnings, total_markers, balance');
   content.innerHTML='';
   (users||[]).forEach(u=>{
    if(u.username===ADMIN_USERNAME)return;
-   content.innerHTML+=`<div class="admin-item">
-    <span class="admin-username" data-user="${esc(u.username)}">${esc(u.username)}</span> ${u.is_banned?'<span style="color:var(--danger)">[БАН]</span>':''}
-    <br><span style="font-size:11px;color:var(--muted)">Роль: ${esc(REAL_ROLE_NAMES[u.role]||u.role)} | Меток: ${u.total_markers||0} | Коинов: ${u.balance||0}</span>
-    <div style="display:flex;gap:6px;margin-top:10px;">
-     <button class="btn-ban" onclick="adminBan('${u.id}',${!!u.is_banned})">${u.is_banned?'Разбанить':'Забанить'}</button>
-     <button class="btn-ban" style="background:#f59e0b;border-color:#f59e0b;color:#000;" onclick="adminWarn('${u.id}')">Выговор</button>
-     ${currentRole==='admin'?`<button class="btn-coin" onclick="giveCoinsPrompt('${esc(u.username)}')">Выдать монеты</button>`:''}
-    </div></div>`;
+   content.innerHTML+=`<div class="au-card" onclick="openAdminUser('${esc(u.username)}')">
+    <div class="au-ava">${esc((u.username||'U').charAt(0).toUpperCase())}</div>
+    <div class="au-info">
+     <div class="au-name">${esc(u.username)}
+      ${u.is_banned?'<span class="au-tag banned">БАН</span>':(u.role==='admin'?'<span class="au-tag admin">АДМИН</span>':u.role==='moderator'?'<span class="au-tag moderator">МОД</span>':'')}
+     </div>
+     <div class="au-meta"><span>Меток: ${u.total_markers||0}</span><span>Коинов: ${u.balance||0}</span><span>Выговоры: ${u.warnings||0}/3</span></div>
+    </div>
+    <div style="color:var(--muted);font-size:18px;flex-shrink:0;">›</div>
+   </div>`;
   });
+  if(!users||users.length<=1)content.innerHTML+='<div style="text-align:center;color:var(--muted);padding:20px;">Пользователей нет</div>';
  }else if(tab==='markers'){
   const all=markersData.filter(withinFeed);
   let html='';
@@ -2203,9 +2333,12 @@ window.renderAdmin=async function(tab='users'){
   content.innerHTML='';
   if(!reqs||!reqs.length)content.innerHTML='<div style="text-align:center;color:var(--muted);padding:20px;">Заявок нет</div>';
   (reqs||[]).forEach(r=>{
-   content.innerHTML+=`<div class="admin-item">
-    <span class="admin-username" data-user="${esc(r.username)}">${esc(r.username)}</span><br><span style="font-size:11px;color:var(--muted)">Город: ${esc(r.city||'?')}</span>
-    <div style="display:flex;gap:6px;margin-top:10px;">
+   content.innerHTML+=`<div class="adm-req-card">
+    <div class="adm-req-top">
+     <span class="adm-req-name" data-user="${esc(r.username)}">${esc(r.username)}</span>
+     <span class="adm-req-city">${esc(r.city||'?')}</span>
+    </div>
+    <div class="adm-req-actions">
      <button class="btn-ok" onclick="adminApprove('${r.id}')">Одобрить</button>
      <button class="btn-ban" onclick="adminDeny('${r.id}')">Отклонить</button>
     </div></div>`;
@@ -2232,12 +2365,13 @@ window.adminDeleteAllMarkers=async function(){
  markersData=[];redrawAll();renderFeed();
  showToast('Все метки удалены');renderAdmin('markers');
 };
-window.adminBan=(id,isBanned)=>supabaseClient.rpc('rpc_admin_ban',{p_user_id:id,p_banned:!isBanned}).then(()=>{showToast('Бан изменен');renderAdmin();});
+window.adminBan=(id,isBanned)=>supabaseClient.rpc('rpc_admin_ban',{p_user_id:id,p_banned:!isBanned}).then(()=>{showToast('Бан изменен');$('admin-user-modal').classList.remove('active');renderAdmin('users');});
 window.adminWarn=async(id)=>{
  const{data:w,error}=await supabaseClient.rpc('rpc_admin_warn',{p_user_id:id});
  if(error)return showToast('Ошибка: '+error.message,true);
  showToast(w>=3?'Забанен (3 выговора)':`Выговор (${w}/3)`);
- renderAdmin();
+ $('admin-user-modal').classList.remove('active');
+ renderAdmin('users');
 };
 window.adminDelMarker=async function(id){
  const card=$('am-card-'+id);
@@ -2248,26 +2382,14 @@ window.adminDelMarker=async function(id){
  removeMarkerEverywhere(id);
  showToast('Метка удалена');renderAdmin('markers');
 };
-window.giveCoinsPrompt=function(username){
- const amount=prompt('Сколько коинов выдать пользователю '+username+'?');
- if(amount===null)return;
- const n=parseInt(amount);
- if(!n||n<=0)return showToast('Введите корректную сумму',true);
- adminGiveCoinsNum(username,n);
-};
-window.adminGiveCoinsNum=async function(username,amount){
- const{error}=await supabaseClient.rpc('rpc_admin_give_coins',{p_username:username,p_amount:amount});
- if(error)return showToast('Ошибка: '+error.message,true);
- showToast(`Выдано ${amount} коинов: ${username}`);
- renderAdmin('users');
-};
 window.adminGiveCoins=async function(username){
- const input=$('up-coin-input');
+ const input=document.getElementById('au-coin-input')||document.getElementById('up-coin-input');
  const amount=parseInt(input?input.value:0);
  if(!amount||amount<=0)return showToast('Введите сумму',true);
  const{error}=await supabaseClient.rpc('rpc_admin_give_coins',{p_username:username,p_amount:amount});
  if(error)return showToast('Ошибка: '+error.message,true);
  showToast(`Выдано ${amount} коинов: ${username}`);
+ $('admin-user-modal').classList.remove('active');
  $('user-profile-modal').classList.remove('active');
  renderAdmin('users');
 };
@@ -2275,11 +2397,12 @@ window.toggleModerator=async function(username,isMod){
  const{error}=await supabaseClient.rpc('rpc_admin_set_role',{p_username:username,p_role:isMod?'user':'moderator'});
  if(error)return showToast('Ошибка: '+error.message,true);
  showToast(isMod?'Модератор снят':'Назначен модератором');
+ $('admin-user-modal').classList.remove('active');
  $('user-profile-modal').classList.remove('active');
  renderAdmin('users');
 };
 document.addEventListener('click',e=>{
- const el=e.target.closest('.pop-author,.admin-username');
+ const el=e.target.closest('.pop-author,.adm-req-name');
  if(el&&el.dataset.user)openUserProfile(el.dataset.user);
 });
 
@@ -2303,6 +2426,23 @@ function bindEvents(){
  on('show-markers-btn',()=>$('markers-sheet').classList.toggle('active'));
  on('sheet-close-btn',()=>$('markers-sheet').classList.remove('active'));
  document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchTab(b.getAttribute('data-tab')));
+ // НОВЫЕ КНОПКИ ПРОФИЛЯ
+ on('profile-rules-btn',()=>$('rules-modal').classList.add('active'));
+ on('profile-share-btn',()=>$('share-modal').classList.add('active'));
+ on('profile-sound-btn',function(){
+  soundEnabled=!soundEnabled;
+  const st=$('sound-state');
+  if(st)st.textContent=soundEnabled?'Вкл':'Выкл';
+  if(soundEnabled){playMchsAlert();showToast('Звук оповещений включен');}
+  else{try{speechSynthesis.cancel();}catch(e){}}
+ });
+ on('profile-share-geo-btn',async()=>{
+  if(!myGeo){window.requestGeo();return;}
+  const url=`https://www.openstreetmap.org/?mlat=${myGeo.lat}&mlon=${myGeo.lon}#map=16/${myGeo.lat}/${myGeo.lon}`;
+  const text=`Мой радар здесь: ${url}`;
+  if(navigator.share)navigator.share({title:'Vinera Radar',text}).catch(()=>{});
+  else{navigator.clipboard.writeText(text);showToast('Ссылка скопирована!');}
+ });
  on('feed-city-btn',async function(){
   const inp=$('feed-city-input');
   const city=(inp?inp.value:'').trim();
@@ -2354,19 +2494,6 @@ function bindEvents(){
   updateRequestUi();
   showToast('Заявка отправлена! Подождите, пока её подтвердят');
   $('request-modal').classList.remove('active');
- });
- on('profile-sound-btn',function(){
-  soundEnabled=!soundEnabled;
-  this.querySelector('span').textContent=soundEnabled?'Выключить звук':'Включить звук';
-  if(soundEnabled){playMchsAlert();showToast('Звук оповещений включен');}
-  else{try{speechSynthesis.cancel();}catch(e){}}
- });
- on('profile-share-geo-btn',async()=>{
-  if(!myGeo){window.requestGeo();return;}
-  const url=`https://www.openstreetmap.org/?mlat=${myGeo.lat}&mlon=${myGeo.lon}#map=16/${myGeo.lat}/${myGeo.lon}`;
-  const text=`Мой радар здесь: ${url}`;
-  if(navigator.share)navigator.share({title:'Vinera Radar',text}).catch(()=>{});
-  else{navigator.clipboard.writeText(text);showToast('Ссылка скопирована!');}
  });
  on('profile-search-city-btn',()=>$('search-modal-overlay').classList.add('active'));
  on('modal-cancel-btn',()=>$('search-modal-overlay').classList.remove('active'));
