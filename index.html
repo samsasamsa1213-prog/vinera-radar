@@ -1239,10 +1239,13 @@ function pMissileIcon(m,scale){
 async function clearThreatsForRegion(cityText,target){
  if(!cityText)return;
  const t=target||'Все';
- const match=m=>t==='Все'||m.type===t;
+ // 'Все' — гасим все угрозы + ПВО + сирены; typed — свой тип + ПВО
+ const match=m=>t==='Все'
+  ?(THREAT_TYPES.includes(m.type)||m.type==='Работа ПВО'||m.type==='Сирена')
+  :(m.type===t||m.type==='Работа ПВО');
  const ids=new Set();
  for(const m of markersData){
-  if(!THREAT_TYPES.includes(m.type)||!match(m))continue;
+  if(!match(m))continue;
   if(m.city&&sameRegion(m.city,cityText))ids.add(m.id);
  }
  if(regionsLayer){
@@ -1250,7 +1253,7 @@ async function clearThreatsForRegion(cityText,target){
    const rn=regionNameOf(l.feature.properties);
    if(rn&&sameRegion(rn,cityText)){
     for(const m of markersData){
-     if(THREAT_TYPES.includes(m.type)&&match(m)&&m.lat&&pointInPolys(m.lat,m.lng,l.feature.geometry))ids.add(m.id);
+     if(match(m)&&m.lat&&pointInPolys(m.lat,m.lng,l.feature.geometry))ids.add(m.id);
     }
    }
   });
@@ -1260,6 +1263,7 @@ async function clearThreatsForRegion(cityText,target){
   removeMarkerEverywhere(id);
  }
 }
+
 async function clearAllclearForRegion(cityText){
  if(!cityText)return;
  try{
@@ -1699,10 +1703,10 @@ function updateRegionOverlay(){
   if(!cls&&rname){
    const hasAc=allclearList.some(a=>sameRegion(a.city,rname));
    if(hasAc){
-    const hasAlerts=Object.keys(alerts).some(k=>sameRegion(k,rname));
-    if(!hasAlerts&&dronesIn===0&&rocketsIn===0)cls='region-ok';
+    if(dronesIn===0&&rocketsIn===0)cls='region-ok';
    }
   }
+
   if(!cls){l.setStyle({fillOpacity:0,color:'transparent',weight:0});return;}
   l.setStyle(cls==='region-danger'
    ?{fillColor:'#ff2a5f',fillOpacity:.45,color:'#ff2a5f',weight:2.5,opacity:.95}
