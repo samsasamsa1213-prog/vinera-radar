@@ -190,7 +190,7 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .marker-btn.selected{background:rgba(0,255,213,.15);border-color:var(--accent);color:#fff}
 .sheet-close-btn{margin-top:14px;width:100%;padding:13px;border-radius:16px;background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:800;font-size:14px}
 
-/* ===== ПРОФИЛЬ: ПЛИТКИ В 3 СТОЛБЦА ===== */
+/* ===== ПРОФИЛЬ: КАРТОЧКИ С РЯДАМИ ===== */
 .profile-hero{position:relative;background:linear-gradient(rgba(6,14,14,.72),rgba(2,6,8,.9)),url('fon.jpg') center/cover;backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:30px 20px 18px;text-align:center;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
 .profile-avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#00ffd5,#008b8b);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#000;font-weight:800;box-shadow:0 0 25px rgba(0,255,213,.4)}
 .profile-name{font-size:21px;font-family:'Unbounded',sans-serif;color:var(--accent);text-shadow:0 0 15px rgba(0,255,213,.4);display:inline-block;margin-bottom:8px}
@@ -200,15 +200,17 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .pf-chip b{font-size:16px;font-weight:800;color:#fff}
 .pf-chip.gold b{color:#ffd700;text-shadow:0 0 8px rgba(255,215,0,.4)}
 .pf-chip span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.pf-section-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin:4px 2px 10px;flex-shrink:0}
-.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.pf-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 6px;border-radius:20px;background:rgba(8,16,16,.55);border:1px solid rgba(0,255,213,.16);color:var(--text);font-size:11px;font-weight:700;text-align:center;line-height:1.25;min-height:96px;cursor:pointer;text-decoration:none;overflow:hidden}
-.pf-tile:active{transform:scale(.93);border-color:var(--accent);background:rgba(0,255,213,.08)}
-.pf-tile .pf-tile-ico{width:26px;height:26px;flex-shrink:0}
-.pf-tile .pf-sub{color:var(--accent);font-size:10px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pf-tile.danger{border-color:rgba(255,42,95,.3)}
-.pf-tile.danger .pf-tile-ico{color:var(--danger)}
-.pf-tile.warn .pf-tile-ico{color:var(--warn)}
+.pf-group{background:rgba(8,16,16,.55);backdrop-filter:blur(12px);border:1px solid rgba(0,255,213,.16);border-radius:22px;overflow:hidden;margin-bottom:14px;animation:panelIn .45s cubic-bezier(.34,1.3,.64,1)}
+.pf-group-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;padding:14px 18px 4px}
+.pf-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;border-bottom:1px solid rgba(0,255,213,.08);font-size:14px;font-weight:600;color:var(--text);background:transparent;text-decoration:none;transition:background .25s;width:100%;text-align:left}
+.pf-row:last-child{border-bottom:none}
+.pf-row:active{background:rgba(0,255,213,.07)}
+.pf-row .pf-ico{width:20px;height:20px;flex-shrink:0}
+.pf-row .pf-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row .pf-val{color:var(--muted);font-size:12.5px;font-weight:700;flex-shrink:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row .pf-val.accent{color:var(--accent)}
+.pf-row .pf-arrow{color:var(--muted);flex-shrink:0}
+.pf-row.danger .pf-title,.pf-row.danger .pf-ico,.pf-row.danger .pf-arrow{color:var(--danger)}
 .req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#ffe9c2;font-weight:600;font-size:12.5px;margin-bottom:14px;flex-shrink:0}
 .req-pending-note svg{flex-shrink:0;width:20px;height:20px}
 .badge-admin{background:rgba(0,255,213,.12)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 14px rgba(0,255,213,.35)}
@@ -310,14 +312,12 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .am-meta{font-size:11px;color:var(--muted);margin-top:2px}
 .am-del{width:36px;height:36px;border-radius:12px;background:rgba(255,42,95,.1);border:1px solid rgba(255,42,95,.4);color:var(--danger);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .admin-danger-all{background:rgba(255,42,95,.12);color:#ffd3dc;border:1px solid rgba(255,42,95,.5);padding:13px;border-radius:14px;font-weight:800;font-size:13px;width:100%;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px}
-#admin-user-modal .aum-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;width:100%}
-#admin-user-modal .aum-actions button{flex:1;min-width:45%;padding:12px 10px;border-radius:14px;font-weight:800;font-size:12.5px;border:1px solid}
-.aum-act-ban{background:rgba(255,42,95,.1);color:var(--danger);border-color:rgba(255,42,95,.5)!important}
-.aum-act-ok{background:rgba(16,185,129,.1);color:#10b981;border-color:rgba(16,185,129,.5)!important}
-.aum-act-warn{background:rgba(245,158,11,.1);color:#f59e0b;border-color:rgba(245,158,11,.5)!important}
-.aum-act-mod{background:rgba(14,165,233,.1);color:#0ea5e9;border-color:rgba(14,165,233,.5)!important}
-.aum-act-coin{background:rgba(255,215,0,.1);color:#ffd700;border-color:rgba(255,215,0,.5)!important}
-.aum-coin-row{display:flex;gap:8px;width:100%}
+/* Действия в карточке пользователя: единый бирюзовый ряд */
+#admin-user-modal .aum-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px;width:100%}
+.aum-btn{padding:13px 10px;border-radius:14px;font-weight:800;font-size:12.5px;border:1px solid rgba(0,255,213,.35);background:rgba(0,255,213,.06);color:var(--accent);text-align:center;width:100%}
+.aum-btn:active{transform:scale(.94);background:rgba(0,255,213,.12)}
+.aum-btn.wide{grid-column:span 2}
+.aum-coin-row{grid-column:span 2;display:flex;gap:8px}
 .aum-coin-row input{flex:1;background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:14px;color:#fff;padding:12px;font-size:13px;font-weight:700;outline:none;text-align:center;min-width:0}
 .adm-req-card{background:rgba(8,16,16,.6);border:1px solid rgba(0,255,213,.16);border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .adm-req-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -325,9 +325,9 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .adm-req-city{font-size:11.5px;color:var(--muted)}
 .adm-req-actions{display:flex;gap:8px;margin-top:12px}
 .adm-req-actions button{flex:1;padding:11px;border-radius:12px;font-weight:800;font-size:12.5px;border:1px solid;cursor:pointer}
-.btn-ban{background:rgba(255,42,95,.1);color:var(--danger);border:1px solid var(--danger);font-weight:700;font-size:12px}
-.btn-ok{background:rgba(16,185,129,.1);color:#10b981;border:1px solid #10b981;font-weight:700;font-size:12px}
-.btn-coin{background:linear-gradient(135deg,#ffd700,#b8860b);color:#1a1000;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:12px;flex-shrink:0}
+.btn-ok{background:rgba(0,255,213,.08);color:var(--accent);border:1px solid var(--accent);font-weight:700;font-size:12px}
+.btn-ban{background:rgba(0,255,213,.04);color:var(--muted);border:1px solid var(--border);font-weight:700;font-size:12px}
+.btn-coin{background:rgba(0,255,213,.08);color:var(--accent);border:1px solid rgba(0,255,213,.4);padding:9px 14px;border-radius:10px;font-weight:800;font-size:12px;flex-shrink:0}
 .coin-input{width:76px;background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:10px;color:#fff;padding:9px 10px;font-size:13px;font-weight:700;outline:none;text-align:center}
 .admin-username{color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:800}
 
@@ -342,11 +342,11 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .modal-btn-cancel{flex:1;background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:600}
 .modal-btn-primary{flex:1;background:var(--accent);color:#000;padding:15px;border-radius:14px;font-weight:800}
 .modal-close-full{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border);padding:15px;border-radius:14px;font-weight:800}
-.modal-close-full.danger{background:rgba(255,42,95,.12);border-color:var(--danger);color:#ffb3c4}
 .rules-list{display:flex;flex-direction:column;gap:10px}
 .rules-item{display:flex;gap:12px;background:rgba(0,255,213,.05);border:1px solid rgba(0,255,213,.14);border-radius:16px;padding:13px 14px;font-size:12.5px;line-height:1.5;color:#dff5f0}
 .rules-item .ri-num{width:26px;height:26px;border-radius:50%;background:rgba(0,255,213,.12);border:1px solid var(--accent);color:var(--accent);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.rules-warn{background:rgba(255,42,95,.08);border:1px solid rgba(255,42,95,.4);border-radius:14px;padding:12px 14px;font-size:11.5px;color:#ffb3c4;line-height:1.5}
+.rules-warn{background:rgba(0,255,213,.06);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:11.5px;color:#d8fff8;line-height:1.5}
+.rules-warn b{color:var(--accent)}
 .share-actions{display:flex;flex-direction:column;gap:10px}
 .share-btn{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;border:1px solid rgba(0,255,213,.25);background:rgba(0,255,213,.06);color:var(--text);font-weight:700;font-size:13.5px;text-align:left}
 .share-btn svg{width:20px;height:20px;flex-shrink:0;color:var(--accent)}
@@ -484,17 +484,17 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 
 <div id="rules-modal">
     <div class="search-modal">
-        <h3>Правила при БПЛА</h3>
+        <h3>Правила и безопасность</h3>
         <div class="rules-list">
-            <div class="rules-item"><span class="ri-num">1</span><span>Услышали сирену или увидели уведомление об опасности — немедленно спускайтесь в укрытие: подземный переход, метро, паркинг, подвал.</span></div>
-            <div class="rules-item"><span class="ri-num">2</span><span>Отойдите от окон и стеклянных поверхностей. В помещении держитесь подальше от внешних стен.</span></div>
+            <div class="rules-item"><span class="ri-num">1</span><span>Услышали сирену или увидели уведомление об опасности — сразу спускайтесь в укрытие: подземный переход, метро, паркинг, подвал.</span></div>
+            <div class="rules-item"><span class="ri-num">2</span><span>Отойдите от окон и стеклянных поверхностей. В помещении держитесь дальше от внешних стен.</span></div>
             <div class="rules-item"><span class="ri-num">3</span><span>Не снимайте и не фотографируйте БПЛА — вспышка и свет экрана могут вас выдать.</span></div>
             <div class="rules-item"><span class="ri-num">4</span><span>Не публикуйте местоположение БПЛА в открытых чатах и соцсетях.</span></div>
-            <div class="rules-item"><span class="ri-num">5</span><span>Возьмите с собой документы, воду, аптечку и пауэрбанк — заранее.</span></div>
-            <div class="rules-item"><span class="ri-num">6</span><span>Выходите из укрытия только после отбоя тревоги и официального подтверждения.</span></div>
+            <div class="rules-item"><span class="ri-num">5</span><span>Заранее держите наготове документы, воду, аптечку и пауэрбанк.</span></div>
+            <div class="rules-item"><span class="ri-num">6</span><span>Выходите из укрытия только после отбоя тревоги.</span></div>
             <div class="rules-item"><span class="ri-num">7</span><span>Обнаружили обломки или подозрительный предмет — не трогайте, сообщите на 112.</span></div>
         </div>
-        <div class="rules-warn"><b>Важно:</b> официальные источники всегда в приоритете. Наш радар — вспомогательный инструмент, решения принимайте по данным МЧС и местных властей.</div>
+        <div class="rules-warn"><b>Не верьте непроверенным сообщениям:</b> не принимайте решений по слухам из чатов и случайным постам — сверяйте информацию по достоверным источникам.</div>
         <button class="modal-close-full" id="rules-close-btn">Понятно</button>
     </div>
 </div>
@@ -524,7 +524,7 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
         <h3 id="ad-title">Угроза</h3>
         <div id="ad-text"></div>
         <div id="ad-actions"></div>
-        <button class="modal-close-full danger" id="ad-close-btn">Закрыть</button>
+        <button class="modal-close-full" id="ad-close-btn">Закрыть</button>
     </div>
 </div>
 
@@ -575,55 +575,66 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
     </div>
     <div class="req-pending-note" id="profile-request-pending" style="display:none;"><span>Вы отправили заявку на метку — подождите, пока её подтвердят</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 
-    <div class="pf-section-title">Безопасность</div>
-    <div class="pf-grid">
-        <button class="pf-tile warn" id="profile-rules-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-            Правила при БПЛА
+    <div class="pf-group">
+        <div class="pf-group-label">Безопасность</div>
+        <button class="pf-row" id="profile-rules-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <span class="pf-title">Правила и безопасность</span>
+            <span class="pf-arrow">›</span>
         </button>
-        <button class="pf-tile" id="profile-share-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-            Поделиться радаром
+        <button class="pf-row" id="profile-share-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span class="pf-title">Поделиться радаром</span>
+            <span class="pf-arrow">›</span>
         </button>
-        <button class="pf-tile" id="profile-sound-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            Звук<span class="pf-sub" id="sound-state">Выкл</span>
+        <button class="pf-row" id="profile-sound-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span class="pf-title">Звук оповещений</span>
+            <span class="pf-val accent" id="sound-state">Выкл</span>
         </button>
-        <button class="pf-tile" id="profile-share-geo-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Поделиться гео
+        <button class="pf-row" id="profile-share-geo-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="pf-title">Поделиться гео</span>
+            <span class="pf-arrow">›</span>
         </button>
     </div>
 
-    <div class="pf-section-title">Аккаунт</div>
-    <div class="pf-grid">
-        <button class="pf-tile" id="profile-request-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            Заявка на метку
+    <div class="pf-group">
+        <div class="pf-group-label">Аккаунт</div>
+        <button class="pf-row" id="profile-request-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="pf-title">Оставить заявку на метку</span>
+            <span class="pf-arrow">›</span>
         </button>
-        <button class="pf-tile" id="profile-search-city-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            Выбрать город<span class="pf-sub" id="city-val">—</span>
+        <button class="pf-row" id="profile-search-city-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span class="pf-title">Выбрать город</span>
+            <span class="pf-val" id="city-val">—</span>
         </button>
-        <button class="pf-tile" onclick="switchTab('tasks')" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            Задания
+        <button class="pf-row" onclick="switchTab('tasks')" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span class="pf-title">Задания</span>
+            <span class="pf-arrow">›</span>
         </button>
-        <button class="pf-tile" onclick="switchTab('inventory')" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            Инвентарь
+        <button class="pf-row" onclick="switchTab('inventory')" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span class="pf-title">Мой инвентарь</span>
+            <span class="pf-arrow">›</span>
         </button>
-        <button class="pf-tile" id="admin-toggle-btn" style="display:none;" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            Админ-панель
+        <button class="pf-row" id="admin-toggle-btn" style="display:none;" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="pf-title">Админ-панель</span>
+            <span class="pf-arrow">›</span>
         </button>
-        <a href="https://t.me/VineraRadarr" target="_blank" class="pf-tile">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Связь с владельцем
+        <a href="https://t.me/VineraRadarr" target="_blank" class="pf-row">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span class="pf-title">Связь с владельцем</span>
+            <span class="pf-arrow">›</span>
         </a>
-        <button class="pf-tile danger" id="logout-btn" type="button">
-            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-            Выйти
+        <button class="pf-row danger" id="logout-btn" type="button">
+            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span class="pf-title">Выйти</span>
+            <span class="pf-arrow">›</span>
         </button>
     </div>
 </div>
@@ -1042,7 +1053,7 @@ function tickClock(){
 }
 
 document.addEventListener('pointerdown',e=>{
- const btn=e.target.closest('button,.marker-btn,.nav-btn,.time-chip,.feed-filter-badge,.admin-menu-btn,.feed-city-chip,.pf-tile,.au-card,.share-btn');
+ const btn=e.target.closest('button,.marker-btn,.nav-btn,.time-chip,.feed-filter-badge,.admin-menu-btn,.feed-city-chip,.pf-row,.au-card,.share-btn');
  if(!btn||btn.disabled)return;
  try{
   const r=btn.getBoundingClientRect();
@@ -1195,7 +1206,7 @@ function maybeShowUpdate(){
   <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Точные места опасности</b><span>Парсер распознаёт города и районы: метки встают там, где реально зафиксирована угроза — с направлением полёта и траекторией</span></div></div>
   <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l5 5 9-10"/></svg></div><div><b>Мгновенный отбой</b><span>«РО отбой», «отбой ракетной и беспилотной опасности» — область сразу становится зелёной, метки и плашки исчезают</span></div></div>
   <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><b>Честные расстояния</b><span>«Ближайшая метка — N км» показывает только то, что реально на карте сейчас, без устаревших событий</span></div></div>
-  <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Правила и шаринг</b><span>В профиле появились правила при беспилотной опасности и кнопка «Поделиться радаром»</span></div></div>
+  <div class="upd-item"><div class="ui-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Правила и шаринг</b><span>В профиле появились правила и безопасность, а также кнопка «Поделиться радаром»</span></div></div>
   <button class="upd-btn" id="update-close-btn">Понятно, закрыть</button>
  </div>`;
  document.body.appendChild(box);
@@ -1643,8 +1654,6 @@ function updateStatusPill(){
  }
  const banner=$('region-alert-banner');
  if(!banner)return;
- // Тип баннера: сначала оповещение области, потом ближайшая live-метка —
- // «Ракетная опасность» в статусе = ракетный баннер
  let kind=null;
  if(regAlert)kind=alerts[regAlert].type;
  else if(nearThreat)kind=nearThreat.type;
@@ -1933,7 +1942,6 @@ window.openRegionModal=function(feature){
  $('region-modal').classList.add('active');
 };
 
-// ПРАВИЛА И ПОДЕЛИТЬСЯ
 const SHARE_URL='https://t.me/VineraRadarr';
 const SHARE_TEXT='Смотри где сейчас БПЛА и ракеты — радар Vinera Radar: '+SHARE_URL;
 
@@ -2025,16 +2033,16 @@ window.openUserProfile=async function(username){
   act.style.display='flex';
   const isMod=role==='moderator';
   act.innerHTML=`
-   <button class="modal-btn-primary" style="width:100%;" onclick="toggleModerator('${esc(username)}',${isMod})">${isMod?'Снять модератора':'Сделать модератором'}</button>
-   <div style="display:flex;gap:8px;">
-    <input type="number" id="up-coin-input" class="coin-input" placeholder="Сумма" min="1" style="flex:1;">
-    <button class="btn-coin" onclick="adminGiveCoins('${esc(username)}')">Выдать</button>
+   <button class="aum-btn" onclick="toggleModerator('${esc(username)}',${isMod})">${isMod?'Снять модератора':'Сделать модератором'}</button>
+   <div class="aum-coin-row">
+    <input type="number" id="up-coin-input" class="coin-input" placeholder="Сумма" min="1">
+    <button class="aum-btn" style="flex-shrink:0;width:auto;padding:12px 18px;" onclick="adminGiveCoins('${esc(username)}')">Выдать</button>
    </div>`;
  }else{act.style.display='none';act.innerHTML='';}
  $('user-profile-modal').classList.add('active');
 };
 
-// АДМИНКА: ровный список, клик по карточке открывает карточку с действиями
+// АДМИНКА: клик по пользователю — карточка с действиями, единый бирюзовый ряд
 window.openAdminUser=async function(username){
  const{data:u}=await supabaseClient.from('profiles').select('username, role, is_banned, warnings, total_markers, balance').eq('username',username).maybeSingle();
  if(!u)return showToast('Профиль не найден',true);
@@ -2045,14 +2053,17 @@ window.openAdminUser=async function(username){
  const isMod=u.role==='moderator';
  const isOwner=u.username===ADMIN_USERNAME;
  if(isOwner){
-  act.innerHTML='<div style="width:100%;text-align:center;color:var(--muted);font-size:12px;">Это владелец радара — действия недоступны</div>';
+  act.innerHTML='<div style="grid-column:span 2;text-align:center;color:var(--muted);font-size:12px;">Это владелец радара — действия недоступны</div>';
  }else{
   act.innerHTML=`
-   <button class="aum-act-ban" onclick="adminBan('${u.id}',${!!u.is_banned})">${u.is_banned?'Разбанить':'Забанить'}</button>
-   <button class="aum-act-warn" onclick="adminWarn('${u.id}')">Выговор</button>
-   <button class="aum-act-mod" onclick="toggleModerator('${esc(username)}',${isMod})">${isMod?'Снять мод':'Сделать мод'}</button>
-   <button class="aum-act-ok" onclick="document.getElementById('admin-user-modal').classList.remove('active');openUserProfile('${esc(username)}');">Профиль</button>
-   <div class="aum-coin-row"><input type="number" id="au-coin-input" placeholder="Сколько коинов выдать" min="1"><button class="aum-act-coin" style="flex-shrink:0;" onclick="adminGiveCoins('${esc(username)}')">Выдать</button></div>`;
+   <button class="aum-btn" onclick="adminBan('${u.id}',${!!u.is_banned})">${u.is_banned?'Разбанить':'Забанить'}</button>
+   <button class="aum-btn" onclick="adminWarn('${u.id}')">Выговор</button>
+   <button class="aum-btn" onclick="toggleModerator('${esc(username)}',${isMod})">${isMod?'Снять мод':'Сделать мод'}</button>
+   <button class="aum-btn" onclick="document.getElementById('admin-user-modal').classList.remove('active');openUserProfile('${esc(username)}');">Профиль</button>
+   <div class="aum-coin-row">
+    <input type="number" id="au-coin-input" placeholder="Сколько коинов выдать" min="1">
+    <button class="aum-btn" style="flex-shrink:0;width:auto;padding:12px 18px;" onclick="adminGiveCoins('${esc(username)}')">Выдать</button>
+   </div>`;
  }
  $('admin-user-modal').classList.add('active');
 };
@@ -2243,6 +2254,7 @@ window.renderAdmin=async function(tab='users'){
  const content=$('admin-content');
  content.innerHTML='<div style="text-align:center;">Загрузка...</div>';
  if(tab==='users'){
+  // РОВНЫЙ СПИСОК: карточки без кнопок, действия открываются по тапу
   const{data:users}=await supabaseClient.from('profiles').select('id, username, role, is_banned, warnings, total_markers, balance');
   content.innerHTML='';
   (users||[]).forEach(u=>{
@@ -2378,7 +2390,7 @@ function bindEvents(){
  on('show-markers-btn',()=>$('markers-sheet').classList.toggle('active'));
  on('sheet-close-btn',()=>$('markers-sheet').classList.remove('active'));
  document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchTab(b.getAttribute('data-tab')));
- // ПРОФИЛЬ: все плитки
+ // ПРОФИЛЬ: все ряды-кнопки
  on('profile-rules-btn',()=>$('rules-modal').classList.add('active'));
  on('profile-share-btn',()=>$('share-modal').classList.add('active'));
  on('profile-sound-btn',function(){
