@@ -437,9 +437,9 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
         <div class="garland"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="chg-section">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Что добавлено</h3>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Статус города показывает тип опасности</b><span>Если область красится — в статусе рядом с городом видно «Ракетная опасность» или «Опасность по БПЛА»</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Типизированные отбои</b><span>«Отбой ракетной опасности» снимает только красный, «отбой по БПЛА» — только жёлтый. Зелёный — когда угроз не осталось</span></div></div>
-            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Уведомление с расстоянием</b><span>Плашка «в вашей области опасность по БПЛА» и сколько км до ближайшей метки — даже от одной метки</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Отбой — область сразу зелёная</b><span>«РО отбой», «Ростовская область отбой ракетной и беспилотной опасности» — цвет и все метки уходят мгновенно, даже если отбой написан с опечаткой</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Честные расстояния</b><span>Плашка «в вашей области опасность» показывает расстояние только до меток, которые реально на карте сейчас — без старых событий</span></div></div>
+            <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><div><b>Отбой гасит города и область</b><span>Отбой по области снимает тревогу и во всех городах внутри неё — больше никаких «призрачных» красных плашек</span></div></div>
             <div class="chg-item"><div class="chg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 17c3-6 6-9 9-9s6 3 9 9"/></svg></div><div><b>Метки в поле и в море</b><span>Опасность по области без города — метка встаёт в поле или акваторию, по городу — на город</span></div></div>
         </div>
         <button class="onboarding-btn chg-done" id="changelog-done">Отлично, поехали</button>
@@ -723,20 +723,21 @@ const ORIGINS={
 };
 function originLabel(m){
  const o=String(m.origin||'').trim().toLowerCase();
- if(!o||/^(ракет|бпла|беспилот|воздушн|все)/.test(o))return null;
+ if(!o||/^(ракет|бпла|беспилот|беспелот|воздушн|все)/.test(o))return null;
  for(const k in ORIGINS){if(o.includes(k))return ORIGINS[k].name;}
  return m.origin.charAt(0).toUpperCase()+m.origin.slice(1);
 }
 function originPoint(m){
  const o=String(m.origin||'').trim().toLowerCase();
- if(!o||/^(ракет|бпла|беспилот|воздушн|все)/.test(o))return null;
+ if(!o||/^(ракет|бпла|беспилот|беспелот|воздушн|все)/.test(o))return null;
  for(const k in ORIGINS){if(o.includes(k))return ORIGINS[k];}
  return null;
 }
+// Тип отбоя из origin: 'Ракета' | 'БПЛА' | 'Все'
 function allclearTarget(m){
  const o=String(m.origin||'').trim().toLowerCase();
  if(o.startsWith('ракет'))return 'Ракета';
- if(o.startsWith('бпла')||o.startsWith('беспилот')||o.startsWith('воздушн'))return 'БПЛА';
+ if(o.startsWith('бпла')||o.startsWith('беспилот')||o.startsWith('беспелот')||o.startsWith('воздушн'))return 'БПЛА';
  return 'Все';
 }
 
@@ -806,7 +807,38 @@ const withinFeed=m=>m.created_at&&(Date.now()-new Date(m.created_at).getTime())<
 const normCity=s=>String(s||'').trim().toLowerCase();
 const myCity=()=>feedCity||currentCity||'';
 const inMyCity=m=>{const c=normCity(myCity());if(!c)return false;const mc=normCity(m.city);return !!mc&&(mc===c||mc.includes(c)||c.includes(mc));};
-const sameRegion=(a,b)=>{const x=normCity(a),y=normCity(b);return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x));};
+// ГОРОД → ОБЛАСТЬ: «Ростов-на-Дону» и «Ростовская область» — одна сущность,
+// отбой по области гасит тревоги всех городов внутри неё и наоборот
+const CITY_TO_REGION={
+ 'ростов-на-дону':'ростовская область','ростов':'ростовская область',
+ 'таганрог':'ростовская область','азов':'ростовская область','батайск':'ростовская область',
+ 'миллерово':'ростовская область','волгодонск':'ростовская область',
+ 'новошахтинск':'ростовская область','каменск-шахтинский':'ростовская область',
+ 'белгород':'белгородская область','курск':'курская область','воронеж':'воронежская область',
+ 'липецк':'липецкая область','тула':'тульская область','калуга':'калужская область',
+ 'смоленск':'смоленская область','брянск':'брянская область','орёл':'орловская область',
+ 'орел':'орловская область','краснодар':'краснодарский край','сочи':'краснодарский край',
+ 'анапа':'краснодарский край','новороссийск':'краснодарский край','геленджик':'краснодарский край',
+ 'ставрополь':'ставропольский край','волгоград':'волгоградская область',
+ 'саратов':'саратовская область','тамбов':'тамбовская область','пенза':'пензенская область',
+ 'рязань':'рязанская область','самара':'самарская область','москва':'москва','московская область':'москва',
+ 'санкт-петербург':'санкт-петербург','спб':'санкт-петербург','питер':'санкт-петербург',
+ 'саранск':'республика мордовия','керчь':'республика крым','симферополь':'республика крым',
+ 'махачкала':'республика дагестан','казань':'республика татарстан','уфа':'республика башкортостан'
+};
+function regionOf(s){
+ const x=normCity(s);
+ if(!x)return null;
+ if(CITY_TO_REGION[x])return CITY_TO_REGION[x];
+ for(const c in CITY_TO_REGION){
+  if(x.includes(c))return CITY_TO_REGION[c];
+ }
+ return x;
+}
+const sameRegion=(a,b)=>{
+ const x=regionOf(a),y=regionOf(b);
+ return !!x&&!!y&&(x===y||x.includes(y)||y.includes(x));
+};
 const cosRole=()=>{try{return localStorage.getItem('vinera_cos_role_'+currentUser)||null;}catch(e){return null;}};
 const getLocalInventory=()=>{try{return JSON.parse(localStorage.getItem('vinera_inv_'+currentUser)||'[]');}catch(e){return[];}};
 const saveLocalInventory=inv=>{try{localStorage.setItem('vinera_inv_'+currentUser,JSON.stringify(inv));}catch(e){}};
@@ -1236,10 +1268,11 @@ function pMissileIcon(m,scale){
  return L.divIcon({className:'',html:`<div class="pmissile-wrap" style="transform:scale(${s}) scaleX(${MISSILE_WIDTH})"><span class="pmissile-trail"></span><svg class="pmissile-svg" style="transform:rotate(${Math.round(b)}deg)" viewBox="0 0 48 48">${PMISSILE_BODY}</svg></div>`,iconSize:[48,48],iconAnchor:[24,24]});
 }
 
+// ОТБОЙ: удаляет угрозы области ЛЮБОГО возраста (до 24ч) — не оставляет «призраков».
+// 'Все' — угрозы + ПВО + сирены; typed — свой тип + ПВО.
 async function clearThreatsForRegion(cityText,target){
  if(!cityText)return;
  const t=target||'Все';
- // 'Все' — гасим все угрозы + ПВО + сирены; typed — свой тип + ПВО
  const match=m=>t==='Все'
   ?(THREAT_TYPES.includes(m.type)||m.type==='Работа ПВО'||m.type==='Сирена')
   :(m.type===t||m.type==='Работа ПВО');
@@ -1263,7 +1296,7 @@ async function clearThreatsForRegion(cityText,target){
   removeMarkerEverywhere(id);
  }
 }
-
+// Новая угроза снимает отбой по этой области
 async function clearAllclearForRegion(cityText){
  if(!cityText)return;
  try{
@@ -1276,6 +1309,7 @@ async function clearAllclearForRegion(cityText){
   }
  }catch(e){}
 }
+// Метка угрозы скрыта, если по её типу в области есть более свежий отбой
 function allclearCovers(m){
  if(!THREAT_TYPES.includes(m.type))return false;
  const ts=new Date(m.created_at).getTime();
@@ -1336,7 +1370,7 @@ function updateCityGlow(){
  if(!map)return;
  if(!cityGlowLayer)cityGlowLayer=L.layerGroup().addTo(map);
  cityGlowLayer.clearLayers();
- const threats=markersData.filter(m=>withinFeed(m)&&isParser(m.author)&&THREAT_TYPES.includes(m.type)&&!allclearCovers(m));
+ const threats=markersData.filter(m=>withinLive(m)&&isParser(m.author)&&THREAT_TYPES.includes(m.type)&&!allclearCovers(m));
  const done=new Set();
  for(const m of threats){
   const c=BIG_CITIES.find(x=>normCity(x[0])===normCity(m.city));
@@ -1380,6 +1414,8 @@ async function loadMarkers(){
  }
 }
 
+// Активные оповещения областей. Отбой гасит оповещения через карту «город→область»
+// и через полигон: отбой по области снимает тревоги всех городов внутри неё.
 function activeRegionAlerts(){
  const map24=markersData.filter(m=>withinFeed(m)&&isParser(m.author));
  const alerts={};
@@ -1394,9 +1430,19 @@ function activeRegionAlerts(){
   if(m.type!=='Отбой'||!m.city)continue;
   const ts=new Date(m.created_at).getTime();
   const target=allclearTarget(m);
+  let polyRegion=null;
+  if(regionsLayer&&m.lat&&m.lng){
+   regionsLayer.eachLayer(l=>{
+    if(polyRegion)return;
+    if(pointInPolys(m.lat,m.lng,l.feature.geometry))polyRegion=regionNameOf(l.feature.properties);
+   });
+  }
   for(const key in alerts){
+   let covers=sameRegion(key,m.city);
+   if(!covers&&polyRegion&&sameRegion(key,polyRegion))covers=true;
+   if(!covers)continue;
    if(target!=='Все'&&target!==alerts[key].type)continue;
-   if(sameRegion(key,m.city)&&alerts[key].ts<ts)delete alerts[key];
+   if(alerts[key].ts<ts)delete alerts[key];
   }
  }
  return alerts;
@@ -1442,7 +1488,6 @@ function updateStatusPill(){
  const cnt=t=>live.filter(m=>m.type===t).length;
 
  let type='Тихо',color='#10b981';
- // Регион красится (зум меньше порога) → статус = тип опасности области
  if(z<REGION_COLOR_MAX_ZOOM&&(rocketsIn>=RED_ROCKETS||boomsIn>=2)){
   type='Ракетная опасность';color='#ff2a5f';
  }else if(z<REGION_COLOR_MAX_ZOOM&&regAlert&&alerts[regAlert].type==='Ракета'){
@@ -1465,8 +1510,11 @@ function updateStatusPill(){
  $('status-dot').style.background=color;
  $('status-dot').style.boxShadow=`0 0 8px ${color}`;
 
+ // Ближайшая метка: ТОЛЬКО live-метки (15 минут) — цифра совпадает с картой,
+ // никаких расстояний до старых «призраков», которые люди пугают
  let nearThreat=null,nearKm=Infinity;
- for(const m of threatPts){
+ for(const m of markersData){
+  if(!withinLive(m)||!isParser(m.author)||!THREAT_TYPES.includes(m.type)||allclearCovers(m))continue;
   let inReg=false;
   if(myRegionFeature&&pointInPolys(m.lat,m.lng,myRegionFeature.geometry))inReg=true;
   if(!inReg&&myRegionName&&m.city&&sameRegion(m.city,myRegionName))inReg=true;
@@ -1574,6 +1622,25 @@ window.playMchsAlert=function(){
  },6100);
 };
 
+window.playSiren=function(){
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ const now=audioCtx.currentTime;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sawtooth';
+ osc.frequency.setValueAtTime(300,now);
+ osc.frequency.linearRampToValueAtTime(900,now+0.8);
+ osc.frequency.linearRampToValueAtTime(300,now+1.6);
+ osc.frequency.linearRampToValueAtTime(900,now+2.4);
+ osc.frequency.linearRampToValueAtTime(300,now+3.2);
+ gain.gain.setValueAtTime(0.001,now);
+ gain.gain.linearRampToValueAtTime(0.3,now+0.3);
+ gain.gain.setValueAtTime(0.3,now+2.9);
+ gain.gain.exponentialRampToValueAtTime(0.001,now+3.2);
+ osc.connect(gain);gain.connect(audioCtx.destination);
+ osc.start(now);osc.stop(now+3.3);
+};
+
 function triggerAirDefense(explosionMarker){
  let targetDrone=null,minDist=Infinity;
  markersData.filter(withinLive).forEach(m=>{
@@ -1615,7 +1682,12 @@ function subscribeRealtime(){
     knownMarkerIds.add(m.id);
     markersData.unshift(m);
     if(isParser(m.author)){
-     if(m.type==='Отбой'){clearThreatsForRegion(m.city,allclearTarget(m));showToast(`Отбой${m.city?' · '+m.city:''}${allclearTarget(m)!=='Все'?' ('+allclearTarget(m)+')':''}`);}
+     if(m.type==='Отбой'){
+      // Двойной проход: страховка от гонки, когда угроза и отбой пришли в одну секунду
+      clearThreatsForRegion(m.city,allclearTarget(m));
+      setTimeout(()=>clearThreatsForRegion(m.city,allclearTarget(m)),3000);
+      showToast(`Отбой${m.city?' · '+m.city:''}${allclearTarget(m)!=='Все'?' ('+allclearTarget(m)+')':''}`);
+     }
      else{clearAllclearForRegion(m.city);showToast(`Радар: ${m.type}${m.city?' · '+m.city:''}`);}
     }
     redrawAll();
@@ -1673,6 +1745,8 @@ async function loadRegionsGeo(){
  geoLoading=false;
 }
 
+// ПОДСВЕТКА ОБЛАСТЕЙ: жёлтая — опасность, красная — 5+ БПЛА / 2+ ракеты / ракетная тревога,
+// зелёная — есть свежий отбой и меток угроз не осталось. Отбой → сразу зелёная.
 function updateRegionOverlay(){
  if(!regionsLayer)return;
  const z=map?map.getZoom():6;
@@ -1702,11 +1776,8 @@ function updateRegionOverlay(){
   if(!cls&&(dronesIn>0||rocketsIn>0))cls='region-warn';
   if(!cls&&rname){
    const hasAc=allclearList.some(a=>sameRegion(a.city,rname));
-   if(hasAc){
-    if(dronesIn===0&&rocketsIn===0)cls='region-ok';
-   }
+   if(hasAc&&dronesIn===0&&rocketsIn===0)cls='region-ok';
   }
-
   if(!cls){l.setStyle({fillOpacity:0,color:'transparent',weight:0});return;}
   l.setStyle(cls==='region-danger'
    ?{fillColor:'#ff2a5f',fillOpacity:.45,color:'#ff2a5f',weight:2.5,opacity:.95}
