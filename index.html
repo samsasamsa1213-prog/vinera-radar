@@ -22,8 +22,12 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 button{animation:btnBreath 2.8s ease-in-out infinite;overflow:hidden}
 button:not(:disabled):active{animation:btnHit .35s cubic-bezier(.34,1.56,.64,1)}
 button:disabled{animation:none}
-@keyframes btnBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@keyframes btnBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
 @keyframes btnHit{0%{transform:scale(.85)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* Кнопка «Сообщить» — мягкое свечение вместо дрожи */
+#show-markers-btn{animation:softPulse 3.4s ease-in-out infinite!important}
+#show-markers-btn:not(:disabled):active{animation:softPulse 3.4s ease-in-out infinite!important;transform:translateX(-50%) scale(.96)!important;transition:transform .25s}
+@keyframes softPulse{0%,100%{box-shadow:0 6px 30px rgba(0,255,213,.4)}50%{box-shadow:0 6px 44px rgba(0,255,213,.65)}}
 .ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(0,255,213,.5) 0%,rgba(0,255,213,.18) 55%,transparent 72%);transform:scale(0);animation:rippleAnim .55s ease-out forwards;pointer-events:none;z-index:0}
 @keyframes rippleAnim{to{transform:scale(1);opacity:0}}
 .winter-bg{position:relative}
@@ -154,7 +158,7 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .nav-btn.active{color:var(--accent)}
 .nav-btn.active svg{filter:drop-shadow(0 0 8px var(--accent));transform:translateY(-2px)}
 .nav-btn.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:3px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-#feed-screen,#profile-screen,#shop-screen,#inventory-screen,#tasks-screen,#admin-panel-content{position:absolute;inset:0;bottom:var(--nav);background:radial-gradient(circle at top right,#0a1415 0%,#020304 100%);z-index:1500;display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;overflow-y:auto}
+#feed-screen,#profile-screen,#shop-screen,#inventory-screen,#tasks-screen,#admin-panel-content{position:absolute;inset:0;bottom:var(--nav);background:radial-gradient(circle at top right,#0a1415 0%,#020304 100%);z-index:1500;display:none;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .feed-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .feed-header h2{font-family:'Unbounded',sans-serif;font-size:24px;color:var(--accent);margin:0}
 .feed-filter-badge{padding:8px 14px;border-radius:14px;background:rgba(0,255,213,.1);border:1px solid var(--border);color:var(--accent);font-size:12px;font-weight:800;cursor:pointer}
@@ -190,28 +194,26 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
 .marker-btn.selected{background:rgba(0,255,213,.15);border-color:var(--accent);color:#fff}
 .sheet-close-btn{margin-top:14px;width:100%;padding:13px;border-radius:16px;background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:800;font-size:14px}
 
-/* ===== ПРОФИЛЬ: КАРТОЧКИ С РЯДАМИ ===== */
-.profile-hero{position:relative;background:linear-gradient(rgba(6,14,14,.72),rgba(2,6,8,.9)),url('fon.jpg') center/cover;backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:30px 20px 18px;text-align:center;margin-bottom:16px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
-.profile-avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#00ffd5,#008b8b);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#000;font-weight:800;box-shadow:0 0 25px rgba(0,255,213,.4)}
-.profile-name{font-size:21px;font-family:'Unbounded',sans-serif;color:var(--accent);text-shadow:0 0 15px rgba(0,255,213,.4);display:inline-block;margin-bottom:8px}
-.profile-badge{display:block;margin:0 auto;width:max-content;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(0,255,213,.1);border:1px solid var(--accent);text-transform:uppercase;color:var(--accent)}
-.profile-chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
-.pf-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:16px;background:rgba(0,255,213,.06);border:1px solid rgba(0,255,213,.18);min-width:74px}
-.pf-chip b{font-size:16px;font-weight:800;color:#fff}
+/* ===== ПРОФИЛЬ: ПЛИТКИ-КАРТОЧКИ В 3 СТОЛБЦА ===== */
+.profile-hero{position:relative;background:linear-gradient(rgba(6,14,14,.72),rgba(2,6,8,.9)),url('fon.jpg') center/cover;backdrop-filter:blur(30px);border:1px solid var(--borderS);border-radius:28px;padding:24px 20px 16px;text-align:center;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.profile-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#00ffd5,#008b8b);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#000;font-weight:800;box-shadow:0 0 25px rgba(0,255,213,.4)}
+.profile-name{font-size:20px;font-family:'Unbounded',sans-serif;color:var(--accent);text-shadow:0 0 15px rgba(0,255,213,.4);display:inline-block;margin-bottom:7px}
+.profile-badge{display:block;margin:0 auto;width:max-content;padding:5px 13px;border-radius:20px;font-size:10.5px;font-weight:800;background:rgba(0,255,213,.1);border:1px solid var(--accent);text-transform:uppercase;color:var(--accent)}
+.profile-chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.pf-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:16px;background:rgba(0,255,213,.06);border:1px solid rgba(0,255,213,.18);min-width:72px}
+.pf-chip b{font-size:15px;font-weight:800;color:#fff}
 .pf-chip.gold b{color:#ffd700;text-shadow:0 0 8px rgba(255,215,0,.4)}
 .pf-chip span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.pf-group{background:rgba(8,16,16,.55);backdrop-filter:blur(12px);border:1px solid rgba(0,255,213,.16);border-radius:22px;overflow:hidden;margin-bottom:14px;animation:panelIn .45s cubic-bezier(.34,1.3,.64,1)}
-.pf-group-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;padding:14px 18px 4px}
-.pf-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;border-bottom:1px solid rgba(0,255,213,.08);font-size:14px;font-weight:600;color:var(--text);background:transparent;text-decoration:none;transition:background .25s;width:100%;text-align:left}
-.pf-row:last-child{border-bottom:none}
-.pf-row:active{background:rgba(0,255,213,.07)}
-.pf-row .pf-ico{width:20px;height:20px;flex-shrink:0}
-.pf-row .pf-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pf-row .pf-val{color:var(--muted);font-size:12.5px;font-weight:700;flex-shrink:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pf-row .pf-val.accent{color:var(--accent)}
-.pf-row .pf-arrow{color:var(--muted);flex-shrink:0}
-.pf-row.danger .pf-title,.pf-row.danger .pf-ico,.pf-row.danger .pf-arrow{color:var(--danger)}
-.req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#ffe9c2;font-weight:600;font-size:12.5px;margin-bottom:14px;flex-shrink:0}
+.pf-section-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.4px;margin:2px 2px 9px;flex-shrink:0}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pf-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 6px;border-radius:20px;background:rgba(8,16,16,.55);border:1px solid rgba(0,255,213,.16);color:var(--text);font-size:11px;font-weight:700;text-align:center;line-height:1.25;min-height:92px;cursor:pointer;text-decoration:none;overflow:hidden;width:100%}
+.pf-tile:active{transform:scale(.93);border-color:var(--accent);background:rgba(0,255,213,.08)}
+.pf-tile .pf-tile-ico{width:24px;height:24px;flex-shrink:0}
+.pf-tile .pf-sub{color:var(--accent);font-size:9.5px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-tile.danger{border-color:rgba(255,42,95,.35)}
+.pf-tile.danger .pf-tile-ico{color:var(--danger)}
+.pf-tile.warn .pf-tile-ico{color:var(--warn)}
+.req-pending-note{background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#ffe9c2;font-weight:600;font-size:12px;margin-bottom:14px;flex-shrink:0}
 .req-pending-note svg{flex-shrink:0;width:20px;height:20px}
 .badge-admin{background:rgba(0,255,213,.12)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 14px rgba(0,255,213,.35)}
 .badge-moderator{background:rgba(14,165,233,.12)!important;border-color:#0ea5e9!important;color:#0ea5e9!important;box-shadow:0 0 12px rgba(14,165,233,.35)}
@@ -575,66 +577,59 @@ svg path.city-glow{fill:#ff2a5f!important;stroke:#ff2a5f!important;stroke-width:
     </div>
     <div class="req-pending-note" id="profile-request-pending" style="display:none;"><span>Вы отправили заявку на метку — подождите, пока её подтвердят</span><svg viewBox="0 0 24 24" fill="none" stroke="var(--warn)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 
-    <div class="pf-group">
-        <div class="pf-group-label">Безопасность</div>
-        <button class="pf-row" id="profile-rules-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-            <span class="pf-title">Правила и безопасность</span>
-            <span class="pf-arrow">›</span>
+    <div class="pf-section-title">Безопасность</div>
+    <div class="pf-grid">
+        <button class="pf-tile warn" id="profile-rules-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            Правила и безопасность
         </button>
-        <button class="pf-row" id="profile-share-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-            <span class="pf-title">Поделиться радаром</span>
-            <span class="pf-arrow">›</span>
+        <button class="pf-tile" id="profile-share-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Поделиться радаром
         </button>
-        <button class="pf-row" id="profile-sound-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            <span class="pf-title">Звук оповещений</span>
-            <span class="pf-val accent" id="sound-state">Выкл</span>
+        <button class="pf-tile" id="profile-sound-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Звук<span class="pf-sub" id="sound-state">Выкл</span>
         </button>
-        <button class="pf-row" id="profile-share-geo-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span class="pf-title">Поделиться гео</span>
-            <span class="pf-arrow">›</span>
+        <button class="pf-tile" id="profile-share-geo-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Поделиться гео
         </button>
     </div>
 
-    <div class="pf-group">
-        <div class="pf-group-label">Аккаунт</div>
-        <button class="pf-row" id="profile-request-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            <span class="pf-title">Оставить заявку на метку</span>
-            <span class="pf-arrow">›</span>
+    <div class="pf-section-title">Аккаунт</div>
+    <div class="pf-grid">
+        <button class="pf-tile" id="profile-request-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Заявка на метку
         </button>
-        <button class="pf-row" id="profile-search-city-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <span class="pf-title">Выбрать город</span>
-            <span class="pf-val" id="city-val">—</span>
+        <button class="pf-tile" id="profile-search-city-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Выбрать город<span class="pf-sub" id="city-val">—</span>
         </button>
-        <button class="pf-row" onclick="switchTab('tasks')" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span class="pf-title">Задания</span>
-            <span class="pf-arrow">›</span>
+        <button class="pf-tile" onclick="switchTab('tasks')" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Задания
         </button>
-        <button class="pf-row" onclick="switchTab('inventory')" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span class="pf-title">Мой инвентарь</span>
-            <span class="pf-arrow">›</span>
+        <button class="pf-tile" onclick="switchTab('inventory')" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Инвентарь
         </button>
-        <button class="pf-row" id="admin-toggle-btn" style="display:none;" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span class="pf-title">Админ-панель</span>
-            <span class="pf-arrow">›</span>
+        <button class="pf-tile" id="admin-toggle-btn" style="display:none;" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Админ-панель
         </button>
-        <a href="https://t.me/VineraRadarr" target="_blank" class="pf-row">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span class="pf-title">Связь с владельцем</span>
-            <span class="pf-arrow">›</span>
+        <a href="https://t.me/VineraRadar" target="_blank" class="pf-tile">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Telegram канал
         </a>
-        <button class="pf-row danger" id="logout-btn" type="button">
-            <svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-            <span class="pf-title">Выйти</span>
-            <span class="pf-arrow">›</span>
+        <a href="https://t.me/VineraRadarr" target="_blank" class="pf-tile">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Связь с владельцем
+        </a>
+        <button class="pf-tile danger" id="logout-btn" type="button">
+            <svg class="pf-tile-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            Выйти
         </button>
     </div>
 </div>
@@ -1053,7 +1048,7 @@ function tickClock(){
 }
 
 document.addEventListener('pointerdown',e=>{
- const btn=e.target.closest('button,.marker-btn,.nav-btn,.time-chip,.feed-filter-badge,.admin-menu-btn,.feed-city-chip,.pf-row,.au-card,.share-btn');
+ const btn=e.target.closest('button,.marker-btn,.nav-btn,.time-chip,.feed-filter-badge,.admin-menu-btn,.feed-city-chip,.pf-tile,.au-card,.share-btn');
  if(!btn||btn.disabled)return;
  try{
   const r=btn.getBoundingClientRect();
@@ -2042,7 +2037,8 @@ window.openUserProfile=async function(username){
  $('user-profile-modal').classList.add('active');
 };
 
-// АДМИНКА: клик по пользователю — карточка с действиями, единый бирюзовый ряд
+// АДМИНКА: карточка пользователя. Админ — всё; модератор — только удаление меток
+// по одной (вкладка «Метки»), баны/выговоры/коины ему недоступны.
 window.openAdminUser=async function(username){
  const{data:u}=await supabaseClient.from('profiles').select('username, role, is_banned, warnings, total_markers, balance').eq('username',username).maybeSingle();
  if(!u)return showToast('Профиль не найден',true);
@@ -2050,11 +2046,11 @@ window.openAdminUser=async function(username){
  $('au-name').innerHTML=esc(u.username)+(u.is_banned?' <span class="au-tag banned">БАН</span>':(u.role==='admin'?' <span class="au-tag admin">АДМИН</span>':u.role==='moderator'?' <span class="au-tag moderator">МОД</span>':''));
  $('au-meta').innerHTML=`<span>Роль: ${esc(REAL_ROLE_NAMES[u.role]||u.role)}</span><span>Меток: ${u.total_markers||0}</span><span>Коинов: ${u.balance||0}</span><span>Выговоры: ${u.warnings||0}/3</span>`;
  const act=$('au-actions');
- const isMod=u.role==='moderator';
  const isOwner=u.username===ADMIN_USERNAME;
  if(isOwner){
   act.innerHTML='<div style="grid-column:span 2;text-align:center;color:var(--muted);font-size:12px;">Это владелец радара — действия недоступны</div>';
- }else{
+ }else if(currentRole==='admin'){
+  const isMod=u.role==='moderator';
   act.innerHTML=`
    <button class="aum-btn" onclick="adminBan('${u.id}',${!!u.is_banned})">${u.is_banned?'Разбанить':'Забанить'}</button>
    <button class="aum-btn" onclick="adminWarn('${u.id}')">Выговор</button>
@@ -2064,6 +2060,10 @@ window.openAdminUser=async function(username){
     <input type="number" id="au-coin-input" placeholder="Сколько коинов выдать" min="1">
     <button class="aum-btn" style="flex-shrink:0;width:auto;padding:12px 18px;" onclick="adminGiveCoins('${esc(username)}')">Выдать</button>
    </div>`;
+ }else{
+  // МОДЕРАТОР: видит только кнопку удаления меток по одной
+  act.innerHTML=`
+   <button class="aum-btn wide" onclick="enterAdminTab('markers')">Удалить метку</button>`;
  }
  $('admin-user-modal').classList.add('active');
 };
@@ -2239,13 +2239,24 @@ window.openAdmin=function(){
  home.style.display='flex';
  $('admin-menu').style.display='none';
  $('admin-content').innerHTML='';
- home.innerHTML=`
-  <button class="admin-menu-btn" onclick="enterAdminTab('markers')">Метки — управление метками на карте</button>
-  <button class="admin-menu-btn" onclick="enterAdminTab('users')">Пользователи — баны и выговоры</button>
-  <button class="admin-menu-btn" onclick="enterAdminTab('requests')">Заявки — одобрение доступа</button>`;
+ if(currentRole==='admin'){
+  home.innerHTML=`
+   <button class="admin-menu-btn" onclick="enterAdminTab('markers')">Метки — управление метками на карте</button>
+   <button class="admin-menu-btn" onclick="enterAdminTab('users')">Пользователи — баны и выговоры</button>
+   <button class="admin-menu-btn" onclick="enterAdminTab('requests')">Заявки — одобрение доступа</button>`;
+ }else{
+  home.innerHTML=`
+   <button class="admin-menu-btn" onclick="enterAdminTab('markers')">Метки — удаление меток по одной</button>`;
+ }
 };
 window.switchAdminHome=function(){openAdmin();};
-window.enterAdminTab=function(tab){$('admin-tabs-home').style.display='none';$('admin-menu').style.display='flex';switchAdminTab(tab);};
+window.enterAdminTab=function(tab){
+ // Модератор не проходит в раздел пользователей и заявок
+ if(currentRole!=='admin'&&tab!=='markers')return showToast('Доступно только администратору',true);
+ $('admin-tabs-home').style.display='none';
+ $('admin-menu').style.display='flex';
+ switchAdminTab(tab);
+};
 window.switchAdminTab=function(tab){
  document.querySelectorAll('.admin-menu-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.getAttribute('data-tab')===tab));
  renderAdmin(tab);
@@ -2254,7 +2265,6 @@ window.renderAdmin=async function(tab='users'){
  const content=$('admin-content');
  content.innerHTML='<div style="text-align:center;">Загрузка...</div>';
  if(tab==='users'){
-  // РОВНЫЙ СПИСОК: карточки без кнопок, действия открываются по тапу
   const{data:users}=await supabaseClient.from('profiles').select('id, username, role, is_banned, warnings, total_markers, balance');
   content.innerHTML='';
   (users||[]).forEach(u=>{
@@ -2274,6 +2284,7 @@ window.renderAdmin=async function(tab='users'){
  }else if(tab==='markers'){
   const all=markersData.filter(withinFeed);
   let html='';
+  // «Удалить все метки» видит только админ. У модератора — удаление по одной
   if(currentRole==='admin')html+=`<button class="admin-danger-all" onclick="adminDeleteAllMarkers()">Удалить все метки</button>`;
   if(!all.length)html+='<div style="text-align:center;color:var(--muted);padding:20px;">Меток за сутки нет</div>';
   all.forEach(m=>{
@@ -2328,8 +2339,12 @@ window.adminDeleteAllMarkers=async function(){
  markersData=[];redrawAll();renderFeed();
  showToast('Все метки удалены');renderAdmin('markers');
 };
-window.adminBan=(id,isBanned)=>supabaseClient.rpc('rpc_admin_ban',{p_user_id:id,p_banned:!isBanned}).then(()=>{showToast('Бан изменен');$('admin-user-modal').classList.remove('active');renderAdmin('users');});
+window.adminBan=(id,isBanned)=>{
+ if(currentRole!=='admin')return showToast('Доступно только администратору',true);
+ return supabaseClient.rpc('rpc_admin_ban',{p_user_id:id,p_banned:!isBanned}).then(()=>{showToast('Бан изменен');$('admin-user-modal').classList.remove('active');renderAdmin('users');});
+};
 window.adminWarn=async(id)=>{
+ if(currentRole!=='admin')return showToast('Доступно только администратору',true);
  const{data:w,error}=await supabaseClient.rpc('rpc_admin_warn',{p_user_id:id});
  if(error)return showToast('Ошибка: '+error.message,true);
  showToast(w>=3?'Забанен (3 выговора)':`Выговор (${w}/3)`);
@@ -2346,6 +2361,7 @@ window.adminDelMarker=async function(id){
  showToast('Метка удалена');renderAdmin('markers');
 };
 window.adminGiveCoins=async function(username){
+ if(currentRole!=='admin')return showToast('Доступно только администратору',true);
  const input=document.getElementById('au-coin-input')||document.getElementById('up-coin-input');
  const amount=parseInt(input?input.value:0);
  if(!amount||amount<=0)return showToast('Введите сумму',true);
@@ -2357,6 +2373,7 @@ window.adminGiveCoins=async function(username){
  renderAdmin('users');
 };
 window.toggleModerator=async function(username,isMod){
+ if(currentRole!=='admin')return showToast('Доступно только администратору',true);
  const{error}=await supabaseClient.rpc('rpc_admin_set_role',{p_username:username,p_role:isMod?'user':'moderator'});
  if(error)return showToast('Ошибка: '+error.message,true);
  showToast(isMod?'Модератор снят':'Назначен модератором');
@@ -2390,7 +2407,7 @@ function bindEvents(){
  on('show-markers-btn',()=>$('markers-sheet').classList.toggle('active'));
  on('sheet-close-btn',()=>$('markers-sheet').classList.remove('active'));
  document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchTab(b.getAttribute('data-tab')));
- // ПРОФИЛЬ: все ряды-кнопки
+ // ПРОФИЛЬ: плитки
  on('profile-rules-btn',()=>$('rules-modal').classList.add('active'));
  on('profile-share-btn',()=>$('share-modal').classList.add('active'));
  on('profile-sound-btn',function(){
