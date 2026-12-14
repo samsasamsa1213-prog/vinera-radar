@@ -1149,7 +1149,7 @@ async function handleAuth(){
    $('auth-btn').textContent='Войти';
    $('auth-toggle').textContent='Создать аккаунт';
   }else{
-   const{error}=await supabaseClient.auth.signInWithPassword({email,password:pass,options:{captchaToken:window.turnstileToken}});
+const{data,error}=await supabaseClient.auth.signUp({email,password:pass,options:{captchaToken:window.turnstileToken,data:{username:login}}});
    if(error)throw error;
    await checkSession();
   }
