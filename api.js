@@ -1,217 +1,314 @@
-(function(){
-'use strict';
-// ===== Адаптер: притворяется supabase-js, а на самом деле работает с нашим сервером =====
-const FALLBACK='http://147.45.3.50:8000';
-const BASE=(location.protocol==='http:'||location.protocol==='https:')?location.origin:FALLBACK;
-const TOKEN_KEY='vinera_token';
-const getToken=()=>{try{return localStorage.getItem(TOKEN_KEY)||'';}catch(e){return '';}};
-const setToken=t=>{try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY);}catch(e){}};
+#!/usr/bin/env python3
+# server.py — Vinera Radar: сервер + API + раздача статики
+import os, json, time, uuid, sqlite3, threading, urllib.request, urllib.parse
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from hashlib import pbkdf2_hmac
+import secrets
 
-async function raw(path,opts){
- opts=opts||{};
- const h=Object.assign({'Content-Type':'application/json'},opts.headers||{});
- const tk=getToken();
- if(tk)h['Authorization']='Bearer '+tk;
- let res;
- try{
-  res=await fetch(BASE+path,{method:opts.method||'GET',headers:h,body:opts.body!==undefined?JSON.stringify(opts.body):undefined});
- }catch(e){
-  return {ok:false,status:0,data:null,msg:'Нет связи с сервером'};
- }
- let data=null;
- try{data=await res.json();}catch(e){}
- if(!res.ok)return {ok:false,status:res.status,data:data,msg:(data&&(data.detail||data.message))||('Ошибка '+res.status)};
- return {ok:true,status:res.status,data};
-}
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vinera.db')
+TURNSTILE_SECRET = os.environ.get('TURNSTILE_SECRET', '')  # export TURNSTILE_SECRET="..."
+ADMIN_USERNAME = 'Vineraq'
+GIFT_AMOUNT = 50
+RATE_LIMIT_MS = 30 * 1000
+RATE_LIMIT_MAX = 2
+PRICE_CATALOG = {'nick_rare':100,'nick_gold':300,'role_operator':50,'role_legend':200,'role_sponsor':500}
+TASKS = {f'task_{n}': n for n in [5,10,15,20,25,30,40,50,60,70,80,90,100]}
+TASK_REWARDS = {f'task_{n}': r for n,r in [(5,50),(10,100),(15,150),(20,200),(25,250),(30,300),(40,400),(50,500),(60,600),(70,700),(80,800),(90,900),(100,1000)]}
+TOKEN_TTL = 30*24*3600
 
-const PRICE_CATALOG={nick_rare:100,nick_gold:300,role_operator:50,role_legend:200,role_sponsor:500};
+_lock = threading.Lock()
+_conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+_conn.row_factory = sqlite3.Row
 
-class QB{
- constructor(client,table){this.c=client;this.t=table;this.eqf={};this.gtef={};this.orderC=null;this.asc=true;this.lim=null;this.one=null;this.del=false;this.ins=null;this.upd=null;}
- select(){return this;}
- eq(c,v){this.eqf[c]=v;return this;}
- gte(c,v){this.gtef[c]=v;return this;}
- order(c,o){this.orderC=c;this.asc=!(o&&o.ascending===false);return this;}
- limit(n){this.lim=n;return this;}
- maybeSingle(){this.one='maybe';return this;}
- single(){this.one='single';return this;}
- delete(){this.del=true;return this;}
- insert(p){this.ins=Array.isArray(p)?p[0]:p;return this;}
- update(p){this.upd=p;return this;}
- then(onF,onR){return this.exec().then(onF,onR);}
- async exec(){
-  if(this.del)return this.execDelete();
-  if(this.ins)return this.execInsert();
-  if(this.upd)return this.execUpdate();
-  return this.execSelect();
- }
- applyFilters(rows){
-  let out=rows.filter(r=>{
-   for(const k in this.eqf){if(String(r[k])!==String(this.eqf[k]))return false;}
-   for(const k in this.gtef){
-    const a=new Date(r[k]).getTime(),b=new Date(this.gtef[k]).getTime();
-    if(!(a>=b))return false;
-   }
-   return true;
-  });
-  if(this.orderC)out=out.slice().sort((a,b)=>{
-   const x=a[this.orderC],y=b[this.orderC];
-   const cx=(x===null||x===undefined)?-1:(typeof x==='string'?x:JSON.stringify(x));
-   const cy=(y===null||y===undefined)?-1:(typeof y==='string'?y:JSON.stringify(y));
-   const cmp=cx<cy?-1:cx>cy?1:0;
-   return this.asc?cmp:-cmp;
-  });
-  if(this.lim!=null)out=out.slice(0,this.lim);
-  return out;
- }
- async execSelect(){
-  if(this.t==='vinera_markers'){
-   const r=await raw('/api/markers');
-   const rows=(r.ok&&Array.isArray(r.data.markers))?r.data.markers:[];
-   const out=this.applyFilters(rows);
-   return this.finish(out);
-  }
-  if(this.t==='profiles'||this.t==='profiles_'){
-   if(this.eqf.id!==undefined){
-    const r=await raw('/api/me');
-    if(!r.ok)return {data:null,error:{message:r.msg}};
-    const out=this.applyFilters([r.data.profile]);
-    return this.finish(out);
-   }
-   if(this.eqf.username!==undefined){
-    const r=await raw('/api/users?username='+encodeURIComponent(this.eqf.username));
-    const rows=(r.ok&&r.data&&Array.isArray(r.data.users))?r.data.users:[];
-    return this.finish(this.applyFilters(rows));
-   }
-   const r=await raw('/api/users');
-   const rows=(r.ok&&r.data&&Array.isArray(r.data.users))?r.data.users:[];
-   return this.finish(this.applyFilters(rows));
-  }
-  if(this.t==='vinera_requests'){
-   if(this.eqf.username!==undefined){
-    const r=await raw('/api/requests?mine=1');
-    const rows=(r.ok&&r.data&&Array.isArray(r.data.requests))?r.data.requests:[];
-    return this.finish(this.applyFilters(rows));
-   }
-   const r=await raw('/api/requests');
-   const rows=(r.ok&&r.data&&Array.isArray(r.data.requests))?r.data.requests:[];
-   return this.finish(this.applyFilters(rows));
-  }
-  if(this.t==='user_tasks'){
-   const r=await raw('/api/tasks');
-   const rows=(r.ok&&r.data&&Array.isArray(r.data.claimed))?r.data.claimed:[];
-   return this.finish(this.applyFilters(rows));
-  }
-  return {data:[],error:null};
- }
- finish(rows){
-  if(this.one==='single'){
-   if(rows.length)return {data:rows[0],error:null};
-   return {data:null,error:{message:'Строка не найдена'}};
-  }
-  if(this.one==='maybe')return {data:rows.length?rows[0]:null,error:null};
-  return {data:rows,error:null};
- }
- async execDelete(){
-  if(this.t!=='vinera_markers')return {data:null,error:null};
-  if(this.eqf.id!==undefined){
-   const r=await raw('/api/markers/'+encodeURIComponent(this.eqf.id),{method:'DELETE'});
-   return r.ok?{data:null,error:null}:{data:null,error:{message:r.msg}};
-  }
-  const r=await raw('/api/markers/all',{method:'DELETE'});
-  return r.ok?{data:null,error:null}:{data:null,error:{message:r.msg}};
- }
- async execInsert(){
-  if(this.t==='vinera_markers'){
-   const r=await raw('/api/markers',{method:'POST',body:this.ins});
-   if(!r.ok)return {data:null,error:{message:r.msg}};
-   const out=this.applyFilters([r.data.marker]);
-   if(this.one==='single')return {data:out[0]||r.data.marker,error:null};
-   return {data:out,error:null};
-  }
-  if(this.t==='vinera_requests'){
-   const r=await raw('/api/requests',{method:'POST',body:this.ins});
-   return r.ok?{data:[r.data.request],error:null}:{data:null,error:{message:r.msg}};
-  }
-  return {data:null,error:null};
- }
- async execUpdate(){return {data:null,error:null};}
-}
+def init_db():
+    c = _conn.cursor()
+    c.executescript('''
+    CREATE TABLE IF NOT EXISTS profiles(
+      id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, pass_hash TEXT NOT NULL, salt TEXT NOT NULL,
+      role TEXT DEFAULT 'user', is_approved INTEGER DEFAULT 0, is_banned INTEGER DEFAULT 0,
+      warnings INTEGER DEFAULT 0, total_markers INTEGER DEFAULT 0, balance INTEGER DEFAULT 0,
+      inventory TEXT DEFAULT '[]', active_nick TEXT, gift_claimed INTEGER DEFAULT 0, created_at REAL
+    );
+    CREATE TABLE IF NOT EXISTS tokens(token TEXT PRIMARY KEY, user_id TEXT, created_at REAL);
+    CREATE TABLE IF NOT EXISTS vinera_markers(
+      id TEXT PRIMARY KEY, type TEXT, lat REAL, lng REAL, city TEXT, author TEXT,
+      origin TEXT, dest TEXT, bearing REAL, created_at REAL
+    );
+    CREATE TABLE IF NOT EXISTS vinera_requests(
+      id TEXT PRIMARY KEY, username TEXT, city TEXT, status TEXT DEFAULT 'pending', created_at REAL
+    );
+    CREATE TABLE IF NOT EXISTS user_tasks(id TEXT PRIMARY KEY, user_id TEXT, task_id TEXT, created_at REAL);
+    ''')
+    _conn.commit()
 
-async function doRpc(name,p){
- p=p||{};
- if(name==='rpc_claim_task'){
-  const r=await raw('/api/tasks/claim',{method:'POST',body:{p_task_id:p.p_task_id}});
-  return r.ok?{data:r.data.reward,error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_admin_handle_request'){
-  const r=await raw('/api/requests/'+encodeURIComponent(p.p_request_id),{method:'POST',body:{approve:!!p.p_approve}});
-  return r.ok?{data:'ok',error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_admin_ban'){
-  const r=await raw('/api/users/'+encodeURIComponent(p.p_user_id)+'/ban',{method:'POST',body:{banned:!!p.p_banned}});
-  return r.ok?{data:'ok',error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_admin_warn'){
-  const r=await raw('/api/users/'+encodeURIComponent(p.p_user_id)+'/warn',{method:'POST',body:{}});
-  return r.ok?{data:r.data.warnings,error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_admin_give_coins'){
-  const r=await raw('/api/users/coins',{method:'POST',body:{p_username:p.p_username,p_amount:p.p_amount}});
-  return r.ok?{data:'ok',error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_admin_set_role'){
-  const r=await raw('/api/users/role',{method:'POST',body:{p_username:p.p_username,p_role:p.p_role}});
-  return r.ok?{data:'ok',error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_buy_item'){
-  const r=await raw('/api/shop/buy',{method:'POST',body:{p_item_id:p.p_item_id}});
-  return r.ok?{data:r.data.result,error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_set_active_nick'){
-  const r=await raw('/api/profile/nick',{method:'POST',body:{p_item_id:p.p_item_id===undefined?null:p.p_item_id}});
-  return r.ok?{data:'ok',error:null}:{data:null,error:{message:r.msg}};
- }
- if(name==='rpc_claim_gift'){
-  const r=await raw('/api/gift/claim',{method:'POST',body:{}});
-  return r.ok?{data:r.data.amount,error:null}:{data:null,error:{message:r.msg||'Подарок уже получен'}};
- }
- return {data:null,error:{message:'Неизвестная функция'}};
-}
+init_db()
 
-const client={
- _radarSub:null,
- from(t){return new QB(this,t);},
- rpc:doRpc,
- channel(){const ch={on(){return ch;},subscribe(){return ch;}};return ch;},
- auth:{
-  async signUp(p){
-   const email=(p&&p.email)||'';
-   const username=email.split('@')[0];
-   const captcha=(p&&p.options&&p.options.captchaToken)||null;
-   const r=await raw('/api/register',{method:'POST',body:{username,password:p.password,captcha:captcha}});
-   if(!r.ok)return {data:{},error:{message:r.msg}};
-   setToken(r.data.token);
-   return {data:{session:{user:{id:r.data.profile.id}}},error:null};
-  },
-  async signInWithPassword(p){
-   const email=(p&&p.email)||'';
-   const username=email.split('@')[0];
-   const r=await raw('/api/login',{method:'POST',body:{username,password:p.password}});
-   if(!r.ok)return {data:{},error:{message:r.msg}};
-   setToken(r.data.token);
-   return {data:{session:{user:{id:r.data.profile.id}}},error:null};
-  },
-  async getSession(){
-   if(!getToken())return {data:{session:null}};
-   const r=await raw('/api/me');
-   if(!r.ok||!r.data||!r.data.profile)return {data:{session:null}};
-   return {data:{session:{user:{id:r.data.profile.id}}}};
-  },
-  async signOut(){setToken('');return {error:null};}
- }
-};
+def now_ms(): return time.time()*1000
+def iso_ms(t): 
+    return time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(t/1000)) + '.%03dZ' % (int(t)%1000)
 
-window.supabase={createClient:function(){return client;}};
-window.__vineraApi={client,raw,BASE};
-})();
+def hash_pass(pw, salt): return pbkdf2_hmac('sha256', pw.encode(), bytes.fromhex(salt), 200_000).hex()
+
+def db(query, params=(), fetch=None):
+    with _lock:
+        c = _conn.execute(query, params)
+        if fetch == 'one': return c.fetchone()
+        if fetch == 'all': return c.fetchall()
+        _conn.commit()
+        return None
+
+def profile_json(r):
+    if not r: return None
+    return {'id':r['id'],'username':r['username'],'role':r['role'],
+            'is_approved':bool(r['is_approved']),'is_banned':bool(r['is_banned']),
+            'warnings':r['warnings'],'total_markers':r['total_markers'],
+            'balance':r['balance'],'inventory':json.loads(r['inventory'] or '[]'),
+            'active_nick':r['active_nick']}
+
+def user_by_token(auth_header):
+    if not auth_header or not auth_header.startswith('Bearer '): return None
+    tok = auth_header[7:].strip()
+    t = db('SELECT user_id, created_at FROM tokens WHERE token=?', (tok,), fetch='one')
+    if not t or now_ms() - t['created_at'] > TOKEN_TTL*1000: return None
+    return db('SELECT * FROM profiles WHERE id=?', (t['user_id'],), fetch='one')
+
+def verify_captcha(token, ip):
+    if not TURNSTILE_SECRET: return True  # пока секрет не задан — капчу пропускаем
+    if not token: return False
+    try:
+        data = urllib.parse.urlencode({'secret':TURNSTILE_SECRET,'response':token,'remoteip':ip or ''}).encode()
+        req = urllib.request.Request('https://challenges.cloudflare.com/turnstile/v0/siteverify', data=data)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return bool(json.loads(resp.read()).get('success'))
+    except Exception:
+        return False
+
+def issue_token(user_id):
+    tok = secrets.token_hex(32)
+    db('INSERT INTO tokens(token,user_id,created_at) VALUES(?,?,?)', (tok, user_id, now_ms()))
+    return tok
+
+def profile_by(**kw):
+    key, val = next(iter(kw.items()))
+    return db('SELECT * FROM profiles WHERE %s=?' % key, (val,), fetch='one')
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args): pass
+    def ip(self): return self.client_address[0]
+
+    def _json(self, obj, code=200):
+        body = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header('Content-Type','application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Cache-Control','no-store')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _body(self):
+        try:
+            n = int(self.headers.get('Content-Length') or 0)
+            return json.loads(self.rfile.read(n)) if n else {}
+        except Exception: return {}
+
+    def _me(self):
+        return user_by_token(self.headers.get('Authorization'))
+
+    def do_GET(self):
+        p = urllib.parse.urlparse(self.path)
+        path = p.path
+        q = urllib.parse.parse_qs(p.query)
+        if path == '/api/me':
+            u = self._me()
+            if not u or u['is_banned']: return self._json({'error':'Не авторизован'}, 401)
+            return self._json({'profile':profile_json(u)})
+        if path == '/api/markers':
+            cutoff = now_ms() - 24*3600*1000
+            rows = db('SELECT * FROM vinera_markers WHERE created_at>=? ORDER BY created_at DESC LIMIT 500', (cutoff,), fetch='all')
+            return self._json({'markers':[dict(r) for r in rows]})
+        if path == '/api/users':
+            u = self._me()
+            if not u or u['is_banned']: return self._json({'error':'Не авторизован'}, 401)
+            if q.get('username'):
+                r = profile_by(username=q['username'][0].lower())
+                users = [profile_json(r)] if r else []
+            else:
+                rows = db('SELECT * FROM profiles ORDER BY username', fetch='all')
+                users = [profile_json(r) for r in rows]
+            return self._json({'users':users})
+        if path == '/api/requests':
+            u = self._me()
+            if not u or u['is_banned']: return self._json({'error':'Не авторизован'}, 401)
+            if q.get('mine'):
+                rows = db('SELECT * FROM vinera_requests WHERE username=? ORDER BY created_at DESC LIMIT 1', (u['username'],), fetch='all')
+            else:
+                rows = db("SELECT * FROM vinera_requests WHERE status='pending' ORDER BY created_at DESC", fetch='all')
+            out = [{'id':r['id'],'username':r['username'],'city':r['city'],'status':r['status'],
+                    'created_at':iso_ms(r['created_at'])} for r in rows]
+            return self._json({'requests':out})
+        if path == '/api/tasks':
+            u = self._me()
+            if not u or u['is_banned']: return self._json({'error':'Не авторизован'}, 401)
+            rows = db('SELECT task_id FROM user_tasks WHERE user_id=?', (u['id'],), fetch='all')
+            return self._json({'claimed':[{'task_id':r['task_id']} for r in rows]})
+        return SimpleHTTPRequestHandler.do_GET(self)
+
+    def do_POST(self):
+        path = urllib.parse.urlparse(self.path).path
+        body = self._body()
+
+        if path == '/api/register':
+            username = str(body.get('username','')).strip().lower()
+            password = str(body.get('password',''))
+            if not username or not password: return self._json({'error':'Введите логин и пароль'}, 400)
+            if len(password) < 4: return self._json({'error':'Пароль от 4 символов'}, 400)
+            if not verify_captcha(body.get('captcha'), self.ip()): return self._json({'error':'Капча не пройдена'}, 403)
+            if profile_by(username=username): return self._json({'error':'Логин занят'}, 409)
+            salt = secrets.token_hex(16)
+            is_admin = 1 if username == ADMIN_USERNAME else 0
+            uid = str(uuid.uuid4())
+            db('INSERT INTO profiles(id,username,pass_hash,salt,role,is_approved,created_at) VALUES(?,?,?,?,?,?,?)',
+               (uid, username, hash_pass(password, salt), salt, 'admin' if is_admin else 'user', is_admin, now_ms()))
+            if not is_admin:  # первый зарегистрированный пользователь тоже становится админом
+                if db('SELECT COUNT(*) c FROM profiles', fetch='one')['c'] <= 1:
+                    db("UPDATE profiles SET role='admin', is_approved=1 WHERE id=?", (uid,))
+                    is_admin = 1
+            return self._json({'token':issue_token(uid),'profile':profile_by(id=uid) and profile_json(profile_by(id=uid))})
+
+        if path == '/api/login':
+            username = str(body.get('username','')).strip().lower()
+            u = profile_by(username=username)
+            if not u: return self._json({'error':'Неверный логин или пароль'}, 401)
+            if hash_pass(str(body.get('password','')), u['salt']) != u['pass_hash']:
+                return self._json({'error':'Неверный логин или пароль'}, 401)
+            if u['is_banned']: return self._json({'error':'Аккаунт заблокирован'}, 403)
+            if not verify_captcha(body.get('captcha'), self.ip()): return self._json({'error':'Капча не пройдена'}, 403)
+            return self._json({'token':issue_token(u['id']),'profile':profile_json(u)})
+
+        u = self._me()
+        if not u or u['is_banned']: return self._json({'error':'Не авторизован'}, 401)
+
+        if path == '/api/markers':
+            if not u['is_approved'] and u['role'] not in ('admin','moderator'):
+                return self._json({'error':'Заявка на доступ не одобрена'}, 403)
+            cutoff = now_ms() - RATE_LIMIT_MS
+            cnt = db('SELECT COUNT(*) c FROM vinera_markers WHERE author=? AND created_at>=?', (u['username'], cutoff), fetch='one')['c']
+            if cnt >= RATE_LIMIT_MAX: return self._json({'error':'Слишком часто, подождите'}, 429)
+            m = {'id':str(uuid.uuid4()),'type':str(body.get('type',''))[:32],
+                 'lat':float(body.get('lat',0)),'lng':float(body.get('lng',0)),
+                 'city':str(body.get('city',''))[:128],'author':u['username'],
+                 'origin':str(body.get('origin','') or '')[:128],
+                 'dest':str(body.get('dest','') or '')[:128],
+                 'bearing':float(body.get('bearing') or 0) if body.get('bearing') is not None else None,
+                 'created_at':now_ms()}
+            db('INSERT INTO vinera_markers(id,type,lat,lng,city,author,origin,dest,bearing,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',
+               (m['id'],m['type'],m['lat'],m['lng'],m['city'],m['author'],m['origin'],m['dest'],m['bearing'],m['created_at']))
+            db('UPDATE profiles SET total_markers=total_markers+1 WHERE id=?', (u['id'],))
+            m['created_at'] = iso_ms(m['created_at'])
+            return self._json({'marker':m})
+
+        if path == '/api/requests':
+            city = str(body.get('city','')).strip()[:128]
+            if not city: return self._json({'error':'Укажите город'}, 400)
+            rid = str(uuid.uuid4())
+            db('INSERT INTO vinera_requests(id,username,city,status,created_at) VALUES(?,?,?,?,?)', (rid, u['username'], city, 'pending', now_ms()))
+            return self._json({'request':{'id':rid,'username':u['username'],'city':city,'status':'pending'}})
+
+        if path == '/api/tasks/claim':
+            tid = str(body.get('p_task_id',''))
+            if tid not in TASKS: return self._json({'error':'Неизвестное задание'}, 400)
+            if db('SELECT id FROM user_tasks WHERE user_id=? AND task_id=?', (u['id'], tid), fetch='one'):
+                return self._json({'error':'already'}, 409)
+            if u['total_markers'] < TASKS[tid]: return self._json({'error':'not_done'}, 400)
+            reward = TASK_REWARDS[tid]
+            db('INSERT INTO user_tasks(id,user_id,task_id,created_at) VALUES(?,?,?,?)', (str(uuid.uuid4()), u['id'], tid, now_ms()))
+            db('UPDATE profiles SET balance=balance+? WHERE id=?', (reward, u['id']))
+            return self._json({'reward':reward})
+
+        if path == '/api/shop/buy':
+            item = str(body.get('p_item_id',''))
+            if item not in PRICE_CATALOG: return self._json({'result':'unknown'})
+            inv = json.loads(u['inventory'] or '[]')
+            if item in inv: return self._json({'result':'owned'})
+            price = PRICE_CATALOG[item]
+            if u['balance'] < price: return self._json({'result':'low'})
+            inv.append(item)
+            db('UPDATE profiles SET balance=balance-?, inventory=? WHERE id=?', (price, json.dumps(inv), u['id']))
+            return self._json({'result':'ok'})
+
+        if path == '/api/profile/nick':
+            item = body.get('p_item_id')
+            if item is None:
+                db('UPDATE profiles SET active_nick=NULL WHERE id=?', (u['id'],))
+                return self._json({'result':'ok'})
+            if item not in ('nick_rare','nick_gold'): return self._json({'error':'unknown'}, 400)
+            inv = json.loads(u['inventory'] or '[]')
+            if item not in inv: return self._json({'error':'Не куплено'}, 403)
+            db('UPDATE profiles SET active_nick=? WHERE id=?', (item, u['id']))
+            return self._json({'result':'ok'})
+
+        if path == '/api/gift/claim':
+            if u['gift_claimed']: return self._json({'error':'Подарок уже получен'}, 409)
+            db('UPDATE profiles SET gift_claimed=1, balance=balance+? WHERE id=?', (GIFT_AMOUNT, u['id']))
+            return self._json({'amount':GIFT_AMOUNT})
+
+        if path == '/api/users/coins' and u['role'] == 'admin':
+            target = profile_by(username=str(body.get('p_username','')).lower())
+            if not target: return self._json({'error':'Пользователь не найден'}, 404)
+            amount = int(body.get('p_amount') or 0)
+            if amount <= 0: return self._json({'error':'Неверная сумма'}, 400)
+            db('UPDATE profiles SET balance=balance+? WHERE id=?', (amount, target['id']))
+            return self._json({'result':'ok'})
+
+        if path == '/api/users/role' and u['role'] == 'admin':
+            target = profile_by(username=str(body.get('p_username','')).lower())
+            if not target: return self._json({'error':'Пользователь не найден'}, 404)
+            role = str(body.get('p_role','user'))
+            if role not in ('user','moderator'): return self._json({'error':'Неверная роль'}, 400)
+            db('UPDATE profiles SET role=? WHERE id=?', (role, target['id']))
+            return self._json({'result':'ok'})
+
+        m = __import__('re').match(r'^/api/requests/([^/]+)$', path)
+        if m and u['role'] == 'admin':
+            r = db('SELECT * FROM vinera_requests WHERE id=?', (m.group(1),), fetch='one')
+            if not r: return self._json({'error':'Заявка не найдена'}, 404)
+            approve = bool(body.get('approve'))
+            db('UPDATE vinera_requests SET status=? WHERE id=?', ('approved' if approve else 'denied', r['id']))
+            if approve:
+                target = profile_by(username=r['username'])
+                if target: db('UPDATE profiles SET is_approved=1 WHERE id=?', (target['id'],))
+            return self._json({'result':'ok'})
+
+        m = __import__('re').match(r'^/api/users/([^/]+)/(ban|warn)$', path)
+        if m and u['role'] == 'admin':
+            target = db('SELECT * FROM profiles WHERE id=?', (m.group(1),), fetch='one')
+            if not target: return self._json({'error':'Пользователь не найден'}, 404)
+            if target['username'] == ADMIN_USERNAME: return self._json({'error':'Владельца трогать нельзя'}, 403)
+            if m.group(2) == 'ban':
+                db('UPDATE profiles SET is_banned=? WHERE id=?', (1 if body.get('banned') else 0, target['id']))
+                return self._json({'result':'ok'})
+            w = target['warnings'] + 1
+            db('UPDATE profiles SET warnings=?, is_banned=? WHERE id=?', (w, 1 if w >= 3 else 0, target['id']))
+            return self._json({'warnings':w})
+
+        return self._json({'error':'Не найдено'}, 404)
+
+    def do_DELETE(self):
+        path = urllib.parse.urlparse(self.path).path
+        u = self._me()
+        if not u or u['is_banned']: return self._json({'error':'Не авторизован'}, 401)
+        m = __import__('re').match(r'^/api/markers/([^/]+)$', path)
+        if m:
+            if u['role'] not in ('admin','moderator'): return self._json({'error':'Нет прав'}, 403)
+            db('DELETE FROM vinera_markers WHERE id=?', (m.group(1),))
+            return self._json({'result':'ok'})
+        if path == '/api/markers/all':
+            if u['role'] != 'admin': return self._json({'error':'Нет прав'}, 403)
+            db('DELETE FROM vinera_markers')
+            return self._json({'result':'ok'})
+        return self._json({'error':'Не найдено'}, 404)
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 8000))
+    print('Vinera Radar server on port', port, flush=True)
+    ThreadingHTTPServer(('0.0.0.0', port), Handler).serve_forever()
