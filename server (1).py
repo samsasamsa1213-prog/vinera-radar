@@ -11,7 +11,7 @@ import datetime as dt
 import psycopg2
 import psycopg2.extras
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, Any
 
 from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,7 +21,9 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://vinera:Pumapuma1213@
 TURNSTILE_SECRET = os.environ.get("TURNSTILE_SECRET", "")  # если пусто — капча не проверяется
 TASK_REWARD = int(os.environ.get("TASK_REWARD", "10"))      # награда за задание (юаны)
 ADMIN_ROLES = {"admin", "owner", "moderator"}
+FIRST_ADMIN = os.environ.get("FIRST_ADMIN", "vineraq")      # первый логин становится админом
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PARSER_TOKEN = os.environ.get("PARSER_TOKEN", "vinera-parser-2026-token")
 
 app = FastAPI(title="Vinera Radar Server")
 app.add_middleware(
@@ -46,17 +48,19 @@ def startup():
                 warnings int DEFAULT 0, total_markers int DEFAULT 0,
                 balance bigint DEFAULT 0, active_nick text,
                 inventory jsonb DEFAULT '{}'::jsonb,
+                is_approved boolean DEFAULT false,
                 created_at timestamptz DEFAULT now()
             )""")
         cur.execute("""
             CREATE TABLE IF NOT EXISTS vinera_markers (
                 id bigserial PRIMARY KEY, type text, lat double precision,
                 lng double precision, city text, author text,
+                origin text, dest text, bearing text,
                 created_at timestamptz DEFAULT now()
             )""")
         cur.execute("""
             CREATE TABLE IF NOT EXISTS vinera_requests (
-                id bigserial PRIMARY KEY, username text, message text,
+                id bigserial PRIMARY KEY, username text, message text, city text,
                 status text DEFAULT 'pending', created_at timestamptz DEFAULT now()
             )""")
         cur.execute("""
@@ -70,9 +74,13 @@ def startup():
             ("balance", "bigint DEFAULT 0"), ("inventory", "jsonb DEFAULT '{}'::jsonb"),
             ("active_nick", "text"), ("role", "text DEFAULT 'user'"),
             ("is_banned", "boolean DEFAULT false"), ("warnings", "int DEFAULT 0"),
-            ("total_markers", "int DEFAULT 0"),
+            ("total_markers", "int DEFAULT 0"), ("is_approved", "boolean DEFAULT false"),
         ]:
             cur.execute(f"ALTER TABLE profiles ADD COLUMN IF NOT EXISTS {col} {typ}")
+        for col, typ in [("city", "text"), ("status", "text DEFAULT 'pending'")]:
+            cur.execute(f"ALTER TABLE vinera_requests ADD COLUMN IF NOT EXISTS {col} {typ}")
+        for col, typ in [("origin", "text"), ("dest", "text"), ("bearing", "text")]:
+            cur.execute(f"ALTER TABLE vinera_markers ADD COLUMN IF NOT EXISTS {col} {typ}")
         # сессии и выданные задания
         cur.execute("""
             CREATE TABLE IF NOT EXISTS sessions (
@@ -145,13 +153,33 @@ def require_admin(user=Depends(current_user)):
 def pub_profile(u: dict) -> dict:
     return {k: u.get(k) for k in ("id", "username", "email", "role", "is_banned",
                                   "warnings", "total_markers", "balance",
-                                  "active_nick", "inventory")}
+                                  "active_nick", "inventory", "is_approved")}
 
 def profiles_id_is_uuid(cur) -> bool:
     cur.execute("""SELECT data_type FROM information_schema.columns
                    WHERE table_name='profiles' AND column_name='id'""")
     row = cur.fetchone()
     return bool(row) and row["data_type"] == "uuid"
+
+def rows_to_json(rows) -> list:
+    out = []
+    for r in rows or []:
+        item = {}
+        for k, v in r.items():
+            if isinstance(v, (dt.datetime, dt.date)):
+                item[k] = v.isoformat()
+            elif k == "inventory" and isinstance(v, str):
+                try: item[k] = json.loads(v)
+                except Exception: item[k] = v
+            elif isinstance(v, uuid.UUID):
+                item[k] = str(v)
+            else:
+                item[k] = v
+        out.append(item)
+    return out
+
+def row_to_json(r) -> dict:
+    return (rows_to_json([r]) or [{}])[0] if r else {}
 
 # ---------- Модели запросов ----------
 
@@ -166,6 +194,10 @@ class MarkerIn(BaseModel):
     lat: float
     lng: float
     city: Optional[str] = None
+    origin: Optional[str] = None
+    dest: Optional[str] = None
+    bearing: Optional[str] = None
+    author: Optional[str] = None
 
 class NickIn(BaseModel):
     active_nick: Optional[str] = None
@@ -193,12 +225,30 @@ class TaskIn(BaseModel):
 
 class RequestIn(BaseModel):
     message: str = ""
+    city: Optional[str] = None
+    username: Optional[str] = None
+
+class ParserMarkerIn(BaseModel):
+    type: str
+    lat: float
+    lng: float
+    city: Optional[str] = None
+    origin: Optional[str] = None
+    dest: Optional[str] = None
+    bearing: Optional[str] = None
 
 # ---------- Здоровье и ст ----------
 
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+@app.get("/api.js")
+def api_js():
+    path = os.path.join(BASE_DIR, "api.js")
+    if os.path.exists(path):
+        return FileResponse(path, media_type="application/javascript")
+    return FileResponse(os.path.join(BASE_DIR, "index.html"))
 
 @app.get("/")
 def index():
@@ -214,32 +264,44 @@ def register(data: AuthData):
     verify_captcha(data.captchaToken)
     if not data.email or not data.password or not data.username:
         raise HTTPException(400, "Заполните email, ник и пароль")
+    username = data.username.strip()
+    email = data.email.strip().lower()
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("SELECT id FROM profiles WHERE email=%s OR username=%s",
-                    (data.email.strip(), data.username.strip()))
+        cur.execute("SELECT id FROM profiles WHERE lower(email)=%s OR lower(username)=%s",
+                    (email, username.lower()))
         if cur.fetchone():
             raise HTTPException(400, "Такой email или ник уже занят")
+        # первый Vineraq становится админом
+        cur.execute("SELECT count(*) AS c FROM profiles")
+        is_first_admin = (int(cur.fetchone()["c"]) == 0 and username.lower() == FIRST_ADMIN.lower())
+        cur.execute("SELECT count(*) AS c FROM profiles WHERE lower(username)=%s", (FIRST_ADMIN.lower(),))
+        if cur.fetchone()["c"] > 0 and username.lower() == FIRST_ADMIN.lower():
+            is_first_admin = True
         ph = hash_password(data.password)
         if profiles_id_is_uuid(cur):
             uid = str(uuid.uuid4())
-            cur.execute("""INSERT INTO profiles (id, username, email, password_hash, role)
-                           VALUES (%s,%s,%s,%s,'user')""",
-                        (uid, data.username.strip(), data.email.strip(), ph))
+            cur.execute("""INSERT INTO profiles (id, username, email, password_hash, role, is_approved)
+                           VALUES (%s,%s,%s,%s,%s,%s)""",
+                        (uid, username, email, ph, "admin" if is_first_admin else "user",
+                         is_first_admin))
         else:
-            cur.execute("""INSERT INTO profiles (username, email, password_hash, role)
-                           VALUES (%s,%s,%s,'user')""",
-                        (data.username.strip(), data.email.strip(), ph))
-            cur.execute("SELECT id FROM profiles WHERE email=%s", (data.email.strip(),))
+            cur.execute("""INSERT INTO profiles (username, email, password_hash, role, is_approved)
+                           VALUES (%s,%s,%s,%s,%s)""",
+                        (username, email, ph, "admin" if is_first_admin else "user",
+                         is_first_admin))
+            cur.execute("SELECT id FROM profiles WHERE lower(email)=%s", (email,))
             uid = str(cur.fetchone()["id"])
         token = new_session(cur, uid)
         conn.commit()
-    return {"token": token, "user": {"id": uid, "username": data.username.strip(), "role": "user"}}
+    return {"token": token,
+            "user": {"id": uid, "username": username,
+                     "role": "admin" if is_first_admin else "user"}}
 
 @app.post("/api/login")
 def login(data: AuthData):
     verify_captcha(data.captchaToken)
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM profiles WHERE email=%s", (data.email.strip(),))
+        cur.execute("SELECT * FROM profiles WHERE lower(email)=%s", (data.email.strip().lower(),))
         user = cur.fetchone()
         if not user or not check_password(data.password, user.get("password_hash") or ""):
             raise HTTPException(401, "Неверный email или пароль")
@@ -280,19 +342,20 @@ def list_markers(since: Optional[str] = None, limit: int = 500):
         else:
             cur.execute("SELECT * FROM vinera_markers ORDER BY created_at DESC LIMIT %s", (limit,))
         rows = cur.fetchall()
-    return {"markers": rows}
+    return {"markers": rows_to_json(rows)}
 
 @app.post("/api/markers")
 def create_marker(data: MarkerIn, user=Depends(current_user)):
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("""INSERT INTO vinera_markers (type, lat, lng, city, author)
-                       VALUES (%s,%s,%s,%s,%s) RETURNING *""",
-                    (data.type, data.lat, data.lng, data.city, user["username"]))
+        cur.execute("""INSERT INTO vinera_markers (type, lat, lng, city, author, origin, dest, bearing)
+                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
+                    (data.type, data.lat, data.lng, data.city, user["username"],
+                     data.origin, data.dest, data.bearing))
         row = cur.fetchone()
         cur.execute("UPDATE profiles SET total_markers = COALESCE(total_markers,0) + 1 WHERE id=%s",
                     (user["id"],))
         conn.commit()
-    return {"marker": row}
+    return {"marker": row_to_json(row)}
 
 @app.delete("/api/markers/{marker_id}")
 def delete_marker(marker_id: int, user=Depends(current_user)):
@@ -324,108 +387,194 @@ def clear_otboy(user=Depends(current_user)):
 @app.get("/api/requests/my")
 def my_request(user=Depends(current_user)):
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("""SELECT id, status, message, created_at FROM vinera_requests
+        cur.execute("""SELECT id, status, message, city, created_at FROM vinera_requests
                        WHERE username=%s ORDER BY created_at DESC LIMIT 1""",
                     (user["username"],))
         row = cur.fetchone()
-    return {"request": row}
+    return {"request": row_to_json(row)}
 
 @app.post("/api/requests")
 def create_request(data: RequestIn, user=Depends(current_user)):
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("INSERT INTO vinera_requests (username, message) VALUES (%s,%s)",
-                    (user["username"], data.message))
+        cur.execute("""INSERT INTO vinera_requests (username, message, city)
+                       VALUES (%s,%s,%s)""",
+                    (user["username"], data.message, data.city))
         conn.commit()
     return {"ok": True}
 
 # ---------- Юаны, магазин и задания ----------
 
+SHOP_ITEMS = {
+    "nick_rare": 100, "nick_gold": 300,
+    "role_operator": 50, "role_legend": 200, "role_sponsor": 500,
+}
+
 @app.post("/api/shop/buy")
 def buy(data: BuyIn, user=Depends(current_user)):
+    price = SHOP_ITEMS.get(data.item, data.price)
     with get_conn() as conn, conn.cursor() as cur:
         cur.execute("SELECT balance, inventory FROM profiles WHERE id=%s FOR UPDATE", (user["id"],))
         p = cur.fetchone()
         bal = int(p.get("balance") or 0)
-        if bal < data.price:
+        if bal < price:
             raise HTTPException(400, "Недостаточно юанов")
         inv = p.get("inventory") or {}
         if isinstance(inv, str):
             inv = json.loads(inv)
         inv[data.item] = inv.get(data.item, 0) + 1
-        cur.execute("UPDATE profiles SET balance=%s, inventory=%s::jsonb WHERE id=%s",
-                    (bal - data.price, json.dumps(inv), user["id"]))
+        if data.item.startswith("nick_"):
+            cur.execute("UPDATE profiles SET balance=%s, inventory=%s::jsonb, active_nick=%s WHERE id=%s",
+                        (bal - price, json.dumps(inv), data.item, user["id"]))
+        else:
+            cur.execute("UPDATE profiles SET balance=%s, inventory=%s::jsonb WHERE id=%s",
+                        (bal - price, json.dumps(inv), user["id"]))
         conn.commit()
-        return {"balance": bal - data.price, "inventory": inv}
+        return {"balance": bal - price, "inventory": inv}
+
+TASKS = [("task_m5", 5, 50), ("task_m10", 10, 100), ("task_m15", 15, 150),
+         ("task_m20", 20, 200), ("task_m25", 25, 250), ("task_m30", 30, 300),
+         ("task_m40", 40, 400), ("task_m50", 50, 500), ("task_m60", 60, 600),
+         ("task_m70", 70, 700), ("task_m80", 80, 800), ("task_m90", 90, 900),
+         ("task_m100", 100, 1000)]
+TASK_MAP = {t[0]: (t[1], t[2]) for t in TASKS}
+
+@app.get("/api/tasks")
+def tasks(user=Depends(current_user)):
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("SELECT total_markers FROM profiles WHERE id=%s", (user["id"],))
+        p = cur.fetchone()
+        cur.execute("SELECT task_id FROM user_tasks WHERE user_id=%s", (str(user["id"]),))
+        claimed = [r["task_id"] for r in cur.fetchall()]
+        result = []
+        for tid, need, reward in TASKS:
+            result.append({"id": tid, "need": need, "reward": reward,
+                           "done": int(p["total_markers"] or 0),
+                           "claimed": tid in claimed})
+    return {"tasks": result}
 
 @app.post("/api/tasks/claim")
 def claim_task(data: TaskIn, user=Depends(current_user)):
+    if data.task_id not in TASK_MAP:
+        raise HTTPException(404, "Задание не найдено")
+    need, reward = TASK_MAP[data.task_id]
     with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("SELECT total_markers FROM profiles WHERE id=%s", (user["id"],))
+        done = int((cur.fetchone().get("total_markers") or 0))
+        if done < need:
+            raise HTTPException(400, "Задание ещё не выполнено")
         cur.execute("SELECT 1 FROM user_tasks WHERE user_id=%s AND task_id=%s",
                     (str(user["id"]), data.task_id))
         if cur.fetchone():
-            raise HTTPException(400, "Задание уже выполнено")
+            raise HTTPException(400, "Награда уже получена")
         cur.execute("INSERT INTO user_tasks (user_id, task_id) VALUES (%s,%s)",
                     (str(user["id"]), data.task_id))
         cur.execute("UPDATE profiles SET balance = COALESCE(balance,0) + %s WHERE id=%s",
-                    (TASK_REWARD, user["id"]))
+                    (reward, user["id"]))
         cur.execute("SELECT balance FROM profiles WHERE id=%s", (user["id"],))
         bal = int(cur.fetchone()["balance"])
         conn.commit()
-    return {"balance": bal, "reward": TASK_REWARD}
+    return {"balance": bal, "reward": reward}
 
-# ---------- Админка: баны, выговоры, роли, юаны ----------
+@app.post("/api/gift")
+def gift(user=Depends(current_user)):
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT 1 FROM user_tasks WHERE user_id=%s AND task_id='gift'""",
+                    (str(user["id"]),))
+        if cur.fetchone():
+            raise HTTPException(400, "Подарок уже получен")
+        cur.execute("""INSERT INTO user_tasks (user_id, task_id) VALUES (%s,'gift')""",
+                    (str(user["id"]),))
+        cur.execute("""UPDATE profiles SET balance = COALESCE(balance,0) + 50
+                       WHERE id=%s RETURNING balance""", (user["id"],))
+        bal = int(cur.fetchone()["balance"])
+        conn.commit()
+    return {"balance": bal, "amount": 50}
+
+# ---------- Админка: пользователи, баны, выговоры, роли, юаны, заявки ----------
+
+@app.get("/api/admin/users")
+def admin_users(admin=Depends(require_admin)):
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT id, username, role, is_banned, warnings, total_markers,
+                              balance, active_nick FROM profiles
+                       ORDER BY created_at ASC LIMIT 500""")
+        rows = cur.fetchall()
+    return {"users": rows_to_json(rows)}
 
 @app.post("/api/admin/ban")
-def admin_ban(data: UsernameIn, admin=Depends(require_admin)):
+def admin_ban(data: dict, admin=Depends(require_admin)):
+    username = data.get("username")
+    banned = bool(data.get("banned", True))
+    if not username:
+        raise HTTPException(400, "Нужен username")
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("UPDATE profiles SET is_banned=true WHERE username=%s", (data.username,))
+        if banned:
+            cur.execute("UPDATE profiles SET is_banned=true WHERE lower(username)=%s",
+                        (username.lower(),))
+        else:
+            cur.execute("""UPDATE profiles SET is_banned=false, warnings=0
+                           WHERE lower(username)=%s""", (username.lower(),))
         conn.commit()
     return {"ok": True}
 
 @app.post("/api/admin/unban")
 def admin_unban(data: UsernameIn, admin=Depends(require_admin)):
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("UPDATE profiles SET is_banned=false WHERE username=%s", (data.username,))
+        cur.execute("""UPDATE profiles SET is_banned=false, warnings=0
+                       WHERE lower(username)=%s""", (data.username.lower(),))
         conn.commit()
     return {"ok": True}
+
+def _warn_by_name(cur, username: str, reason: str, admin_name: str):
+    cur.execute("""UPDATE profiles SET warnings = COALESCE(warnings,0) + 1
+                   WHERE lower(username)=%s RETURNING warnings, is_banned""",
+                (username.lower(),))
+    row = cur.fetchone()
+    if not row:
+        return None
+    cur.execute("""INSERT INTO reprimands (username, reason, issued_by)
+                   VALUES (%s,%s,%s)""", (username, reason, admin_name))
+    if int(row["warnings"]) >= 3 and not row["is_banned"]:
+        cur.execute("""UPDATE profiles SET is_banned=true
+                       WHERE lower(username)=%s""", (username.lower(),))
+    return row
 
 @app.post("/api/admin/warn")
 def admin_warn(data: WarnIn, admin=Depends(require_admin)):
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("""UPDATE profiles SET warnings = COALESCE(warnings,0) + 1
-                       WHERE username=%s RETURNING warnings""", (data.username,))
-        row = cur.fetchone()
+        row = _warn_by_name(cur, data.username, data.reason, admin["username"])
         if not row:
             raise HTTPException(404, "Пользователь не найден")
-        cur.execute("""INSERT INTO reprimands (username, reason, issued_by)
-                       VALUES (%s,%s,%s)""", (data.username, data.reason, admin["username"]))
         conn.commit()
-    return {"ok": True, "warnings": row["warnings"]}
+    return {"ok": True, "warnings": int(row["warnings"]),
+            "banned": int(row["warnings"]) >= 3}
 
 @app.post("/api/admin/reprimand")
 def admin_reprimand(data: ReprimandIn, admin=Depends(require_admin)):
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("""INSERT INTO reprimands (username, reason, issued_by)
-                       VALUES (%s,%s,%s)""", (data.username, data.reason, admin["username"]))
+        row = _warn_by_name(cur, data.username, data.reason, admin["username"])
+        if not row:
+            raise HTTPException(404, "Пользователь не найден")
         conn.commit()
-    return {"ok": True}
+    return {"ok": True, "warnings": int(row["warnings"])}
 
 @app.get("/api/admin/reprimands")
 def admin_reprimands(username: Optional[str] = None, admin=Depends(require_admin)):
     with get_conn() as conn, conn.cursor() as cur:
         if username:
-            cur.execute("""SELECT * FROM reprimands WHERE username=%s
-                           ORDER BY created_at DESC LIMIT 100""", (username,))
+            cur.execute("""SELECT * FROM reprimands WHERE lower(username)=%s
+                           ORDER BY created_at DESC LIMIT 100""", (username.lower(),))
         else:
             cur.execute("SELECT * FROM reprimands ORDER BY created_at DESC LIMIT 100")
         rows = cur.fetchall()
-    return {"reprimands": rows}
+    return {"reprimands": rows_to_json(rows)}
 
 @app.post("/api/admin/coins")
 def admin_coins(data: CoinsIn, admin=Depends(require_admin)):
     with get_conn() as conn, conn.cursor() as cur:
         cur.execute("""UPDATE profiles SET balance = COALESCE(balance,0) + %s
-                       WHERE username=%s RETURNING balance""", (data.amount, data.username))
+                       WHERE lower(username)=%s RETURNING balance""",
+                    (data.amount, data.username.lower()))
         row = cur.fetchone()
         if not row:
             raise HTTPException(404, "Пользователь не найден")
@@ -439,7 +588,9 @@ def admin_role(data: dict, admin=Depends(require_admin)):
     if not username or not role:
         raise HTTPException(400, "Нужны username и role")
     with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("UPDATE profiles SET role=%s WHERE username=%s", (role, username))
+        cur.execute("""UPDATE profiles SET role=%s, is_approved=%s
+                       WHERE lower(username)=%s""",
+                    (role, role in ADMIN_ROLES, username.lower()))
         conn.commit()
     return {"ok": True}
 
@@ -453,6 +604,41 @@ def admin_delete_marker(data: dict, admin=Depends(require_admin)):
         conn.commit()
     return {"ok": True}
 
+@app.post("/api/admin/delete-all-markers")
+def admin_delete_all(admin=Depends(require_admin)):
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("DELETE FROM vinera_markers")
+        conn.commit()
+    return {"ok": True}
+
+@app.get("/api/admin/requests")
+def admin_requests(admin=Depends(require_admin)):
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("""SELECT id, username, message, city, status, created_at
+                       FROM vinera_requests WHERE status='pending'
+                       ORDER BY created_at DESC LIMIT 200""")
+        rows = cur.fetchall()
+    return {"requests": rows_to_json(rows)}
+
+@app.post("/api/admin/handle-request")
+def handle_request(data: dict, admin=Depends(require_admin)):
+    req_id = (data or {}).get("id")
+    approve = bool((data or {}).get("approve", False))
+    if req_id is None:
+        raise HTTPException(400, "Нужен id заявки")
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("SELECT username FROM vinera_requests WHERE id=%s", (req_id,))
+        req = cur.fetchone()
+        if not req:
+            raise HTTPException(404, "Заявка не найдена")
+        cur.execute("UPDATE vinera_requests SET status=%s WHERE id=%s",
+                    ("approved" if approve else "denied", req_id))
+        if approve:
+            cur.execute("""UPDATE profiles SET is_approved=true
+                           WHERE lower(username)=%s""", (req["username"].lower(),))
+        conn.commit()
+    return {"ok": True}
+
 # ---------- Профиль другого пользователя (поиск по нику) ----------
 
 @app.get("/api/profile/{username}")
@@ -460,8 +646,23 @@ def profile_by_name(username: str, user=Depends(current_user)):
     with get_conn() as conn, conn.cursor() as cur:
         cur.execute("""SELECT username, role, is_banned, warnings,
                               total_markers, balance, active_nick
-                       FROM profiles WHERE username=%s""", (username,))
+                       FROM profiles WHERE lower(username)=%s""", (username.lower(),))
         row = cur.fetchone()
     if not row:
         raise HTTPException(404, "Пользователь не найден")
-    return {"profile": row}
+    return {"profile": row_to_json(row)}
+
+# ---------- Парсер Telegram-каналов ----------
+
+@app.post("/api/parser/marker")
+def parser_marker(data: ParserMarkerIn, x_parser_token: str = Header(default="")):
+    if x_parser_token != PARSER_TOKEN:
+        raise HTTPException(401, "Неверный токен парсера")
+    with get_conn() as conn, conn.cursor() as cur:
+        cur.execute("""INSERT INTO vinera_markers (type, lat, lng, city, author, origin, dest, bearing)
+                       VALUES (%s,%s,%s,%s,'парсер',%s,%s,%s) RETURNING id""",
+                    (data.type, data.lat, data.lng, data.city,
+                     data.origin, data.dest, data.bearing))
+        mid = cur.fetchone()["id"]
+        conn.commit()
+    return {"ok": True, "id": mid}
